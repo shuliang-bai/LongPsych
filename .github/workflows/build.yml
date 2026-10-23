@@ -45,8 +45,10 @@ jobs:
         run: |
           VERSION=$(.build-venv/Scripts/python -c 'import longpsych;print(longpsych.__version__)')
           powershell -NoProfile -Command "Compress-Archive -Path dist\LongPsych -DestinationPath dist\LongPsych-$VERSION-windows.zip -Force"
-          choco install innosetup -y --no-progress
-          ISCC=$(ls "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/c/Program Files/Inno Setup 6/ISCC.exe" 2>/dev/null | head -1)
+          find_iscc() { ls "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/c/Program Files/Inno Setup 6/ISCC.exe" 2>/dev/null | head -1 || true; }
+          ISCC=$(find_iscc)
+          # Runner images usually ship Inno Setup; choco exits non-zero when it is already installed.
+          if [ -z "$ISCC" ]; then choco install innosetup -y --no-progress; ISCC=$(find_iscc); fi
           MSYS_NO_PATHCONV=1 "$ISCC" "/DAppVersion=$VERSION" packaging/windows_installer.iss
       - uses: actions/upload-artifact@v4
         with:
