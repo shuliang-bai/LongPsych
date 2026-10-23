@@ -45,7 +45,7 @@ class LongPsychTests(unittest.TestCase):
   for out in (a,b):(out/'model.out').write_text(FIXTURE)
   old.report(self.c,a);self.plugin.generate_results(self.c,bundle)
   # 0.5.0 adds one paragraph naming the random-effect covariance specification; everything else must match v0.2.
-  note=('\n\n'+legacy.covariance_note(self.c)).encode()
+  note=('\n\n'+legacy.covariance_note(self.c)).replace('\n',os.linesep).encode()  # text-mode writes use CRLF on Windows
   for name in ('table3_lag_effects.csv','figure3_lag_effects.png','results_zh.md','report_zh.md'):
    new=(b/name).read_bytes()
    if name.endswith('.md'):self.assertEqual(new.count(note),1,name);new=new.replace(note,b'')
