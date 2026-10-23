@@ -121,7 +121,7 @@ class CLPMTests(unittest.TestCase):
   self.assertEqual(m['state'],'rendered');self.assertTrue((out/'table5_indirect_effects.csv').exists());self.assertIn('外部导入',(out/'report_zh.html').read_text())
   z=export_report_package(out,self.base/'report.zip')
   with zipfile.ZipFile(z) as zip:
-   self.assertIn('report_zh.html',zip.namelist());self.assertIn('figure2_paths.svg',zip.namelist());self.assertNotIn('model.dat',zip.namelist());self.assertFalse(any('input' in x for x in zip.namelist()))
+   self.assertIn('report_zh.html',zip.namelist());self.assertIn('Bai, S. (2026)',zip.read('HOW_TO_CITE.txt').decode());self.assertIn('figure2_paths.svg',zip.namelist());self.assertNotIn('model.dat',zip.namelist());self.assertFalse(any('input' in x for x in zip.namelist()))
  def test_bad_and_wrong_output_refused(self):
   self.w.execute('prepare',MODEL,self.c,self.base);out=self.base/'run/model.out';out.write_text(fixture(self.c).replace('C1T1 ON','WRONG ON').replace('C1T1 .20','BAD .20'))
   with self.assertRaises(ValueError):CLPMPlugin().parse_output(out)

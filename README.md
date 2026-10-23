@@ -84,6 +84,28 @@ Run the tests: `python -m unittest discover -s tests`
 
 The build scripts run the full test suite first and do not package if any test fails. Dependency versions are pinned in `requirements-lock.txt`.
 
+## How to cite
+
+If you use LongPsych in published work, please cite the software and the article:
+
+> Bai, S. (2026). LongPsych: A desktop workbench for longitudinal data analysis in psychology (Version 0.5.0) [Computer software]. South China Normal University. https://doi.org/10.5281/zenodo.XXXXXXX
+>
+> Bai, S. (in preparation). LongPsych: A desktop workbench for longitudinal data analysis in psychology. Behavior Research Methods.
+
+```bibtex
+@software{bai_longpsych_2026,
+  author    = {Bai, Shuliang},
+  title     = {LongPsych: A desktop workbench for longitudinal data analysis in psychology},
+  version   = {0.5.0},
+  year      = {2026},
+  publisher = {South China Normal University},
+  doi       = {10.5281/zenodo.XXXXXXX},
+  url       = {https://github.com/shuliang-bai/LongPsych}
+}
+```
+
+The DOI and the article details are placeholders and will be updated once the software is archived on Zenodo and the article is published. Machine-readable metadata are in [CITATION.cff](CITATION.cff); the home page of the app ("How to cite") and every exported report package (`HOW_TO_CITE.txt`) carry the same text. Because estimation is done by Mplus, please also cite the Mplus version you used.
+
 ## License
 
 Copyright (C) 2026 South China Normal University (华南师范大学)

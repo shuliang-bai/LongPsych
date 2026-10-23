@@ -9,6 +9,13 @@ def reload_pages():
     # Page modules translate their labels when imported; drop them so the next page uses the new language.
     for name in [n for n in sys.modules if n.startswith('longpsych.app.') and n!=__name__]:del sys.modules[name]
 
+def show_citation(root):
+    from ..citation import citation_text
+    win=tk.Toplevel(root);win.title(tr('如何引用'));win.geometry('720x460')
+    def copy():root.clipboard_clear();root.clipboard_append(citation_text())
+    ttk.Button(win,text=tr('复制'),command=copy).pack(side='bottom',pady=8)
+    text=tk.Text(win,wrap='word',padx=12,pady=10);text.insert('1.0',citation_text());text.configure(state='disabled');text.pack(fill='both',expand=True)
+
 def main():
     # Each page owns one event loop; returning never nests another mainloop.
     page='home'
@@ -31,6 +38,7 @@ def main():
                 if lang==interface_language():return
                 set_interface_language(lang);reload_pages();navigate('home')
             box.bind('<<ComboboxSelected>>',change_language)
+            ttk.Button(bar,text=tr('如何引用'),command=lambda:show_citation(root)).pack(side='left',padx=(16,0))
         elif page in ('clpm','riclpm'):
             from .clpm_gui import CLPMApp
             app=CLPMApp(root,on_back=lambda:navigate('home'))

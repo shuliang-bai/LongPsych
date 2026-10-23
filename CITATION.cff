@@ -1,0 +1,27 @@
+# DOI and article are placeholders until Zenodo archiving and publication.
+cff-version: 1.2.0
+message: "If you use LongPsych, please cite it as below. Please also cite the Mplus version used for estimation."
+title: "LongPsych: A desktop workbench for longitudinal data analysis in psychology"
+type: software
+version: 0.5.0
+date-released: 2026-10-23
+license: GPL-3.0-only
+repository-code: "https://github.com/shuliang-bai/LongPsych"
+authors:
+  - family-names: Bai
+    given-names: Shuliang
+    affiliation: "School of Psychology, South China Normal University"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.XXXXXXX"
+    description: "Zenodo archive (placeholder)"
+preferred-citation:
+  type: article
+  title: "LongPsych: A desktop workbench for longitudinal data analysis in psychology"
+  authors:
+    - family-names: Bai
+      given-names: Shuliang
+      affiliation: "School of Psychology, South China Normal University"
+  journal: "Behavior Research Methods"
+  status: in-preparation
+  year: 2026

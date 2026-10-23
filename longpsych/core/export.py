@@ -3,6 +3,7 @@ from pathlib import Path
 import zipfile
 from .project import Project
 from .io import sha256
+from ..citation import citation_text
 
 def export_report_package(directory,destination):
     """Report-only whitelist. No CSV rows, raw data, model.dat, ID maps or absolute-path manifests."""
@@ -18,4 +19,5 @@ def export_report_package(directory,destination):
     if not allowed:raise ValueError(tr('尚无可导出的报告文件'))
     with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED) as z:
         for p in allowed:z.write(p,p.name)
+        z.writestr('HOW_TO_CITE.txt',citation_text())
     return dest
