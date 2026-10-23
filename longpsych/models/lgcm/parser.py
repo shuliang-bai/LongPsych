@@ -78,6 +78,9 @@ def diagnose(raw,index,factors):
             if row.get('se') is not None and row['se']<=0:issues.append(tr('自由参数SE为0或不可判定：')+str(key))
         if spec['section'] in ('Variances','Residual Variances') and row.get('estimate') is not None and row['estimate']<0:issues.append(tr('负方差（不适当解）：')+spec['lhs'])
     issues+=[w for w in raw['warnings'] if is_serious(w)]
+    std={(r['section'],r['lhs'],r['rhs']) for r in raw['parameters'] if r['standardization']=='STDYX' and 'source_line' in r}
+    for spec in index:
+        if (spec['section'],spec['lhs'],spec['rhs']) not in std and not (spec['section']=='WITH' and ('WITH',spec['rhs'],spec['lhs']) in std):issues.append(tr('缺少STDYX标准化结果：')+str((spec['section'],spec['lhs'],spec['rhs'])));break
     psi=np.zeros((len(factors),len(factors)));complete=True
     for i,a in enumerate(factors):
         for j,b in enumerate(factors):

@@ -4,7 +4,7 @@ import shutil
 import pandas as pd
 from ...core.contracts import ModelInfo,EligibilityResult,Bundle,AnalysisResult
 from ...core.io import read_json,write_json,sha256
-from ...core.mplus import run_mplus
+from ...core.mplus import run_mplus,is_serious
 from .data import MODEL,load,validate,alias
 from .syntax import panel,measurement
 from .parser import parse
@@ -83,6 +83,10 @@ class CLPMPlugin:
                 for std in ('STDYX','unstandardized'):
                     matches=[r for r in raw['direct'] if r['operator']=='WITH' and r['standardization']==std and {r['source'],r['target']}=={alias(a,t).upper(),alias(b,t).upper()} and all(k in r for k in ('estimate','se','p','ci_lower','ci_upper'))]
                     if len(matches)!=1:raise ValueError(tr('同期协方差未完整提取'))
+        if any(r.get('estimate',0)<0 for r in raw['variances'] if r['standardization']=='unstandardized'):
+            raise ValueError(tr('CLPM出现负方差（不适当解）；停止生成路径与中介结论，请检查原始输出'))
+        if any(is_serious(w) for w in raw['warnings']):
+            raise ValueError(tr('CLPM存在非正定矩阵、标准误不可计算或未收敛等问题；停止生成结论，请检查原始输出'))
         raw['automatic_convergence_verified']=False
         return AnalysisResult(raw['direct'],{k:v for k,v in raw.items() if k!='direct'},sha256(p))
     def generate_tables(self,b):return sorted(b.directory.glob('table*.csv'))

@@ -920,5 +920,8 @@
  "个体间层面的随机截距与四条随机斜率之间的协方差全部自由估计（McNeish与Hamaker, 2020的默认设定）；残差方差不设为随机。": "All between-level covariances among the random intercepts and the four random slopes are freely estimated (the default of McNeish & Hamaker, 2020), and residual variances are not random. ",
  "本版将随机斜率相互之间及其与随机截距的协方差固定为零；残差方差不设为随机。这些是简化约束，必须评估其适用性。": "In this version, covariances among the random slopes and between random slopes and random intercepts are fixed to zero, and residual variances are not random. These are simplifying constraints whose suitability must be evaluated. ",
  "随机效应协方差设定：随机截距与随机斜率之间的协方差全部自由估计。": "Random-effect covariances: all covariances among the random intercepts and random slopes were freely estimated.",
- "随机效应协方差设定：随机截距与随机斜率之间的协方差全部固定为零（简化模型）。这一约束可能改变交叉滞后结论，报告前应与协方差自由估计的模型比较。": "Random-effect covariances: all covariances among the random intercepts and random slopes were fixed to zero (simplified model). This constraint can change cross-lagged conclusions; compare with the model with freely estimated covariances before reporting."
+ "随机效应协方差设定：随机截距与随机斜率之间的协方差全部固定为零（简化模型）。这一约束可能改变交叉滞后结论，报告前应与协方差自由估计的模型比较。": "Random-effect covariances: all covariances among the random intercepts and random slopes were fixed to zero (simplified model). This constraint can change cross-lagged conclusions; compare with the model with freely estimated covariances before reporting.",
+ "CLPM出现负方差（不适当解）；停止生成路径与中介结论，请检查原始输出": "CLPM has a negative variance (improper solution); path and mediation conclusions are not generated. Check the original output.",
+ "CLPM存在非正定矩阵、标准误不可计算或未收敛等问题；停止生成结论，请检查原始输出": "CLPM output reports a non-positive definite matrix, standard errors that could not be computed or non-convergence; conclusions are not generated. Check the original output.",
+ "缺少STDYX标准化结果：": "STDYX standardized results missing: "
 }

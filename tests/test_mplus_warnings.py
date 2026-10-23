@@ -54,6 +54,11 @@ class MplusWarningTests(unittest.TestCase):
   self.assertFalse(d['publishable']);self.assertTrue(any('NOT POSITIVE DEFINITE' in s for s in d['required_failures']))
   std=[x for x in r.parameters if x['standardization']=='STDYX' and x.get('source_line')==row+1]
   self.assertEqual(len(std),1);self.assertIsNone(std[0]['estimate']);self.assertIsNone(std[0]['se'])
+ def test_lgcm_missing_standardized_section_blocks(self):
+  fix=self.base/'q';shutil.copytree(ROOT/'tests/fixtures/lgcm/quadratic4',fix);p=fix/'model.out';lines=p.read_text().splitlines()
+  start=next(i for i,l in enumerate(lines) if l.strip()=='STANDARDIZED MODEL RESULTS');end=next(i for i in range(start+1,len(lines)) if lines[i].strip() and not lines[i][:1].isspace() and lines[i].strip().isupper() and 'STANDARD' not in lines[i] and 'STDY' not in lines[i])
+  p.write_text('\n'.join(lines[:start]+lines[end:])+'\n');d=LGCMPlugin().parse_output(p).diagnostics
+  self.assertFalse(d['publishable']);self.assertTrue(any('STDYX' in s for s in d['required_failures']))
  def test_mlm_keeps_warning_text_without_blocking(self):
   folder=ROOT/'tests/fixtures/mlm';expected=(folder/'mediation.inp').read_text()
   p=self.base/'mediation.out';p.write_text((folder/'mediation.out').read_text().replace('INPUT READING TERMINATED NORMALLY\n',CLUSTER,1))

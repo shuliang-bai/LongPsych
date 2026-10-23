@@ -127,6 +127,13 @@ class CLPMTests(unittest.TestCase):
   with self.assertRaises(ValueError):CLPMPlugin().parse_output(out)
   out.write_text('*** ERROR')
   with self.assertRaises(ValueError):parse(out)
+ def test_improper_solution_refused(self):
+  self.w.execute('prepare',MODEL,self.c,self.base);out=self.base/'run/model.out'
+  out.write_text(fixture(self.c));CLPMPlugin().parse_output(out)
+  out.write_text(fixture(self.c).replace(' C1T2 .80 .10 8.0 .000',' C1T2 -.05 .10 -0.5 .620'))
+  with self.assertRaisesRegex(ValueError,'负方差'):CLPMPlugin().parse_output(out)
+  out.write_text(fixture(self.c).replace('THE MODEL ESTIMATION TERMINATED NORMALLY','THE MODEL ESTIMATION TERMINATED NORMALLY\n\n     WARNING:  THE RESIDUAL COVARIANCE MATRIX (THETA) IS NOT POSITIVE\n     DEFINITE.\n'))
+  with self.assertRaisesRegex(ValueError,'非正定'):CLPMPlugin().parse_output(out)
  def test_measurement_pending_not_fabricated(self):
   self.c['measurement']['enabled']=True;self.w.execute('prepare',MODEL,self.c,self.base);out=self.base/'run';(out/'model.out').write_text(fixture(self.c));self.w.execute('report',MODEL,self.c,self.base)
   table=pd.read_csv(out/'table2_measurement.csv');self.assertTrue((table.status=='not estimated').all());self.assertNotIn('CFI',table)
