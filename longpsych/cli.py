@@ -7,6 +7,9 @@ from .core.io import read_json
 from .runtime import RESOURCE_ROOT
 
 def main(argv=None):
+    # The GUI reads child output as UTF-8; a pipe on Windows would otherwise use the ANSI code page and fail on Chinese text.
+    for stream in (sys.stdout,sys.stderr):
+        if stream is not None and hasattr(stream,'reconfigure'):stream.reconfigure(encoding='utf-8',errors='replace')
     ap=argparse.ArgumentParser(description=tr('LongPsych 本地分析流程'))
     ap.add_argument('stage',choices=['prepare','fit','estimate','report','all','models'])
     ap.add_argument('--config',default=str(RESOURCE_ROOT/'examples/dsem/config.json'))
