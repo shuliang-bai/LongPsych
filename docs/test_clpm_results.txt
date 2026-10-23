@@ -1,0 +1,45 @@
+test_bad_and_wrong_output_refused (test_clpm.CLPMTests.test_bad_and_wrong_output_refused) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_bootstrap_provenance_required (test_clpm.CLPMTests.test_bootstrap_provenance_required) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_constraints_and_estimator_guard (test_clpm.CLPMTests.test_constraints_and_estimator_guard) ... ok
+test_duplicate_and_text_rejected (test_clpm.CLPMTests.test_duplicate_and_text_rejected) ... ok
+test_excel_snapshot (test_clpm.CLPMTests.test_excel_snapshot) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_explicit_covariate_exclusion (test_clpm.CLPMTests.test_explicit_covariate_exclusion) ... ok
+test_four_construct_six_wave_scope (test_clpm.CLPMTests.test_four_construct_six_wave_scope) ... ok
+test_full_report_and_private_export (test_clpm.CLPMTests.test_full_report_and_private_export) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_gui_config_without_display (test_clpm.CLPMTests.test_gui_config_without_display) ... ok
+test_measurement_execution_and_delta (test_clpm.CLPMTests.test_measurement_execution_and_delta) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。输出已绑定本次Mplus调用；估计诊断仍需人工核查。
+ok
+test_measurement_identification (test_clpm.CLPMTests.test_measurement_identification) ... ok
+test_measurement_inputs_tamper_rejected (test_clpm.CLPMTests.test_measurement_inputs_tamper_rejected) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_measurement_pending_not_fabricated (test_clpm.CLPMTests.test_measurement_pending_not_fabricated) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_parser_standardization_and_ci (test_clpm.CLPMTests.test_parser_standardization_and_ci) ... ok
+test_ri_draft_preserves_mapping (test_clpm.CLPMTests.test_ri_draft_preserves_mapping) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_saturated_fit_message (test_clpm.CLPMTests.test_saturated_fit_message) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_three_construct_full_paths (test_clpm.CLPMTests.test_three_construct_full_paths) ... ok
+test_wide_long_identical (test_clpm.CLPMTests.test_wide_long_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.589s
+
+OK

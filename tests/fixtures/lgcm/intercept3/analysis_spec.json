@@ -1,0 +1,73 @@
+{
+  "schema_version": "lgcm-v1",
+  "model_id": "lgcm.continuous",
+  "project": "SIMULATED_GROWTH",
+  "sample_type": "simulated",
+  "data_file": "data/input.csv",
+  "output_dir": ".",
+  "file_format": "csv",
+  "sheet": 0,
+  "id": "id",
+  "layout": "wide",
+  "wave_column": null,
+  "waves": [
+    "T1",
+    "T2",
+    "T3"
+  ],
+  "times": [
+    0,
+    1,
+    2
+  ],
+  "time_unit": "year",
+  "time_origin": 0,
+  "constructs": [
+    {
+      "id": "score",
+      "name": "SIMULATED score",
+      "columns": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "estimator": "MLR",
+  "mplus_executable": "/Applications/Mplus/mplus",
+  "missing_codes": [
+    -999
+  ],
+  "lgcm": {
+    "candidates": [
+      {
+        "id": "intercept_only",
+        "processes": [
+          {
+            "process_id": "score",
+            "form": "intercept_only",
+            "factor_variances": {
+              "I": {
+                "mode": "free"
+              }
+            }
+          }
+        ],
+        "observed_residuals": {
+          "variance": "free_by_wave",
+          "same_wave_cross_process": "none",
+          "pairs": []
+        }
+      }
+    ],
+    "covariates": [],
+    "grouping": null,
+    "measurement": {
+      "enabled": false
+    },
+    "missing": {
+      "score_strategy": "likelihood",
+      "min_observed_waves": 1
+    }
+  }
+}

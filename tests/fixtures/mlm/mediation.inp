@@ -1,0 +1,36 @@
+TITLE: LongPsych MLM mediation full;
+DATA: FILE = model.dat;
+VARIABLE:
+ NAMES = sid tt xx yy xw xb mm z1 z2;
+ USEVARIABLES = yy xx mm tt z1 z2;
+ CLUSTER = sid;
+ WITHIN = tt;
+ BETWEEN = z1 z2;
+ANALYSIS: TYPE = TWOLEVEL;
+ ESTIMATOR = MLR;
+MODEL:
+%WITHIN%
+ mm ON xx (aw);
+ yy ON mm (bw);
+ yy ON xx (cw);
+ xx;
+ mm WITH yy@0;
+ yy ON tt;
+ mm ON tt;
+ yy;
+%BETWEEN%
+ mm ON xx (ab);
+ yy ON mm (bb);
+ yy ON xx (cb);
+ xx;
+ mm WITH yy@0;
+ yy ON z1 z2;
+ mm ON z1 z2;
+ yy;
+MODEL CONSTRAINT:
+ NEW(iw ib tw tb);
+ iw=aw*bw;
+ ib=ab*bb;
+ tw=cw+iw;
+ tb=cb+ib;
+OUTPUT: CINTERVAL TECH1 TECH8;

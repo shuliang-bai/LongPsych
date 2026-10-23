@@ -1,0 +1,25 @@
+{
+  "project": "日记多层中介模拟示例",
+  "model_id": "mlm.diary.continuous",
+  "sample_type": "SIMULATED DATA",
+  "data_file": "demo_SIMULATED.csv",
+  "file_format": "csv",
+  "sheet": 0,
+  "id": "ID",
+  "time": "day",
+  "x": "CS",
+  "m": "M",
+  "y": "PB",
+  "mode": "mediation",
+  "covariates": [
+    "Age",
+    "Gender01"
+  ],
+  "time_trend": true,
+  "estimator": "MLR",
+  "missing_codes": [
+    -999
+  ],
+  "output_dir": "demo_run",
+  "mplus_executable": "/Applications/Mplus/mplus"
+}

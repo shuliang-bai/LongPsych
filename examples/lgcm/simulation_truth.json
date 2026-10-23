@@ -1,0 +1,30 @@
+{
+  "SIMULATED": true,
+  "item_note": "Five synthetic continuous items per wave, mean equals score; teaching illustration only, no real questionnaire or invariance validation.",
+  "seed": 20261006,
+  "N": 2000,
+  "mean": [
+    50.0,
+    2.0,
+    -0.6
+  ],
+  "covariance": [
+    [
+      16.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      4.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.64
+    ]
+  ],
+  "residual_variance": 0.25,
+  "missing": "MCAR probability .06"
+}

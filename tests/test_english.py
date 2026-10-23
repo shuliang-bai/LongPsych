@@ -1,0 +1,56 @@
+import os,re,json,string,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from longpsych import i18n
+from longpsych.i18n import using,tr,localize_example
+from longpsych.bootstrap import registry,DEFAULT_MODEL
+from longpsych.core.io import read_json
+from longpsych.core.workflow import Workflow
+from longpsych.models.clpm.data import MODEL as CLPM
+from longpsych.models.mlm.data import MODEL as MLM
+from longpsych.models.lgcm.batch import execute,import_output
+import test_clpm,test_longpsych
+ROOT=Path(__file__).resolve().parents[1]
+CJK=re.compile(r'[　-〿一-鿿＀-￯]')
+TEXT=('.md','.html','.csv','.svg','.txt')
+
+def chinese_in(folder):
+    found={}
+    for p in Path(folder).rglob('*'):
+        if p.suffix in TEXT and p.name not in ('input.csv',):
+            hits=CJK.findall(p.read_text(encoding='utf-8'))
+            if hits:found[p.name]=''.join(hits)[:40]
+    return found
+
+class EnglishTests(unittest.TestCase):
+ def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.base=Path(self.tmp.name);self.w=Workflow(registry())
+ def tearDown(self):self.tmp.cleanup()
+ def example(self,name):
+  with using('en'):c=localize_example(read_json(ROOT/'examples'/name/'config.json'))
+  c['data_file']=str(ROOT/'examples'/name/c['data_file']);c['output_dir']='run';c['language']='en';return c
+ def test_catalog_placeholders_match(self):
+  catalog=json.loads((ROOT/'longpsych/locales/en.json').read_text(encoding='utf-8'));fields=lambda s:sorted(f for _,f,spec,_ in string.Formatter().parse(s) if f is not None)
+  for zh,en in catalog.items():
+   if re.search(r'\{\d',zh):self.assertEqual(fields(zh),fields(en),zh)
+ def test_clpm_report_in_english_while_interface_is_chinese(self):
+  c=self.example('clpm');c['indirect']=[[0,0,1,2]];c['estimator']='ML'
+  self.w.execute('prepare',CLPM,c,self.base);out=self.base/'run';(out/'model.out').write_text(test_clpm.fixture(c))
+  c.pop('language');self.assertEqual(self.w.execute('report',CLPM,c,self.base)['state'],'rendered')
+  self.assertEqual(chinese_in(out),{});self.assertIn('externally imported',(out/'report_zh.html').read_text())
+ def test_chinese_run_stays_chinese_in_english_interface(self):
+  c=read_json(ROOT/'examples/dsem/config.json');c['data_file']=str(ROOT/'examples/dsem/demo_SIMULATED.csv');c['output_dir']='run'
+  self.w.execute('prepare',DEFAULT_MODEL,c,self.base);out=self.base/'run';(out/'model.out').write_text(test_longpsych.FIXTURE)
+  with using('en'):self.w.execute('report',DEFAULT_MODEL,dict(c,language='en'),self.base)
+  self.assertIn('外部导入',(out/'report_zh.md').read_text())
+ def test_mlm_and_lgcm_reports_in_english(self):
+  c=self.example('mlm');self.w.execute('prepare',MLM,c,self.base);out=self.base/'run';(out/'model.out').write_text((ROOT/'tests/fixtures/mlm/mediation.out').read_text())
+  self.w.execute('report',MLM,c,self.base);self.assertEqual(chinese_in(out),{})
+  fix=ROOT/'tests/fixtures/lgcm/linear3';c=read_json(fix/'analysis_spec.json');c.update(data_file=str(fix/'data_SIMULATED.csv'),output_dir='lgcm',language='en')
+  execute('prepare',c,self.base);name=c['lgcm']['candidates'][0]['id'];import_output(self.base/'lgcm',name,fix/'model.out');execute('report',c,self.base)
+  self.assertEqual(chinese_in(self.base/'lgcm'),{})
+ def test_interface_language_setting(self):
+  with patch.dict(os.environ,{'LONGPSYCH_HOME':str(self.base)}),patch.object(i18n,'_interface',None):
+   os.environ.pop('LONGPSYCH_LANG',None)
+   self.assertEqual(i18n.interface_language(),'zh');i18n.set_interface_language('en')
+   self.assertEqual(read_json(self.base/'settings.json')['language'],'en');i18n._interface=None;self.assertEqual(i18n.interface_language(),'en')
+   self.assertEqual(tr('结果已生成。'),'Results generated. ')

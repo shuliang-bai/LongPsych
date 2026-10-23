@@ -1,0 +1,167 @@
+{
+  "schema_version": "lgcm-v1",
+  "model_id": "lgcm.continuous",
+  "project": "SIMULATED_GROWTH",
+  "sample_type": "simulated",
+  "data_file": "demo_SIMULATED.csv",
+  "output_dir": "runs/LGCM_SIMULATED",
+  "file_format": "csv",
+  "sheet": 0,
+  "id": "participant_id",
+  "layout": "wide",
+  "wave_column": null,
+  "waves": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+  ],
+  "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "time_unit": "year",
+  "time_origin": 0,
+  "constructs": [
+    {
+      "id": "score",
+      "name": "SIMULATED score",
+      "columns": [
+        "score_t1",
+        "score_t2",
+        "score_t3",
+        "score_t4",
+        "score_t5"
+      ]
+    }
+  ],
+  "estimator": "MLR",
+  "mplus_executable": "/Applications/Mplus/mplus",
+  "missing_codes": [
+    -999
+  ],
+  "lgcm": {
+    "candidates": [
+      {
+        "id": "intercept_only",
+        "processes": [
+          {
+            "process_id": "score",
+            "form": "intercept_only",
+            "factor_variances": {
+              "I": {
+                "mode": "free"
+              }
+            }
+          }
+        ],
+        "observed_residuals": {
+          "variance": "free_by_wave",
+          "same_wave_cross_process": "none",
+          "pairs": []
+        }
+      },
+      {
+        "id": "linear",
+        "processes": [
+          {
+            "process_id": "score",
+            "form": "linear",
+            "factor_variances": {
+              "I": {
+                "mode": "free"
+              },
+              "S": {
+                "mode": "free"
+              }
+            }
+          }
+        ],
+        "observed_residuals": {
+          "variance": "free_by_wave",
+          "same_wave_cross_process": "none",
+          "pairs": []
+        }
+      },
+      {
+        "id": "quadratic",
+        "processes": [
+          {
+            "process_id": "score",
+            "form": "quadratic",
+            "factor_variances": {
+              "I": {
+                "mode": "free"
+              },
+              "S": {
+                "mode": "free"
+              },
+              "Q": {
+                "mode": "free"
+              }
+            }
+          }
+        ],
+        "observed_residuals": {
+          "variance": "free_by_wave",
+          "same_wave_cross_process": "none",
+          "pairs": []
+        }
+      }
+    ],
+    "covariates": [],
+    "grouping": null,
+    "measurement": {
+      "enabled": false
+    },
+    "missing": {
+      "score_strategy": "likelihood",
+      "min_observed_waves": 1
+    }
+  },
+  "quality_settings": {
+    "scale_min": null,
+    "scale_max": null,
+    "item_columns": [
+      [
+        "item_t1_1",
+        "item_t1_2",
+        "item_t1_3",
+        "item_t1_4",
+        "item_t1_5"
+      ],
+      [
+        "item_t2_1",
+        "item_t2_2",
+        "item_t2_3",
+        "item_t2_4",
+        "item_t2_5"
+      ],
+      [
+        "item_t3_1",
+        "item_t3_2",
+        "item_t3_3",
+        "item_t3_4",
+        "item_t3_5"
+      ],
+      [
+        "item_t4_1",
+        "item_t4_2",
+        "item_t4_3",
+        "item_t4_4",
+        "item_t4_5"
+      ],
+      [
+        "item_t5_1",
+        "item_t5_2",
+        "item_t5_3",
+        "item_t5_4",
+        "item_t5_5"
+      ]
+    ]
+  }
+}

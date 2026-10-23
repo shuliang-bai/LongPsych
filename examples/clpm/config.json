@@ -1,0 +1,134 @@
+{
+  "project": "CLPM三构念模拟示例",
+  "model_id": "clpm.panel.continuous",
+  "sample_type": "SIMULATED DATA",
+  "data_file": "demo_SIMULATED.csv",
+  "file_format": "csv",
+  "sheet": 0,
+  "output_dir": "demo_run",
+  "layout": "wide",
+  "id": "ID",
+  "wave_column": "",
+  "waves": [
+    "T1",
+    "T2",
+    "T3"
+  ],
+  "times": [
+    0,
+    1,
+    2
+  ],
+  "constructs": [
+    {
+      "name": "SC",
+      "columns": [
+        "SC_T1",
+        "SC_T2",
+        "SC_T3"
+      ],
+      "items": [
+        [
+          "SC1_T1",
+          "SC2_T1",
+          "SC3_T1"
+        ],
+        [
+          "SC1_T2",
+          "SC2_T2",
+          "SC3_T2"
+        ],
+        [
+          "SC1_T3",
+          "SC2_T3",
+          "SC3_T3"
+        ]
+      ]
+    },
+    {
+      "name": "PA",
+      "columns": [
+        "PA_T1",
+        "PA_T2",
+        "PA_T3"
+      ],
+      "items": [
+        [
+          "PA1_T1",
+          "PA2_T1",
+          "PA3_T1"
+        ],
+        [
+          "PA1_T2",
+          "PA2_T2",
+          "PA3_T2"
+        ],
+        [
+          "PA1_T3",
+          "PA2_T3",
+          "PA3_T3"
+        ]
+      ]
+    },
+    {
+      "name": "PB",
+      "columns": [
+        "PB_T1",
+        "PB_T2",
+        "PB_T3"
+      ],
+      "items": [
+        [
+          "PB1_T1",
+          "PB2_T1",
+          "PB3_T1"
+        ],
+        [
+          "PB1_T2",
+          "PB2_T2",
+          "PB3_T2"
+        ],
+        [
+          "PB1_T3",
+          "PB2_T3",
+          "PB3_T3"
+        ]
+      ]
+    }
+  ],
+  "covariates": [
+    "Age",
+    "Gender01"
+  ],
+  "covariate_scope": "all",
+  "demographics": [
+    {
+      "column": "Age",
+      "label": "年龄",
+      "type": "continuous"
+    },
+    {
+      "column": "Gender01",
+      "label": "性别编码（模拟）",
+      "type": "categorical"
+    }
+  ],
+  "estimator": "MLR",
+  "equal_ar": false,
+  "equal_cross": false,
+  "indirect": [],
+  "bootstrap": 2000,
+  "missing_codes": [
+    -999
+  ],
+  "measurement": {
+    "enabled": false,
+    "correlated_uniqueness": true,
+    "cfi_tolerance": 0.01,
+    "rmsea_tolerance": 0.015
+  },
+  "decimals": 3,
+  "mean_sd": "separate",
+  "correlation_stars": true,
+  "mplus_executable": null
+}

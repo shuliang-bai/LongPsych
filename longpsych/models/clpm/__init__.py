@@ -1,0 +1,1 @@
+"""Continuous panel CLPM plugin."""

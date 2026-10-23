@@ -1,0 +1,609 @@
+Mplus VERSION 8.3 (Mac)
+MUTHEN & MUTHEN
+10/22/2026  11:57 PM
+
+INPUT INSTRUCTIONS
+
+  TITLE: LongPsych MLM mediation full;
+  DATA: FILE = model.dat;
+  VARIABLE:
+   NAMES = sid tt xx yy xw xb mm z1 z2;
+   USEVARIABLES = yy xx mm tt z1 z2;
+   CLUSTER = sid;
+   WITHIN = tt;
+   BETWEEN = z1 z2;
+  ANALYSIS: TYPE = TWOLEVEL;
+   ESTIMATOR = MLR;
+  MODEL:
+  %WITHIN%
+   mm ON xx (aw);
+   yy ON mm (bw);
+   yy ON xx (cw);
+   xx;
+   mm WITH yy@0;
+   yy ON tt;
+   mm ON tt;
+   yy;
+  %BETWEEN%
+   mm ON xx (ab);
+   yy ON mm (bb);
+   yy ON xx (cb);
+   xx;
+   mm WITH yy@0;
+   yy ON z1 z2;
+   mm ON z1 z2;
+   yy;
+  MODEL CONSTRAINT:
+   NEW(iw ib tw tb);
+   iw=aw*bw;
+   ib=ab*bb;
+   tw=cw+iw;
+   tb=cb+ib;
+  OUTPUT: CINTERVAL TECH1 TECH8;
+
+
+
+INPUT READING TERMINATED NORMALLY
+
+
+
+LongPsych MLM mediation full;
+
+SUMMARY OF ANALYSIS
+
+Number of groups                                                 1
+Number of observations                                        3360
+
+Number of dependent variables                                    2
+Number of independent variables                                  4
+Number of continuous latent variables                            0
+
+Observed dependent variables
+
+  Continuous
+   YY          MM
+
+Observed independent variables
+   XX          TT          Z1          Z2
+
+Variables with special functions
+
+  Cluster variable      SID
+
+  Within variables
+   TT
+
+  Between variables
+   Z1          Z2
+
+
+Estimator                                                      MLR
+Information matrix                                        OBSERVED
+Maximum number of iterations                                   100
+Convergence criterion                                    0.100D-05
+Maximum number of EM iterations                                500
+Convergence criteria for the EM algorithm
+  Loglikelihood change                                   0.100D-02
+  Relative loglikelihood change                          0.100D-05
+  Derivative                                             0.100D-03
+Minimum variance                                         0.100D-03
+Maximum number of steepest descent iterations                   20
+Maximum number of iterations for H1                           2000
+Convergence criterion for H1                             0.100D-03
+Optimization algorithm                                         EMA
+
+Input data file(s)
+  model.dat
+Input data format  FREE
+
+
+SUMMARY OF DATA
+
+     Number of clusters                        240
+
+     Average cluster size       14.000
+
+     Estimated Intraclass Correlations for the Y Variables
+
+                Intraclass              Intraclass              Intraclass
+     Variable  Correlation   Variable  Correlation   Variable  Correlation
+
+     YY           0.440      MM           0.493      XX           0.453
+
+
+
+
+UNIVARIATE SAMPLE STATISTICS
+
+
+     UNIVARIATE HIGHER-ORDER MOMENT DESCRIPTIVE STATISTICS
+
+         Variable/         Mean/     Skewness/   Minimum/ % with                Percentiles
+        Sample Size      Variance    Kurtosis    Maximum  Min/Max      20%/60%    40%/80%    Median
+
+     YY                    2.950       0.045      -1.898    0.03%       1.773      2.602      2.936
+            3360.000       2.003       0.066       8.203    0.03%       3.283      4.126
+     MM                    2.941      -0.062      -2.165    0.03%       1.869      2.607      2.950
+            3360.000       1.687       0.263       7.191    0.03%       3.263      4.032
+     XX                    2.960      -0.073      -2.290    0.03%       1.861      2.648      2.981
+            3360.000       1.787       0.070       8.373    0.03%       3.304      4.081
+     TT                    0.000       0.000      -6.500    7.14%      -4.500     -1.500      0.000
+            3360.000      16.250      -1.212       6.500    7.14%       1.500      4.500
+     Z1                    0.000       0.206      -3.258   15.83%      -2.258     -1.258     -0.258
+             240.000       5.875      -1.336       3.742   14.17%       0.742      2.742
+     Z2                    0.000      -0.033      -0.508   49.17%      -0.508     -0.508      0.492
+             240.000       0.250      -1.999       0.492   50.83%       0.492      0.492
+
+
+THE MODEL ESTIMATION TERMINATED NORMALLY
+
+
+
+MODEL FIT INFORMATION
+
+Number of Free Parameters                       21
+
+Loglikelihood
+
+          H0 Value                      -13961.739
+          H0 Scaling Correction Factor      1.0463
+            for MLR
+          H1 Value                      -13960.635
+          H1 Scaling Correction Factor      1.0430
+            for MLR
+
+Information Criteria
+
+          Akaike (AIC)                   27965.478
+          Bayesian (BIC)                 28093.992
+          Sample-Size Adjusted BIC       28027.265
+            (n* = (n + 2) / 24)
+
+Chi-Square Test of Model Fit
+
+          Value                              2.165*
+          Degrees of Freedom                     3
+          P-Value                           0.5389
+          Scaling Correction Factor         1.0201
+            for MLR
+
+*   The chi-square value for MLM, MLMV, MLR, ULSMV, WLSM and WLSMV cannot be used
+    for chi-square difference testing in the regular way.  MLM, MLR and WLSM
+    chi-square difference testing is described on the Mplus website.  MLMV, WLSMV,
+    and ULSMV difference testing is done using the DIFFTEST option.
+
+RMSEA (Root Mean Square Error Of Approximation)
+
+          Estimate                           0.000
+
+CFI/TLI
+
+          CFI                                1.000
+          TLI                                1.002
+
+Chi-Square Test of Model Fit for the Baseline Model
+
+          Value                           2333.443
+          Degrees of Freedom                    15
+          P-Value                           0.0000
+
+SRMR (Standardized Root Mean Square Residual)
+
+          Value for Within                   0.008
+          Value for Between                  0.022
+
+
+
+MODEL RESULTS
+
+                                                    Two-Tailed
+                    Estimate       S.E.  Est./S.E.    P-Value
+
+Within Level
+
+ MM         ON
+    XX                 0.484      0.014     33.506      0.000
+    TT                 0.001      0.003      0.368      0.713
+
+ YY         ON
+    MM                 0.462      0.020     22.921      0.000
+    XX                 0.210      0.020     10.562      0.000
+    TT                 0.024      0.004      6.534      0.000
+
+ MM       WITH
+    YY                 0.000      0.000    999.000    999.000
+
+ Variances
+    XX                 0.977      0.028     34.801      0.000
+
+ Residual Variances
+    YY                 0.792      0.022     36.024      0.000
+    MM                 0.627      0.016     38.082      0.000
+
+Between Level
+
+ MM         ON
+    XX                 0.583      0.063      9.293      0.000
+    Z1                -0.022      0.019     -1.171      0.242
+    Z2                -0.061      0.100     -0.611      0.541
+
+ YY         ON
+    MM                 0.509      0.064      8.012      0.000
+    XX                 0.302      0.059      5.089      0.000
+    Z1                 0.071      0.019      3.663      0.000
+    Z2                 0.156      0.091      1.722      0.085
+
+ MM       WITH
+    YY                 0.000      0.000    999.000    999.000
+
+ Means
+    XX                 2.960      0.061     48.886      0.000
+
+ Intercepts
+    YY                 0.559      0.175      3.202      0.001
+    MM                 1.217      0.192      6.351      0.000
+
+ Variances
+    XX                 0.810      0.078     10.338      0.000
+
+ Residual Variances
+    YY                 0.435      0.050      8.660      0.000
+    MM                 0.548      0.058      9.377      0.000
+
+New/Additional Parameters
+    IW                 0.224      0.012     18.493      0.000
+    IB                 0.297      0.049      6.118      0.000
+    TW                 0.434      0.020     21.855      0.000
+    TB                 0.598      0.059     10.138      0.000
+
+
+QUALITY OF NUMERICAL RESULTS
+
+     Condition Number for the Information Matrix              0.145E-04
+       (ratio of smallest to largest eigenvalue)
+
+
+CONFIDENCE INTERVALS OF MODEL RESULTS
+
+                  Lower .5%  Lower 2.5%    Lower 5%    Estimate    Upper 5%  Upper 2.5%   Upper .5%
+
+Within Level
+
+ MM       ON
+    XX               0.447       0.456       0.460       0.484       0.508       0.512       0.521
+    TT              -0.007      -0.005      -0.004       0.001       0.007       0.008       0.010
+
+ YY       ON
+    MM               0.410       0.423       0.429       0.462       0.495       0.502       0.514
+    XX               0.159       0.171       0.177       0.210       0.243       0.249       0.261
+    TT               0.014       0.017       0.018       0.024       0.030       0.031       0.033
+
+ MM       WITH
+    YY               0.000       0.000       0.000       0.000       0.000       0.000       0.000
+
+ Variances
+    XX               0.904       0.922       0.930       0.977       1.023       1.032       1.049
+
+ Residual Variances
+    YY               0.736       0.749       0.756       0.792       0.829       0.835       0.849
+    MM               0.585       0.595       0.600       0.627       0.654       0.659       0.669
+
+Between Level
+
+ MM       ON
+    XX               0.421       0.460       0.479       0.583       0.686       0.705       0.744
+    Z1              -0.071      -0.059      -0.053      -0.022       0.009       0.015       0.027
+    Z2              -0.318      -0.256      -0.225      -0.061       0.103       0.135       0.196
+
+ YY       ON
+    MM               0.346       0.385       0.405       0.509       0.614       0.634       0.673
+    XX               0.149       0.185       0.204       0.302       0.399       0.418       0.454
+    Z1               0.021       0.033       0.039       0.071       0.102       0.108       0.120
+    Z2              -0.077      -0.022       0.007       0.156       0.305       0.334       0.389
+
+ MM       WITH
+    YY               0.000       0.000       0.000       0.000       0.000       0.000       0.000
+
+ Means
+    XX               2.804       2.841       2.860       2.960       3.059       3.078       3.116
+
+ Intercepts
+    YY               0.109       0.217       0.272       0.559       0.846       0.901       1.009
+    MM               0.723       0.841       0.901       1.217       1.532       1.592       1.710
+
+ Variances
+    XX               0.608       0.656       0.681       0.810       0.939       0.963       1.012
+
+ Residual Variances
+    YY               0.306       0.337       0.353       0.435       0.518       0.534       0.565
+    MM               0.398       0.433       0.452       0.548       0.644       0.663       0.699
+
+New/Additional Parameters
+    IW               0.193       0.200       0.204       0.224       0.244       0.247       0.255
+    IB               0.172       0.202       0.217       0.297       0.377       0.392       0.422
+    TW               0.383       0.395       0.401       0.434       0.467       0.473       0.485
+    TB               0.446       0.483       0.501       0.598       0.695       0.714       0.750
+
+
+TECHNICAL 1 OUTPUT
+
+
+     PARAMETER SPECIFICATION FOR WITHIN
+
+
+           NU
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           LAMBDA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY                 0             0             0             0
+ MM                 0             0             0             0
+ XX                 0             0             0             0
+ TT                 0             0             0             0
+
+
+           THETA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY                 0
+ MM                 0             0
+ XX                 0             0             0
+ TT                 0             0             0             0
+
+
+           ALPHA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+                    0             0             0             0
+
+
+           BETA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY                 0             1             2             3
+ MM                 0             0             4             5
+ XX                 0             0             0             0
+ TT                 0             0             0             0
+
+
+           PSI
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY                 6
+ MM                 0             7
+ XX                 0             0             8
+ TT                 0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR BETWEEN
+
+
+           NU
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+                    0             0             0             0             0
+
+
+           LAMBDA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY                 0             0             0             0             0
+ MM                 0             0             0             0             0
+ XX                 0             0             0             0             0
+ Z1                 0             0             0             0             0
+ Z2                 0             0             0             0             0
+
+
+           THETA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY                 0
+ MM                 0             0
+ XX                 0             0             0
+ Z1                 0             0             0             0
+ Z2                 0             0             0             0             0
+
+
+           ALPHA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+                    9            10            11             0             0
+
+
+           BETA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY                 0            12            13            14            15
+ MM                 0             0            16            17            18
+ XX                 0             0             0             0             0
+ Z1                 0             0             0             0             0
+ Z2                 0             0             0             0             0
+
+
+           PSI
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY                19
+ MM                 0            20
+ XX                 0             0            21
+ Z1                 0             0             0             0
+ Z2                 0             0             0             0             0
+
+
+     PARAMETER SPECIFICATION FOR THE ADDITIONAL PARAMETERS
+
+
+           NEW/ADDITIONAL PARAMETERS
+              IW            IB            TW            TB
+              ________      ________      ________      ________
+                   22            23            24            25
+
+
+     STARTING VALUES FOR WITHIN
+
+
+           NU
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY             1.000         0.000         0.000         0.000
+ MM             0.000         1.000         0.000         0.000
+ XX             0.000         0.000         1.000         0.000
+ TT             0.000         0.000         0.000         1.000
+
+
+           THETA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY             0.000
+ MM             0.000         0.000
+ XX             0.000         0.000         0.000
+ TT             0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+                0.000         0.000         0.000         0.000
+
+
+           BETA
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY             0.000         0.000         0.000         0.000
+ MM             0.000         0.000         0.000         0.000
+ XX             0.000         0.000         0.000         0.000
+ TT             0.000         0.000         0.000         0.000
+
+
+           PSI
+              YY            MM            XX            TT
+              ________      ________      ________      ________
+ YY             1.001
+ MM             0.000         0.844
+ XX             0.000         0.000         0.893
+ TT             0.000         0.000         0.000         8.125
+
+
+     STARTING VALUES FOR BETWEEN
+
+
+           NU
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+                0.000         0.000         0.000         0.000         0.000
+
+
+           LAMBDA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY             1.000         0.000         0.000         0.000         0.000
+ MM             0.000         1.000         0.000         0.000         0.000
+ XX             0.000         0.000         1.000         0.000         0.000
+ Z1             0.000         0.000         0.000         1.000         0.000
+ Z2             0.000         0.000         0.000         0.000         1.000
+
+
+           THETA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY             0.000
+ MM             0.000         0.000
+ XX             0.000         0.000         0.000
+ Z1             0.000         0.000         0.000         0.000
+ Z2             0.000         0.000         0.000         0.000         0.000
+
+
+           ALPHA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+                2.950         2.941         2.960         0.000         0.000
+
+
+           BETA
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY             0.000         0.000         0.000         0.000         0.000
+ MM             0.000         0.000         0.000         0.000         0.000
+ XX             0.000         0.000         0.000         0.000         0.000
+ Z1             0.000         0.000         0.000         0.000         0.000
+ Z2             0.000         0.000         0.000         0.000         0.000
+
+
+           PSI
+              YY            MM            XX            Z1            Z2
+              ________      ________      ________      ________      ________
+ YY             1.001
+ MM             0.000         0.844
+ XX             0.000         0.000         0.893
+ Z1             0.000         0.000         0.000         2.937
+ Z2             0.000         0.000         0.000         0.000         0.125
+
+
+     STARTING VALUES FOR THE ADDITIONAL PARAMETERS
+
+
+           NEW/ADDITIONAL PARAMETERS
+              IW            IB            TW            TB
+              ________      ________      ________      ________
+                0.500         0.500         0.500         0.500
+
+
+TECHNICAL 8 OUTPUT
+
+
+   E STEP  ITER  LOGLIKELIHOOD    ABS CHANGE   REL CHANGE  ALGORITHM
+              1 -0.15137487D+05    0.0000000    0.0000000  EM
+              2 -0.13969855D+05 1167.6311977    0.0771351  EM
+              3 -0.13961827D+05    8.0280009    0.0005747  EM
+              4 -0.13961742D+05    0.0852816    0.0000061  EM
+              5 -0.13961739D+05    0.0027114    0.0000002  EM
+              6 -0.13961739D+05    0.0001316    0.0000000  EM
+
+
+   TECHNICAL 8 OUTPUT FOR THE H1 MODEL
+
+
+   E STEP  ITER  LOGLIKELIHOOD    ABS CHANGE   REL CHANGE  ALGORITHM
+              1 -0.15006196D+05    0.0000000    0.0000000  EM
+              2 -0.13966759D+05 1039.4364828    0.0692672  EM
+              3 -0.13960685D+05    6.0738218    0.0004349  EM
+              4 -0.13960636D+05    0.0493377    0.0000035  EM
+              5 -0.13960635D+05    0.0009223    0.0000001  EM
+              6 -0.13960635D+05    0.0000306    0.0000000  EM
+
+
+   TECHNICAL 8 OUTPUT FOR THE BASELINE MODEL
+
+
+   E STEP  ITER  LOGLIKELIHOOD    ABS CHANGE   REL CHANGE  ALGORITHM
+              1 -0.15119310D+05    0.0000000    0.0000000  EM
+              2 -0.15119309D+05    0.0004953    0.0000000  EM
+              3 -0.15119309D+05    0.0000049    0.0000000  EM
+
+
+     Beginning Time:  23:57:24
+        Ending Time:  23:57:24
+       Elapsed Time:  00:00:00
+
+
+
+MUTHEN & MUTHEN
+3463 Stoner Ave.
+Los Angeles, CA  90066
+
+Tel: (310) 391-9971
+Fax: (310) 391-8971
+Web: www.StatModel.com
+Support: Support@StatModel.com
+
+Copyright (c) 1998-2019 Muthen & Muthen

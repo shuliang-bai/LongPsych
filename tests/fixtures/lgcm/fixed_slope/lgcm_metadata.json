@@ -1,0 +1,65 @@
+{
+  "input_n": 2500,
+  "analysis_n": 2500,
+  "excluded_n": 0,
+  "all_missing_n": 0,
+  "one_wave_n": 1,
+  "n_by_wave": [
+    2413,
+    2402,
+    2387,
+    2410
+  ],
+  "aliases": [
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4"
+  ],
+  "times": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "time_origin": 0,
+  "time_unit": "year",
+  "sample_hash": "927164938bea71b580d08e35739d180f1d9facb520758df6cc109442f7ab5cd7",
+  "warnings": [
+    "最低有效波次只是一项纳入规则，不能保证增长信息充分；MAR需结合研究设计判断。"
+  ],
+  "identification": {
+    "mean_rank": 2,
+    "covariance_rank": 5,
+    "free_moment_parameters": 7,
+    "implied_df": 7,
+    "full_rank": true,
+    "zero_variance_factors": [
+      "S"
+    ],
+    "note": "固定载荷矩映射的局部秩检查；不替代Mplus信息矩阵、样本信息量与适当解检查"
+  },
+  "candidate": {
+    "id": "linear",
+    "processes": [
+      {
+        "process_id": "score",
+        "form": "linear",
+        "factor_variances": {
+          "I": {
+            "mode": "free"
+          },
+          "S": {
+            "mode": "fixed",
+            "value": 0
+          }
+        }
+      }
+    ],
+    "observed_residuals": {
+      "variance": "free_by_wave",
+      "same_wave_cross_process": "none",
+      "pairs": []
+    }
+  }
+}

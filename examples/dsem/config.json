@@ -1,0 +1,45 @@
+{
+  "project": "DSEM_demo",
+  "sample_type": "SIMULATED DATA",
+  "data_file": "demo_SIMULATED.csv",
+  "output_dir": "demo_output",
+  "id": "id",
+  "time": "day",
+  "planned_slots": 40,
+  "time_unit": "一天（每日一次，连续40天）",
+  "missing_codes": [
+    -999
+  ],
+  "x": {
+    "column": "status",
+    "label": "当日被尊重感",
+    "range": null
+  },
+  "y": {
+    "column": "selfesteem",
+    "label": "当日自尊",
+    "range": null
+  },
+  "demographics": [
+    {
+      "column": "age",
+      "label": "年龄",
+      "type": "continuous"
+    },
+    {
+      "column": "sex",
+      "label": "性别",
+      "type": "categorical",
+      "labels": {
+        "1": "类别1",
+        "2": "类别2"
+      }
+    }
+  ],
+  "estimation": {
+    "chains": 4,
+    "min_iterations": 10000,
+    "seed": 20260928
+  },
+  "mplus_executable": null
+}

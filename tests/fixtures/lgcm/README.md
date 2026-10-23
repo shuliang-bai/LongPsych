@@ -1,0 +1,1 @@
+所有输出均来自Mplus 8.3对模拟数据的真实估计；不是实证数据。生成脚本见examples/lgcm与测试验证记录。negative_variance为真实不适当解，预期被诊断阻止。

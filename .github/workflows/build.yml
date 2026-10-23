@@ -1,0 +1,56 @@
+# Builds the macOS and Windows installers when a version tag (v*) is pushed or the workflow is run by hand
+# (Actions → build → Run workflow). Download the installers from the run's Artifacts section.
+name: build
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14          # Apple silicon
+          - os: macos-15-intel    # Intel Mac
+          - os: windows-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        run: PYTHON=python bash packaging/build_mac.sh
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          python -m venv .build-venv
+          .build-venv/Scripts/python -m pip install --upgrade pip
+          .build-venv/Scripts/pip install -r requirements-lock.txt
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        run: .build-venv/Scripts/python -m unittest discover -s tests
+      - name: Build app (Windows)
+        if: runner.os == 'Windows'
+        run: .build-venv/Scripts/python -m PyInstaller --noconfirm packaging/longpsych.spec
+      - name: Build installer (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          VERSION=$(.build-venv/Scripts/python -c 'import longpsych;print(longpsych.__version__)')
+          powershell -NoProfile -Command "Compress-Archive -Path dist\LongPsych -DestinationPath dist\LongPsych-$VERSION-windows.zip -Force"
+          choco install innosetup -y --no-progress
+          ISCC=$(ls "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/c/Program Files/Inno Setup 6/ISCC.exe" 2>/dev/null | head -1)
+          MSYS_NO_PATHCONV=1 "$ISCC" "/DAppVersion=$VERSION" packaging/windows_installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LongPsych-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            dist/*.dmg
+            dist/*-setup.exe
+            dist/*-windows.zip

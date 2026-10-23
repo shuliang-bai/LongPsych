@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.build-venv/
+build/
+dist/
+runs/
+*.run.lock

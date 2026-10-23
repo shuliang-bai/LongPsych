@@ -1,0 +1,130 @@
+完整回归测试（47项）：
+test_bad_and_wrong_output_refused (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_bootstrap_provenance_required (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_compact_indirect_ambiguous_or_missing_request_rejected (test_clpm.CLPMTests) ... ok
+test_compact_indirect_full_report (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_compact_indirect_missing_ci_rejected (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_compact_indirect_wrong_mediator_rejected (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_constraints_and_estimator_guard (test_clpm.CLPMTests) ... ok
+test_duplicate_and_text_rejected (test_clpm.CLPMTests) ... ok
+test_excel_snapshot (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_explicit_covariate_exclusion (test_clpm.CLPMTests) ... ok
+test_four_construct_six_wave_scope (test_clpm.CLPMTests) ... ok
+test_full_report_and_private_export (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_gui_config_without_display (test_clpm.CLPMTests) ... ok
+test_measurement_execution_and_delta (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。输出已绑定本次Mplus调用；估计诊断仍需人工核查。
+ok
+test_measurement_identification (test_clpm.CLPMTests) ... ok
+test_measurement_inputs_tamper_rejected (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_measurement_pending_not_fabricated (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_parser_standardization_and_ci (test_clpm.CLPMTests) ... ok
+test_ri_draft_preserves_mapping (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_saturated_fit_message (test_clpm.CLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_three_construct_full_paths (test_clpm.CLPMTests) ... ok
+test_wide_long_identical (test_clpm.CLPMTests) ... ok
+test_01_adapter_regression (test_longpsych.LongPsychTests) ... ok
+test_02_sid_all_roles (test_longpsych.LongPsychTests) ... ok
+test_03_project_report_and_export (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_04_tampered_data_rejected (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_05_tampered_syntax_rejected (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_06_missing_mplus_failure_recorded (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_07_invalid_output_rejected (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_08_moved_run (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_09_registry_contract (test_longpsych.LongPsychTests) ... ok
+test_10_gui_config_to_core (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_11_duplicate_guard (test_longpsych.LongPsychTests) ... ok
+test_12_lock_and_nonoverwrite (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_13_bound_output_tamper (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+ok
+test_14_process_binding_stub (test_longpsych.LongPsychTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+TEST STUB ONLY
+结果已生成。输出已绑定本次Mplus调用；估计诊断仍需人工核查。
+ok
+test_actual_output_report_and_variance_table (test_riclpm.RICLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_clpm_output_cannot_be_reused (test_riclpm.RICLPMTests) ... ok
+test_decomposition_and_level_of_covariates (test_riclpm.RICLPMTests) ... ok
+test_gui_model_switch_and_config (test_riclpm.RICLPMTests) ... ok
+test_gui_ri_config_roundtrip (test_riclpm.RICLPMTests) ... ok
+test_maximum_dimensions_and_free_lags (test_riclpm.RICLPMTests) ... ok
+test_missing_variance_or_indirect_ci_is_rejected (test_riclpm.RICLPMTests) ... ok
+test_negative_variance_and_nonpositive_matrix_stop_report (test_riclpm.RICLPMTests) ... ok
+test_real_mplus_snapshot (test_riclpm.RICLPMTests) ... ok
+test_registry_and_minimum_waves (test_riclpm.RICLPMTests) ... ok
+test_scope_must_be_explicit (test_riclpm.RICLPMTests) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 144.488s
+
+OK
+
+最后的方差表展示调整后，RI-CLPM定向回归（11项）：
+test_actual_output_report_and_variance_table (test_riclpm.RICLPMTests) ... 数据结构检查通过；统计适用性仍需人工评估。
+准备完成：数据快照、表图与模型语法已保存。
+结果已生成。外部导入的Mplus输出尚未验证与本项目匹配。以下为待核查结果草稿。
+ok
+test_clpm_output_cannot_be_reused (test_riclpm.RICLPMTests) ... ok
+test_decomposition_and_level_of_covariates (test_riclpm.RICLPMTests) ... ok
+test_gui_model_switch_and_config (test_riclpm.RICLPMTests) ... ok
+test_gui_ri_config_roundtrip (test_riclpm.RICLPMTests) ... ok
+test_maximum_dimensions_and_free_lags (test_riclpm.RICLPMTests) ... ok
+test_missing_variance_or_indirect_ci_is_rejected (test_riclpm.RICLPMTests) ... ok
+test_negative_variance_and_nonpositive_matrix_stop_report (test_riclpm.RICLPMTests) ... ok
+test_real_mplus_snapshot (test_riclpm.RICLPMTests) ... ok
+test_registry_and_minimum_waves (test_riclpm.RICLPMTests) ... ok
+test_scope_must_be_explicit (test_riclpm.RICLPMTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.174s
+
+OK

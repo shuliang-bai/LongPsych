@@ -1,0 +1,86 @@
+{
+  "project": "RI-CLPM四波模拟示例",
+  "model_id": "riclpm.panel.continuous",
+  "sample_type": "SIMULATED DATA",
+  "data_file": "demo_SIMULATED.csv",
+  "file_format": "csv",
+  "sheet": 0,
+  "output_dir": "run",
+  "layout": "wide",
+  "id": "ID",
+  "wave_column": "",
+  "waves": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "times": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "constructs": [
+    {
+      "name": "X",
+      "columns": [
+        "X_T1",
+        "X_T2",
+        "X_T3",
+        "X_T4"
+      ],
+      "items": []
+    },
+    {
+      "name": "M",
+      "columns": [
+        "M_T1",
+        "M_T2",
+        "M_T3",
+        "M_T4"
+      ],
+      "items": []
+    },
+    {
+      "name": "Y",
+      "columns": [
+        "Y_T1",
+        "Y_T2",
+        "Y_T3",
+        "Y_T4"
+      ],
+      "items": []
+    }
+  ],
+  "covariates": [
+    "Z"
+  ],
+  "covariate_scope": "random_intercepts",
+  "demographics": [],
+  "estimator": "ML",
+  "equal_ar": true,
+  "equal_cross": true,
+  "indirect": [
+    [
+      0,
+      0,
+      1,
+      2
+    ]
+  ],
+  "bootstrap": 2000,
+  "missing_codes": [
+    -999
+  ],
+  "measurement": {
+    "enabled": false,
+    "correlated_uniqueness": true,
+    "cfi_tolerance": 0.01,
+    "rmsea_tolerance": 0.015
+  },
+  "decimals": 3,
+  "mean_sd": "separate",
+  "correlation_stars": true,
+  "mplus_executable": "/Applications/Mplus/mplus"
+}
