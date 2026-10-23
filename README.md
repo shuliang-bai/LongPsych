@@ -2,85 +2,94 @@
 
 # LongPsych
 
-LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形界面中完成数据导入、变量映射、Mplus 语法生成、模型估计、结果解析和论文材料导出，所有分析都在本机进行。
+English | [中文](README.zh-CN.md)
 
-当前版本：0.5.0
+LongPsych is a desktop workbench for longitudinal analysis in psychology. From a graphical interface it handles data import, variable mapping, Mplus syntax generation, model estimation, output parsing and export of manuscript-ready tables and figures. All analyses run locally on your computer.
 
-## 支持的模型
+Current version: 0.5.0
 
-| 模块 | 范围 |
-|---|---|
-| CLPM 交叉滞后面板模型 | 2–4 个构念、2–6 波连续总分；可选题项纵向测量等值性、协变量、bootstrap 中介 |
-| RI-CLPM 随机截距交叉滞后模型 | 2–4 个构念、3–6 波连续总分；个体内中介 |
-| LGCM 潜增长曲线模型 | 单构念、3–8 波；截距、线性、二次增长；支持真实测量时间 |
-| MLM 日记多层模型 | 随机截距/随机斜率回归、1-1-1 固定斜率中介 |
-| DSEM | 双变量 VAR(1) |
+## Supported models
 
-各模块的适用范围和统计边界见 [v0.4 详细说明与统计边界](docs/v0.4详细说明与统计边界.md)。
+| Module | Research question | Scope |
+|---|---|---|
+| CLPM (cross-lagged panel model) | Does X at one wave predict Y at the next wave, and vice versa? | 2–4 constructs, 2–6 waves of continuous scores; optional longitudinal measurement invariance for items, covariates, bootstrap mediation |
+| RI-CLPM (random-intercept CLPM) | The same question, after separating stable between-person differences so only within-person fluctuations are examined | 2–4 constructs, 3–6 waves of continuous scores; within-person mediation |
+| LGCM (latent growth curve model) | How does a variable change over time, and do people differ in their rate of change? | One construct, 3–8 waves; intercept, linear and quadratic growth; supports individually varying measurement times |
+| MLM (multilevel model for diary data) | Within-person predictive relations in diary or experience-sampling data | Random-intercept / random-slope regression, 1-1-1 fixed-slope mediation |
+| DSEM (dynamic structural equation model) | How do two variables influence each other within persons in intensive longitudinal data? | Bivariate VAR(1) |
 
-## 安装
+**What is a bivariate VAR(1)?** VAR(1) stands for a first-order vector autoregression. The DSEM module analyses two variables, X and Y, together: each person's X and Y at occasion t are predicted by that person's own X and Y at the previous occasion (t−1). This gives four paths:
 
-**macOS（11 或更新）**：下载 `LongPsych-<版本>-mac-arm64.dmg`（Apple 芯片）或 `-mac-x86_64.dmg`（Intel 芯片），打开后把 LongPsych 拖进“应用程序”。第一次打开时如果提示“无法验证开发者”，请在“应用程序”里右键点 LongPsych，选“打开”，再确认一次即可。
+- Autoregressive: X → next X, Y → next Y (inertia or carry-over);
+- Cross-lagged: X → next Y, Y → next X (which variable predicts the other).
 
-**Windows 10/11**：下载并运行 `LongPsych-<版本>-setup.exe`，按提示安装。如果出现 SmartScreen 提示，点“更多信息”→“仍要运行”。
+The "1" means the model looks back one measurement interval. The model is estimated with Bayesian estimation in Mplus, separates stable between-person differences from within-person fluctuations, and lets all four lagged paths vary across persons (random slopes). In this version the covariances among random slopes, and between random slopes and random intercepts, are fixed to zero; covariates, time trends, mediation and moderation are not included.
 
-安装包已内置 Python 和全部依赖，不需要另外安装任何东西。
+The scope and statistical limits of each module are described in detail (in Chinese) in [v0.4详细说明与统计边界.md](docs/v0.4详细说明与统计边界.md).
 
-## 需要 Mplus
+## Installation
 
-模型估计、拟合指标和间接效应由 [Mplus](https://www.statmodel.com/) 计算。LongPsych 不包含 Mplus，你需要自行安装并拥有支持所选模型的许可。不安装 Mplus 时，仍可完成数据检查、描述统计、模型语法生成和结构预览。
+**macOS (11 or later):** download `LongPsych-<version>-mac-arm64.dmg` (Apple silicon) or `-mac-x86_64.dmg` (Intel), open it and drag LongPsych into Applications. If macOS says the developer cannot be verified the first time you open it, right-click LongPsych in Applications, choose "Open" and confirm.
 
-程序会自动查找常见安装位置的 Mplus；找不到时，在“运行”页面手动选择 Mplus 命令行程序（Mac 通常是 `/Applications/Mplus/mplus`，Windows 通常是 `C:\Program Files\Mplus\Mplus.exe`）。
+**Windows 10/11:** download and run `LongPsych-<version>-setup.exe` and follow the installer. If SmartScreen appears, click "More info" → "Run anyway".
 
-## 快速开始
+The installers bundle Python and all dependencies; nothing else needs to be installed.
 
-1. 打开 LongPsych，在首页选择模块。
-2. 点“载入模拟示例”可以先用内置的模拟数据熟悉流程（模拟结果不是研究发现）。
-3. 导入自己的 CSV 或 Excel 数据，按页面提示完成变量映射和模型设定。
-4. 在运行页面选择 Mplus，点“新建并运行全部”。
-5. 在结果工作台查看表格和图形，导出论文材料 ZIP。
+## Mplus is required
 
-## 界面语言（中文 / English）
+Model estimation, fit indices and indirect effects are computed by [Mplus](https://www.statmodel.com/). LongPsych does not include Mplus; you need your own installation with a licence that supports the chosen model. Without Mplus you can still check data, compute descriptive statistics, generate model syntax and preview the model structure.
 
-首页底部的“语言 / Language”可以切换中文和英文界面。报告、表格和图使用创建该次分析时的界面语言；已有结果不会因之后切换语言而改变。需要英文论文材料时，先切到 English 再新建分析。报告文件名仍为 `report_zh.html` 等，内容为所选语言。
+LongPsych looks for Mplus in the usual install locations. If it cannot find it, choose the Mplus command-line program on the Run page (usually `/Applications/Mplus/mplus` on Mac and `C:\Program Files\Mplus\Mplus.exe` on Windows).
 
-数据格式示例见 [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx)，完整操作说明见 [使用手册](docs/LongPsych_完整使用手册.md)。
+## Quick start
 
-## 结果保存在哪里
+1. Open LongPsych and choose a module on the home page.
+2. Click "Load simulated example" to try the workflow with built-in simulated data (simulated results are not research findings).
+3. Import your own CSV or Excel data and complete variable mapping and model settings as prompted.
+4. On the Run page, choose Mplus and click "New analysis: run all".
+5. Review tables and figures in Results Studio and export the manuscript materials ZIP.
 
-每次分析会在 `文稿/LongPsych/runs`（Windows 为 `文档\LongPsych\runs`）下新建一个文件夹，保存数据快照、冻结配置、Mplus 语法与输出、日志和校验值。可以在各模块的输出位置里改到别处。
+## Interface language (中文 / English)
 
-运行文件夹包含原始数据快照，请不要直接公开分享。论文材料 ZIP 只包含统计表、图形和报告草稿，不含原始数据或 ID。
+Use "语言 / Language" at the bottom of the home page to switch between Chinese and English. Reports, tables and figures use the interface language that was active when the analysis was created; existing results do not change if you switch later. For English manuscript materials, switch to English before creating the analysis. Report file names stay `report_zh.html` etc., but their content is in the chosen language.
 
-## 文档
+See [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx) for data format examples and the [user manual](docs/LongPsych_完整使用手册.md) for full instructions (both in Chinese).
 
-- [使用手册](docs/LongPsych_完整使用手册.md)
-- [CLPM / RI-CLPM 上手指南](docs/CLPM_RI_CLPM上手指南.md)
-- [LGCM 上手指南](docs/LGCM_上手指南.md)
-- [MLM 日记多层模型使用说明](docs/MLM_日记多层模型使用说明.md)
-- [结果工作台说明](docs/结果工作台统一说明.md)
-- [验证记录](docs/VALIDATION.md)、[更新日志](docs/CHANGELOG.md)
+## Where results are saved
 
-## 从源码运行
+Each analysis creates a new folder under `Documents/LongPsych/runs` containing a data snapshot, the frozen configuration, Mplus input and output, logs and checksums. You can change the output location in each module.
 
-需要 Python 3.10–3.13（含 Tkinter）。macOS 双击 `启动_Mac.command`，Windows 双击 `启动_Windows.bat`，或在项目目录运行 `python launch.py`。首次启动会询问是否安装依赖。
+Run folders contain a snapshot of the raw data, so do not share them publicly. The manuscript materials ZIP contains only statistical tables, figures and draft text, without raw data or IDs.
 
-运行测试：`python -m unittest discover -s tests`
+## Documentation (Chinese)
 
-## 构建安装包
+- [User manual](docs/LongPsych_完整使用手册.md)
+- [CLPM / RI-CLPM getting started](docs/CLPM_RI_CLPM上手指南.md)
+- [LGCM getting started](docs/LGCM_上手指南.md)
+- [MLM diary multilevel model guide](docs/MLM_日记多层模型使用说明.md)
+- [Results Studio guide](docs/结果工作台统一说明.md)
+- [Validation records](docs/VALIDATION.md), [changelog](docs/CHANGELOG.md)
 
-- macOS：安装 python.org 的 Python 3.12，然后运行 `packaging/build_mac.sh`，生成 `dist/LongPsych-<版本>-mac-<芯片>.dmg`。
-- Windows：安装 python.org 的 Python 3.12（勾选 tcl/tk），运行 `packaging\build_windows.bat`；装有 Inno Setup 时再运行 `iscc packaging\windows_installer.iss` 生成安装程序。
-- GitHub：在仓库的 Actions → build 页面点 “Run workflow”，或推送 `v*` 版本标签，`.github/workflows/build.yml` 会同时构建 Mac（Apple 芯片和 Intel）与 Windows 安装包，在该次运行的 Artifacts 里下载。
+## Running from source
 
-构建脚本会先跑完全部自动测试，测试不通过不会打包。依赖版本锁定在 `requirements-lock.txt`。
+Requires Python 3.10–3.13 with Tkinter. On macOS double-click `启动_Mac.command`, on Windows double-click `启动_Windows.bat`, or run `python launch.py` in the project folder. On first launch it asks whether to install dependencies.
 
-## 许可证
+Run the tests: `python -m unittest discover -s tests`
 
-Copyright (C) 2026 华南师范大学（South China Normal University）
+## Building the installers
 
-作者：白舒靓（Bai Shuliang），华南师范大学心理学院。本软件由国家自然科学基金资助开发。
+- macOS: install Python 3.12 from python.org, then run `packaging/build_mac.sh` to produce `dist/LongPsych-<version>-mac-<arch>.dmg`.
+- Windows: install Python 3.12 from python.org (with tcl/tk), run `packaging\build_windows.bat`; with Inno Setup installed, run `iscc packaging\windows_installer.iss` to produce the installer.
+- GitHub: on the repository's Actions → build page click "Run workflow", or push a `v*` version tag. `.github/workflows/build.yml` builds the Mac (Apple silicon and Intel) and Windows installers; download them from that run's Artifacts.
 
-本程序是自由软件，以 [GNU General Public License v3.0](LICENSE) 发布。你可以在该许可证条款下再分发和修改本程序。本程序不附带任何担保。第三方组件的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+The build scripts run the full test suite first and do not package if any test fails. Dependency versions are pinned in `requirements-lock.txt`.
 
-分析结果的统计解释由使用者负责。软件的检查和提示不能替代研究设计、样本量论证和方法学判断。
+## License
+
+Copyright (C) 2026 South China Normal University (华南师范大学)
+
+Author: Bai Shuliang (白舒靓), School of Psychology, South China Normal University.
+
+This program is free software, released under the [GNU General Public License v3.0](LICENSE). You may redistribute and modify it under the terms of that licence. This program comes with no warranty. Licences of third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Users are responsible for the statistical interpretation of results. The software's checks and warnings do not replace study design, sample-size justification or methodological judgement.
