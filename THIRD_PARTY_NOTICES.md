@@ -18,6 +18,7 @@ LongPsych 本身以 GNU General Public License v3.0（见 `LICENSE`）发布。�
 | pytz、six | 时区与兼容 | MIT |
 | tzdata | 时区数据 | Apache-2.0 |
 | PyInstaller 引导程序 | 打包 | GPL-2.0+ 附打包例外（允许分发打包后的程序） |
+| Inno Setup 及其简体中文界面文件（packaging/ChineseSimplified.isl，Zhenghan Yang 维护） | Windows 安装程序 | Inno Setup License（允许免费再分发） |
 
 ## Mplus
 
