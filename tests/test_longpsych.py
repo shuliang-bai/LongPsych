@@ -5,6 +5,7 @@ from unittest.mock import patch
 import pandas as pd
 from longpsych.bootstrap import registry,DEFAULT_MODEL
 from longpsych.models.dsem.plugin import DSEMPlugin
+from longpsych.models.dsem.legacy import pipeline as legacy
 from longpsych.core.workflow import Workflow
 from longpsych.core.project import Project
 from longpsych.core.io import read_json,sha256,write_json
@@ -43,8 +44,18 @@ class LongPsychTests(unittest.TestCase):
    self.assertEqual((a/name).read_bytes(),(b/name).read_bytes(),name)
   for out in (a,b):(out/'model.out').write_text(FIXTURE)
   old.report(self.c,a);self.plugin.generate_results(self.c,bundle)
+  # 0.5.0 adds one paragraph naming the random-effect covariance specification; everything else must match v0.2.
+  note=('\n\n'+legacy.covariance_note(self.c)).encode()
   for name in ('table3_lag_effects.csv','figure3_lag_effects.png','results_zh.md','report_zh.md'):
-   self.assertEqual((a/name).read_bytes(),(b/name).read_bytes(),name)
+   new=(b/name).read_bytes()
+   if name.endswith('.md'):self.assertEqual(new.count(note),1,name);new=new.replace(note,b'')
+   self.assertEqual((a/name).read_bytes(),new,name)
+ def test_random_effect_covariance_choice(self):
+  self.prepare();inp=(self.base/'run/model.inp').read_text();self.assertIn('xy WITH yx@0;',inp)
+  c=copy.deepcopy(self.c);c['estimation']['random_effect_covariance']='free';c['output_dir']='free'
+  self.w.execute('prepare',DEFAULT_MODEL,c,self.base);inp=(self.base/'free/model.inp').read_text()
+  self.assertIn('x y ax ay xy yx WITH x y ax ay xy yx;',inp);self.assertNotIn('@0',inp)
+  self.assertIn('自由估计',(self.base/'free/methods_zh.md').read_text())
  def test_02_sid_all_roles(self):
   d=pd.read_csv(self.c['data_file']);baseline=self.base/'base';baseline.mkdir();old.prepare(self.c,self.base,baseline)
   expected=(baseline/'model.dat').read_bytes()

@@ -9,7 +9,21 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 from ....runtime import popen_options
+from ....core.mplus import output_warnings
 ROOT = Path(__file__).resolve().parent
+
+
+def covariance_mode(c):
+    """'free' estimates all between-level covariances of random intercepts and slopes; 'zero' fixes them at 0 (runs made before 0.5.0 used 'zero')."""
+    return c['estimation'].get('random_effect_covariance','zero')
+
+def covariance_text(c):
+    if covariance_mode(c)=='free':return tr('个体间层面的随机截距与四条随机斜率之间的协方差全部自由估计（McNeish与Hamaker, 2020的默认设定）；残差方差不设为随机。')
+    return tr('本版将随机斜率相互之间及其与随机截距的协方差固定为零；残差方差不设为随机。这些是简化约束，必须评估其适用性。')
+
+def covariance_note(c):
+    if covariance_mode(c)=='free':return tr('随机效应协方差设定：随机截距与随机斜率之间的协方差全部自由估计。')
+    return tr('随机效应协方差设定：随机截距与随机斜率之间的协方差全部固定为零（简化模型）。这一约束可能改变交叉滞后结论，报告前应与协方差自由估计的模型比较。')
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -107,6 +121,14 @@ def prepare(c, base, out):
     axs[0].legend(ncol=3,fontsize=8,loc='upper right')
     axs[0].set_title(c['sample_type']+' | first 6 IDs (illustration only)'); axs[-1].set_xlabel('Scheduled slot')
     fig.tight_layout(); fig.savefig(out/'figure2_series.png',dpi=220); plt.close(fig)
+    free=covariance_mode(c)=='free'
+    between=' x y ax ay xy yx WITH x y ax ay xy yx;\n' if free else ''' x WITH y;
+ x WITH ax@0 ay@0 xy@0 yx@0;
+ y WITH ax@0 ay@0 xy@0 yx@0;
+ ax WITH ay@0 xy@0 yx@0;
+ ay WITH xy@0 yx@0;
+ xy WITH yx@0;
+'''
     inp=f'''TITLE: Bivariate continuous DSEM VAR(1) template v0.1;
 DATA: FILE = model.dat;
 VARIABLE:
@@ -134,17 +156,11 @@ MODEL:
  %BETWEEN%
  [x y ax ay xy yx];
  x y ax ay xy yx;
- x WITH y;
- x WITH ax@0 ay@0 xy@0 yx@0;
- y WITH ax@0 ay@0 xy@0 yx@0;
- ax WITH ay@0 xy@0 yx@0;
- ay WITH xy@0 yx@0;
- xy WITH yx@0;
-OUTPUT: TECH1 TECH8 CINTERVAL;
+{between}OUTPUT: TECH1 TECH8 CINTERVAL;
 PLOT: TYPE = PLOT2;
 '''
     (out/'model.inp').write_text(inp,encoding='ascii')
-    method=trf('# 方法草稿（准备阶段；估计完成后需结合实际日志修订）\n采用双变量两层动态结构方程模型，研究{0}（X）和{1}（Y）在个体内的时序联系。模型将个体间稳定差异与个体内波动分离，包含两条一阶自回归及两条交叉滞后路径。时间单位为{2}，一阶滞后对应一个计划测量间隔。模型同时估计两变量的个体间均值协方差和个体内同期残差协方差。\n\n四条滞后斜率允许在个体间变化。本版将随机斜率相互之间及其与随机截距的协方差固定为零；残差方差不设为随机。这些是简化约束，必须评估其适用性。未加入人口学协变量、班级层级、时间趋势、中介或调节。连续型得分以原始单位输入，报告非标准化参数，不用手工个体均值中心化代替模型内分解。\n\n拟使用 Mplus 贝叶斯估计，{3}条链，BITERATIONS 最小迭代参数为{4}，随机种子{5}，BCONVERGENCE=0.01。该设置不等于实际迭代次数或收敛证明。使用软件默认先验；正式报告必须依据实际版本说明各参数先验，并开展必要的先验敏感性与迭代加倍检查。缺失保留为缺失，未用均值插补；推断仍依赖适用的缺失机制假设。需报告实际软件版本、迭代次数、链诊断和模型检验。\n\n每人采用共同的1至{6}计划时间网格，缺失时点不压缩。人口学指标按唯一被试汇总，分类百分比分母为该变量非缺失人数。重复记录的汇总标准差、个体均值的标准差和个体内标准差分别报告。\n', c['x']['label'], c['y']['label'], c['time_unit'], c['estimation']['chains'], c['estimation']['min_iterations'], c['estimation']['seed'], c['planned_slots'])
+    method=trf('# 方法草稿（准备阶段；估计完成后需结合实际日志修订）\n采用双变量两层动态结构方程模型，研究{0}（X）和{1}（Y）在个体内的时序联系。模型将个体间稳定差异与个体内波动分离，包含两条一阶自回归及两条交叉滞后路径。时间单位为{2}，一阶滞后对应一个计划测量间隔。模型同时估计两变量的个体间均值协方差和个体内同期残差协方差。\n\n四条滞后斜率允许在个体间变化。{7}未加入人口学协变量、班级层级、时间趋势、中介或调节。连续型得分以原始单位输入，报告非标准化参数，不用手工个体均值中心化代替模型内分解。\n\n拟使用 Mplus 贝叶斯估计，{3}条链，BITERATIONS 最小迭代参数为{4}，随机种子{5}，BCONVERGENCE=0.01。该设置不等于实际迭代次数或收敛证明。使用软件默认先验；正式报告必须依据实际版本说明各参数先验，并开展必要的先验敏感性与迭代加倍检查。缺失保留为缺失，未用均值插补；推断仍依赖适用的缺失机制假设。需报告实际软件版本、迭代次数、链诊断和模型检验。\n\n每人采用共同的1至{6}计划时间网格，缺失时点不压缩。人口学指标按唯一被试汇总，分类百分比分母为该变量非缺失人数。重复记录的汇总标准差、个体均值的标准差和个体内标准差分别报告。\n', c['x']['label'], c['y']['label'], c['time_unit'], c['estimation']['chains'], c['estimation']['min_iterations'], c['estimation']['seed'], c['planned_slots'], covariance_text(c))
     (out/'methods_zh.md').write_text(method,encoding='utf-8')
     notes=trf('# 表注与图注\n表1 人口学特征。连续变量表示为均值（标准差），分类变量表示为人数（百分比）；按唯一参与者计数。百分比分母为该人口学变量非缺失人数，并列出缺失人数。本表仅描述输入样本，不自动代表全部招募样本。\n\n表2 描述统计。pooled 指全部非缺失观测的汇总；person_mean 指先计算每人均值，再跨人汇总；mean_person_within_sd 指各人内部标准差的算术均值。这些描述量不等同于模型估计的层内/层间方差或ICC。\n\n图1 完整测量次数分布。完整指同一计划时点X与Y均非缺失；计划次数为每人{0}次。\n\n图2 个体时间序列示例。X为{1}，Y为{2}。仅展示按ID排序的前6人，非代表性抽样；缺失位置断线，横轴为计划测量时点。用于检查趋势和波动，不作为总体效应证据。\n\n估计完成后的表3和图3：群体平均自回归及交叉滞后效应。点为Mplus报告的后验点估计，线为95%等尾可信区间，参数为非标准化尺度；区间包含零不能表述为证明无效应。图表不直接表示个体效应或因果关系。\n', c['planned_slots'], c['x']['label'], c['y']['label'])
     (out/'captions_zh.md').write_text(notes,encoding='utf-8')
@@ -198,13 +214,15 @@ def report(c,out):
         finding=tr('95%可信区间包含零，当前估计仍存在方向不确定性') if r.lower95<=0<=r.upper95 else trf('95%可信区间位于零的{0}侧', tr("正") if r.lower95>0 else tr("负"))
         lines.append(trf('{0}的群体平均非标准化系数为{1:.3f}，95%等尾可信区间为[{2:.3f}, {3:.3f}]；{4}。', r.path, r.estimate, r.lower95, r.upper95, finding))
     lines.append(tr('交叉滞后系数表示控制前一时点两变量后、相对个体通常水平的预测联系；不能直接解释为因果或所有人的共同效应。随机效应方差及其他参数仍需从原始输出核查，本表仅展示四条平均滞后路径。'))
+    lines.append(covariance_note(c))
+    warnings=output_warnings(text)
+    if warnings:lines.append(tr('Mplus输出警告（须逐条核查后再报告结果）：')+'\n'+'\n'.join('- '+w for w in warnings))
     (out/'results_zh.md').write_text('\n\n'.join(lines),encoding='utf-8')
     fig,ax=plt.subplots(figsize=(7,4)); ypos=np.arange(4)
     ax.errorbar(p.estimate,ypos,xerr=np.vstack([p.estimate-p.lower95,p.upper95-p.estimate]),fmt='o',color='#2f718e',capsize=4)
     ax.axvline(0,color='grey',ls='--',lw=1); ax.set_yticks(ypos,p.parameter)
     ax.set_xlabel('Unstandardized estimate and 95% equal-tail credible interval'); ax.set_title(c['sample_type']+' | '+('Reviewed draft' if approved else 'PRELIMINARY'))
     fig.tight_layout(); fig.savefig(out/'figure3_lag_effects.png',dpi=220); plt.close(fig)
-    warnings=[line.strip() for line in text.splitlines() if 'WARNING' in line or 'ERROR' in line]
     dump(out/'estimation_status.json',{'normal_termination':True,'review_complete':approved,'warning_lines':warnings,'review':review})
     sections=['participants_zh.md','methods_zh.md','results_zh.md','captions_zh.md']
     (out/'report_zh.md').write_text('\n\n---\n\n'.join((out/x).read_text(encoding='utf-8') for x in sections),encoding='utf-8')

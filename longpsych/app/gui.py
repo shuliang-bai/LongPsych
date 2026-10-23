@@ -4,7 +4,7 @@ from .result_ui import ResultsStudio,ReviewPanel
 from pathlib import Path
 import csv, datetime, json, os, queue, subprocess, sys, threading
 import tkinter as tk
-from .common_ui import configure_window,return_home,readable_text,set_document,scroll_form,table,fill_table,open_manual
+from .common_ui import configure_window,return_home,readable_text,set_document,scroll_form,table,fill_table,open_manual,bind_choices
 from tkinter import ttk, filedialog, messagebox
 
 from .. import __version__
@@ -40,7 +40,7 @@ def build_config(values, demographics, output):
       'id':values['id'],'time':values['time'],'planned_slots':slots,'time_unit':values['unit'],
       'missing_codes':codes,'x':{'column':values['x'],'label':values['xlabel'],'range':bounds('x')},
       'y':{'column':values['y'],'label':values['ylabel'],'range':bounds('y')},'demographics':demographics,
-      'estimation':{'chains':chains,'min_iterations':iterations,'seed':int(values['seed'])},
+      'estimation':{'chains':chains,'min_iterations':iterations,'seed':int(values['seed']),'random_effect_covariance':values.get('recov','free')},
       'mplus_executable':values['mplus'].strip() or None}
 
 class App:
@@ -51,7 +51,7 @@ class App:
         style=ttk.Style(); style.theme_use('clam'); style.configure('TButton',padding=7); style.configure('TNotebook.Tab',padding=(18,8))
         self.v={}; self.combos={}; self.demo_rows=[]; self.demographics=[]; self.events=queue.Queue(); self.busy=False; self.active=None; self.process=None
         default={'name':tr('我的DSEM研究'),'data':'','id':'','time':'','x':'','y':'','xlabel':'','ylabel':'','slots':'40','unit':tr('一天（每日一次）'),
-          'sample':tr('真实数据'),'xmin':'','xmax':'','ymin':'','ymax':'','missing':'-999','chains':'4','iterations':'10000','seed':'20260928','mplus':default_mplus(),
+          'sample':tr('真实数据'),'xmin':'','xmax':'','ymin':'','ymax':'','missing':'-999','chains':'4','iterations':'10000','seed':'20260928','recov':'free','mplus':default_mplus(),
           'outputbase':str(runs_dir())}
         for k,val in default.items(): self.v[k]=tk.StringVar(value=val)
         header=ttk.Frame(root,padding=(20,16)); header.pack(fill='x')
@@ -112,6 +112,7 @@ class App:
         self.entry(g,tr('结果保存位置'),'outputbase',0,width=70); ttk.Button(g,text=tr('浏览…'),command=self.choose_output).grid(row=0,column=2)
         self.entry(g,tr('Mplus 程序'),'mplus',1,width=70); ttk.Button(g,text=tr('浏览…'),command=self.choose_mplus).grid(row=1,column=2)
         self.entry(g,tr('链数'),'chains',2); self.entry(g,tr('最小迭代次数'),'iterations',3); self.entry(g,tr('随机种子'),'seed',4)
+        self.combo(g,tr('随机效应协方差'),'recov',5);bind_choices(self.combos['recov'],self.v['recov'],[('free',tr('自由估计（推荐）')),('zero',tr('固定为 0（简化模型）'))])
         ttk.Label(self.run_tab,text=tr('不安装Mplus也能完成准备。完整估计需要可运行DSEM的Mplus版本与许可；Mac请选择应用包内命令行可执行程序，或填写可用的mplus命令。'),wraplength=930).pack(anchor='w',pady=8)
         b=ttk.Frame(self.run_tab); b.pack(fill='x',pady=8)
         self.buttons=[]
@@ -230,7 +231,7 @@ class App:
             vals={'name':c['project'],'id':c['id'],'time':c['time'],'x':c['x']['column'],'y':c['y']['column'],'xlabel':c['x']['label'],'ylabel':c['y']['label'],
             'slots':str(c['planned_slots']),'unit':c['time_unit'],'sample':tr('模拟数据') if c['sample_type']=='SIMULATED DATA' else tr('真实数据'),
             'missing':','.join(map(str,c['missing_codes'])),'chains':str(c['estimation']['chains']),'iterations':str(c['estimation']['min_iterations']),
-            'seed':str(c['estimation']['seed']),'mplus':c['mplus_executable'] or '', 'outputbase':str(folder.parent)}
+            'seed':str(c['estimation']['seed']),'recov':c['estimation'].get('random_effect_covariance','zero'),'mplus':c['mplus_executable'] or '', 'outputbase':str(folder.parent)}
             for k in ['x','y']:
                 bounds=c[k].get('range'); vals[k+'min']=str(bounds[0]) if bounds else ''; vals[k+'max']=str(bounds[1]) if bounds else ''
             for k,v in vals.items(): self.v[k].set(v)

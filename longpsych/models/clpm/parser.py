@@ -2,6 +2,7 @@
 from ...i18n import tr,trf
 import re
 from pathlib import Path
+from ...core.mplus import output_warnings
 NUM=r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[EeDd][-+]?\d+)?'
 def numbers(s):return [float(v.replace('D','E')) for v in re.findall(NUM,s)]
 def fit(text):
@@ -107,7 +108,7 @@ def parse(path):
                     if ci:row.update(ci_lower=vals[1],ci_upper=vals[5])
                     else:row.update(estimate=vals[0],se=vals[1],z=vals[2],p=vals[3])
                     stack=[]
-    warnings=[line.strip() for line in text.splitlines() if any(v in line.upper() for v in ('WARNING','NOT POSITIVE DEFINITE','COULD NOT','NON-POSITIVE','NOT CONVERGE'))]
+    warnings=output_warnings(text)
     if any(r.get('se',0)<0 or abs(r.get('estimate',0))>=999 for r in list(rows.values())+list(ind.values())):warnings.append('Extreme estimate / sentinel: inspect original output')
     est=re.search(r'^\s*Estimator\s+(MLR|ML)\s*$',text,re.M)
     boot=re.search(r'Number of bootstrap draws\s+Requested\s+(\d+)\s+Completed\s+(\d+)',text)

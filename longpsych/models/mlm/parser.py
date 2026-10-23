@@ -2,6 +2,7 @@ from ...i18n import tr,trf
 import re
 from pathlib import Path
 from ..clpm.parser import NUM
+from ...core.mplus import output_warnings,is_serious
 def check_spec(path,expected):
     text=Path(path).read_text(errors='replace')
     match=re.search(r'INPUT INSTRUCTIONS\s*(.*?)(?=INPUT READING TERMINATED NORMALLY|\*\*\* WARNING|\*\*\* ERROR)',text,re.S)
@@ -42,9 +43,8 @@ def parse(path,expected,n):
         if r['section']=='ON' or (r['section']=='New/Additional Parameters') or (r['section']=='Means' and r['term']=='SL'):
             if r.get('se',0)<=0 or 'ci_lower' not in r:issues.append(tr('参数标准误或区间不可用：')+str((r['level'],r['target'],r['term'])))
     if not parameters:issues.append(tr('未提取任何模型参数'))
-    for phrase in ('NOT POSITIVE DEFINITE','NON-POSITIVE DEFINITE','COULD NOT BE COMPUTED','NO CONVERGENCE','STANDARD ERRORS MAY NOT BE TRUSTWORTHY'):
-        if phrase in text.upper():issues.append(phrase)
+    warnings=output_warnings(text);issues+=[w for w in warnings if is_serious(w)]
     def number(pattern):
         m=re.search(pattern+r'\s+('+NUM+')',text);return float(m[1]) if m else None
-    diagnostics={'normal_termination':True,'automatic_convergence_verified':False,'publishable':not issues,'required_failures':issues,'loglikelihood':number(r'H0 Value'),'n_parameters':number('Number of Free Parameters'),'AIC':number(r'Akaike \(AIC\)'),'BIC':number(r'Bayesian \(BIC\)'), 'warnings':[s.strip() for s in text.splitlines() if 'WARNING' in s]}
+    diagnostics={'normal_termination':True,'automatic_convergence_verified':False,'publishable':not issues,'required_failures':issues,'loglikelihood':number(r'H0 Value'),'n_parameters':number('Number of Free Parameters'),'AIC':number(r'Akaike \(AIC\)'),'BIC':number(r'Bayesian \(BIC\)'), 'warnings':warnings}
     return parameters,diagnostics

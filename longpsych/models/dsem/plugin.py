@@ -4,6 +4,7 @@ from dataclasses import asdict
 from .legacy import pipeline as legacy
 from ...core.contracts import ModelInfo,EligibilityResult,Bundle,AnalysisResult
 from ...core.io import sha256,read_json
+from ...core.mplus import output_warnings
 
 class DSEMPlugin:
     """Compatibility adapter. prepare/report remain bundled in this release."""
@@ -38,7 +39,7 @@ class DSEMPlugin:
               'mplus_section':'Between Level / Means or Intercepts','parameter_type':'population_mean_random_slope',
               'estimate_kind':'software_reported','interval_type':'equal_tail_credible','interval_level':.95,'standardization':'unstandardized'})
         return AnalysisResult(parameters,{'normal_termination':True,'automatic_convergence_verified':False,
-            'warning_lines':[s.strip() for s in text.splitlines() if 'WARNING' in s or 'ERROR' in s]},sha256(path))
+            'warning_lines':output_warnings(text)},sha256(path))
     def generate_tables(self,bundle):return sorted(bundle.directory.glob('table*.csv'))
     def generate_figures(self,bundle):return sorted(bundle.directory.glob('figure*.png'))
     def generate_methods(self,bundle):return bundle.directory/'methods_zh.md'

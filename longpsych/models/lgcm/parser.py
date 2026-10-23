@@ -4,12 +4,14 @@ from pathlib import Path
 import re
 import numpy as np
 from ...core.io import sha256
+from ...core.mplus import output_warnings,is_serious
 from ..clpm.parser import NUM,fit
 
-def value(token,field):
+def value(token,field,standardized=False):
     if not re.fullmatch(NUM,token):return None
     v=float(token.upper().replace('D','E'))
-    if not np.isfinite(v) or (field=='p' and not 0<=v<=1) or (field=='se' and (v<0 or v==999)) or (field=='z' and abs(v)==999):return None
+    # Mplus prints 999 for quantities it cannot compute (e.g. standardized values when a variance is negative).
+    if not np.isfinite(v) or (field=='p' and not 0<=v<=1) or (field=='se' and (v<0 or v==999)) or (field=='z' and abs(v)==999) or (standardized and v==999):return None
     return v
 
 def parse(path):
@@ -36,10 +38,10 @@ def parse(path):
                 row=rows.setdefault(key,{'group_id':'single','section':section,'lhs':left,'rhs':right,'standardization':std,'output_hash':h})
                 if ci:
                     if 'ci_source_line' in row:raise ValueError(tr('输出出现重复CI参数区段，拒绝覆盖'))
-                    row.update(ci_lower=value(tokens[1],'ci'),ci_upper=value(tokens[5],'ci'),ci_source_line=lineno,ci_raw_tokens=tokens,ci_type='Mplus 95% interval')
+                    row.update(ci_lower=value(tokens[1],'ci',std!='unstandardized'),ci_upper=value(tokens[5],'ci',std!='unstandardized'),ci_source_line=lineno,ci_raw_tokens=tokens,ci_type='Mplus 95% interval')
                 else:
                     if 'source_line' in row:raise ValueError(tr('输出出现重复参数区段，拒绝覆盖'))
-                    row.update(dict(zip(('estimate','se','z','p'),[value(v,k) for v,k in zip(tokens,('estimate','se','z','p'))])))
+                    row.update(dict(zip(('estimate','se','z','p'),[value(v,k,std!='unstandardized') for v,k in zip(tokens,('estimate','se','z','p'))])))
                     row.update(source_line=lineno,raw_tokens=tokens)
                 continue
         if s and not s.startswith(('Estimate','Two-Tailed','Lower','Upper')):section=None;lhs=None
@@ -49,7 +51,7 @@ def parse(path):
         LL=get(r'^\s*H0 Value\s+('+NUM+')'),n_parameters=get(r'^\s*Number of Free Parameters\s+(\d+)'),
         H0_scaling=get(r'^\s*H0 Scaling Correction Factor\s+('+NUM+')'))
     estimator=re.search(r'^\s*Estimator\s+(MLR|ML)\s*$',text,re.M)
-    warnings=[line.strip() for line in text.splitlines() if any(w in line.upper() for w in ('WARNING','NOT POSITIVE DEFINITE','NON-POSITIVE','COULD NOT','NOT CONVERGE'))]
+    warnings=output_warnings(text)
     return {'parameters':list(rows.values()),'fit':f,'estimator':estimator[1] if estimator else None,'N':get(r'^\s*Number of observations\s+(\d+)'),
             'normal_termination':True,'warnings':warnings,'raw_output_hash':h}
 
@@ -75,8 +77,7 @@ def diagnose(raw,index,factors):
                 if row.get(k) is None:issues.append(tr('缺少')+k+tr('：')+str(key))
             if row.get('se') is not None and row['se']<=0:issues.append(tr('自由参数SE为0或不可判定：')+str(key))
         if spec['section'] in ('Variances','Residual Variances') and row.get('estimate') is not None and row['estimate']<0:issues.append(tr('负方差（不适当解）：')+spec['lhs'])
-    for warning in raw['warnings']:
-        if any(s in warning.upper() for s in ('NOT POSITIVE DEFINITE','NON-POSITIVE','COULD NOT','NOT CONVERGE')):issues.append(warning)
+    issues+=[w for w in raw['warnings'] if is_serious(w)]
     psi=np.zeros((len(factors),len(factors)));complete=True
     for i,a in enumerate(factors):
         for j,b in enumerate(factors):

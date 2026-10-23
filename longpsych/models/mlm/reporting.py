@@ -49,7 +49,11 @@ def results(c,out):
     text=tr('# 多层日记模型结果\n\n')+trf('{0}；X={1}，Y={2}{3}。\n\n',c['sample_type'],c['x'],c['y'],trf('，M={0}',c['m']) if c['mode']=='mediation' else '')
     text+=trf('共同分析样本：{0} 人、{1} 条记录；因缺失排除 {2} 条，因仅剩一次有效测量排除 {3} 条。\n\n', meta['persons'], meta['analysis_rows'], meta['excluded_missing_rows'], meta['excluded_singleton_rows'])
     text+=tr('空模型 ICC：')+(f'{icc:.3f}' if icc is not None else tr('未获得可解释估计'))+tr('。\n\n')
-    text+=(tr('必要自动检查通过，仍须人工检查模型假设与时间依赖。\n\n') if diag['publishable'] else tr('必要自动检查未通过，以下仅为诊断参数，不生成效应结论。\n\n')+'\n'.join(map(str,diag['required_failures']))+'\n\n')
+    notes=[w for w in diag.get('warnings',[]) if w not in diag['required_failures']]
+    if not diag['publishable']:text+=tr('必要自动检查未通过，以下仅为诊断参数，不生成效应结论。\n\n')+'\n'.join(map(str,diag['required_failures']))+'\n\n'
+    elif notes:text+=tr('必要自动检查通过，但Mplus输出了警告；须逐条核查后再报告结果，并人工检查模型假设与时间依赖。\n\n')
+    else:text+=tr('必要自动检查通过，仍须人工检查模型假设与时间依赖。\n\n')
+    if notes:text+=tr('Mplus输出警告（须逐条核查后再报告结果）：')+'\n'+'\n'.join('- '+w for w in notes)+'\n\n'
     if diag['publishable']:
         for r in rows:
             if (r['section']=='ON' and r['term'] in ('XW','XB','XX','MM')) or (r['section']=='Means' and r['term']=='SL') or (r['level']=='DERIVED' and r['term'] in ('IW','IB')):

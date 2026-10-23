@@ -44,7 +44,7 @@ def results(c,out):
     display=pd.DataFrame(rows);display.to_csv(out/'table4_growth_parameters.csv',index=False,encoding='utf-8-sig')
     pd.DataFrame([raw['fit']]).to_csv(out/'table3_fit.csv',index=False,encoding='utf-8-sig')
     source=tr('本机Mplus输出已绑定本次调用；仍需核查估计诊断。') if result['source']=='internal_bound' else tr('外部导入输出，数据来源未能独立验证；仅为待核查草稿。')
-    reasons=raw['required_failures'];status=tr('必要自动检查通过，仍需人工审阅。') if raw['publishable'] else tr('停止生成增长结论：')+tr('；').join(reasons)
+    reasons=raw['required_failures'];status=(tr('必要自动检查通过，但Mplus输出了警告；须逐条核查后再报告结果。') if raw['warnings'] else tr('必要自动检查通过，仍需人工审阅。')) if raw['publishable'] else tr('停止生成增长结论：')+tr('；').join(reasons)
     text=tr('# LGCM 结果草稿\n\n')+source+'\n\n'+status+'\n\n'
     if c.get('sample_type')=='simulated':text+=tr('**SIMULATED：模拟示例，不是实证研究结果。**\n\n')
     if raw['publishable']:

@@ -23,7 +23,7 @@ Current version: 0.5.0
 - Autoregressive: X → next X, Y → next Y (inertia or carry-over);
 - Cross-lagged: X → next Y, Y → next X (which variable predicts the other).
 
-The "1" means the model looks back one measurement interval. The model is estimated with Bayesian estimation in Mplus, separates stable between-person differences from within-person fluctuations, and lets all four lagged paths vary across persons (random slopes). In this version the covariances among random slopes, and between random slopes and random intercepts, are fixed to zero; covariates, time trends, mediation and moderation are not included.
+The "1" means the model looks back one measurement interval. The model is estimated with Bayesian estimation in Mplus, separates stable between-person differences from within-person fluctuations, and lets all four lagged paths vary across persons (random slopes). By default the covariances among the random intercepts and random slopes are freely estimated (the McNeish & Hamaker, 2020 default); a simplified model that fixes them to zero is available as an option, and the report states which one was used. Covariates, time trends, mediation and moderation are not included.
 
 The scope and statistical limits of each module are described in detail (in Chinese) in [v0.4详细说明与统计边界.md](docs/v0.4详细说明与统计边界.md).
 
