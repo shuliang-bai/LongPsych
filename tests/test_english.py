@@ -54,3 +54,10 @@ class EnglishTests(unittest.TestCase):
    self.assertEqual(i18n.interface_language(),'zh');i18n.set_interface_language('en')
    self.assertEqual(read_json(self.base/'settings.json')['language'],'en');i18n._interface=None;self.assertEqual(i18n.interface_language(),'en')
    self.assertEqual(tr('结果已生成。'),'Results generated. ')
+ def test_getting_started_guide(self):
+  from longpsych.app.home import GUIDE
+  with using('en'):
+   for text in (GUIDE,'新手指南','打开使用手册','开始使用'):self.assertFalse(CJK.search(tr(text)),text)
+  with patch.dict(os.environ,{'LONGPSYCH_HOME':str(self.base)}),patch.object(i18n,'_interface',None):
+   i18n.set_interface_language('en');i18n.save_user_setting('guide_shown',True)
+   self.assertEqual(read_json(self.base/'settings.json'),{'language':'en','guide_shown':True})

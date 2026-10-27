@@ -28,17 +28,21 @@ def interface_language():
         _interface=lang if lang in LANGUAGES else 'zh'
     return _interface
 
+def user_settings():
+    try:
+        settings=json.loads(_settings_path().read_text(encoding='utf-8'))
+        return settings if isinstance(settings,dict) else {}
+    except (OSError,ValueError):return {}
+
+def save_user_setting(key,value):
+    settings=user_settings();settings[key]=value;path=_settings_path()
+    try:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding='utf-8')
+    except OSError:pass
+
 def set_interface_language(lang):
     global _interface
     if lang not in LANGUAGES:raise ValueError(lang)
-    _interface=lang;path=_settings_path()
-    try:
-        settings=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-        if not isinstance(settings,dict):settings={}
-    except (OSError,ValueError):settings={}
-    settings['language']=lang
-    try:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(settings,ensure_ascii=False,indent=2),encoding='utf-8')
-    except OSError:pass
+    _interface=lang;save_user_setting('language',lang)
 
 def current():
     return _active.get() or interface_language()
