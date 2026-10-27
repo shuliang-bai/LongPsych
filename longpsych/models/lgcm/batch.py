@@ -11,7 +11,7 @@ from .config import MODEL,validate
 def summarize(root):
     root=Path(root);manifest=read_json(root/'batch_manifest.json');rows=[]
     for name,status in manifest['candidates'].items():
-        path=root/'candidates'/name;r={'candidate':name,**status,'regular_LRT':tr('未执行：增加随机增长方差涉及边界，不能直接用常规卡方差异检验')}
+        path=root/'candidates'/name;r={'candidate':name,**status,'regular_LRT':tr('未执行：被检验的随机增长方差不能小于0，普通卡方差异检验的p值不准确')}
         if (path/'analysis_result.json').exists() and status['state']=='rendered':
             result=read_json(path/'analysis_result.json');meta=read_json(path/'lgcm_metadata.json')
             r.update(result['diagnostics']['fit'],N=meta['analysis_n'],sample_hash=meta['sample_hash'],publishable=result['diagnostics']['publishable'],source=result['source'],output_hash=result['raw_output_hash'])

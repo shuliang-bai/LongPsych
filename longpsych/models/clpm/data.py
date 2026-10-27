@@ -108,7 +108,7 @@ def load(c,base):
     complete=d[cov].notna().all(axis=1) if cov else pd.Series(True,index=idx)
     included=keep & complete
     summary={'input_n':len(d),'all_scores_missing_n':int((~keep).sum()),'missing_covariate_excluded_n':int((keep & ~complete).sum()),'analysis_n':int(included.sum()),'missing_score_cells':int(d.loc[included,scores].isna().sum().sum()),'labels':labels,'score_aliases':scores,'covariate_aliases':cov,'items':items}
-    if included.sum()<3:raise ValueError(tr('筛选后不足3人；软件最低限制不代表统计充分性'))
+    if included.sum()<3:raise ValueError(tr('筛选后不足3人，无法分析（能运行不代表样本量足够）'))
     selected=d.loc[included].copy()
     for col in scores+cov+[v for group in items.values() for v in group]:
         if selected[col].nunique()<2:raise ValueError(tr('筛选后变量无变异：')+labels[col])

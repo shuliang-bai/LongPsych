@@ -32,7 +32,7 @@ def results(c,out):
     for i in range(1,len(comparisons)):
         reason=tr('MLR不使用普通似然比卡方检验')
         if c['mode']=='mediation':reason=tr('中介增加结局方程，与回归步骤的AIC/BIC和似然不能直接比较')
-        elif i==len(comparisons)-1 and c['mode']=='random_slope':reason=tr('随机方差涉及边界，不自动计算普通卡方差异p值')
+        elif i==len(comparisons)-1 and c['mode']=='random_slope':reason=tr('随机方差不能小于0，普通卡方差异p值不准确，不自动计算')
         elif c.get('estimator','MLR')=='ML':
             a,b=models[i-1],models[i];df=(b[tr('参数数')]-a[tr('参数数')]) if a[tr('参数数')] is not None and b[tr('参数数')] is not None else 0
             if a[tr('必要检查通过')] and b[tr('必要检查通过')] and df>0 and a['logLik'] is not None and b['logLik'] is not None:

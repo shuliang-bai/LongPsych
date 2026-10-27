@@ -6,7 +6,7 @@ LABELS=Texts({'input_n':'原始人数','analysis_n':'纳入人数','excluded_n':
 STATES=Texts({'rendered':'报告已生成','prepared':'已准备','pending':'待运行','failed':'运行失败','interrupted':'已中断','estimated':'已估计','parsed':'已解析'})
 SECTIONS=Texts({'Means':'增长均值','Variances':'增长方差','Residual Variances':'观测残差方差','WITH':'增长协方差','Intercepts':'观测截距','BY':'固定载荷'})
 FACTORS=Texts({'I':'I · 参考时间水平','S':'S · 线性变化','Q':'Q · 二次变化'})
-REVIEW=Texts({'measurement_comparability':('测量可比性','确认各波测量同一构念、计分一致；本版未执行题项等值性检验。'),'missingness_MAR':('缺失机制','结合失访原因判断似然缺失处理的MAR假设是否合理。'),'sample_information':('样本信息量','检查纳入人数、各波有效人数，以及仅一波有效者的比例。'),'fit_and_residuals':('拟合与残差','综合拟合指标、残差和不适当解判断；不能只看正常结束。'),'time_units':('时间与单位','确认实际间隔、单位和截距参考时间与研究设计一致。'),'noncausal_interpretation':('解释边界','增长趋势和关联不直接证明因果关系。')})
+REVIEW=Texts({'measurement_comparability':('测量可比性','确认各波测量同一构念、计分一致；本版未执行题项等值性检验。'),'missingness_MAR':('缺失机制','结合失访原因判断似然缺失处理的MAR假设是否合理。'),'sample_information':('样本信息量','检查纳入人数、各波有效人数，以及仅一波有效者的比例。'),'fit_and_residuals':('拟合与残差','综合拟合指标、残差和不适当解判断；不能只看正常结束。'),'time_units':('时间与单位','确认实际间隔、单位和截距参考时间与研究设计一致。'),'noncausal_interpretation':('解释注意事项','增长趋势和关联不直接证明因果关系。')})
 
 def table_view(frame,kind):
     f=frame.copy()

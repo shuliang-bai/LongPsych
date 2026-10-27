@@ -61,3 +61,8 @@ class EnglishTests(unittest.TestCase):
   with patch.dict(os.environ,{'LONGPSYCH_HOME':str(self.base)}),patch.object(i18n,'_interface',None):
    i18n.set_interface_language('en');i18n.save_user_setting('guide_shown',True)
    self.assertEqual(read_json(self.base/'settings.json'),{'language':'en','guide_shown':True})
+ def test_english_manual_exists(self):
+  docs=ROOT/'docs'
+  for lang in ('zh','en'):
+   with using(lang):self.assertTrue((docs/tr('LongPsych_完整使用手册.html')).exists(),lang)
+  with using('en'):self.assertEqual(tr('LongPsych_完整使用手册.html'),'LongPsych_User_Manual.html')

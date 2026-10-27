@@ -63,7 +63,7 @@ LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形�
 
 ## 文档
 
-- [使用手册](docs/LongPsych_完整使用手册.md)
+- [使用手册](docs/LongPsych_完整使用手册.md)（[PDF](docs/LongPsych_完整使用手册.pdf)；英文版：[User Manual](docs/LongPsych_User_Manual.md)）
 - [CLPM / RI-CLPM 上手指南](docs/CLPM_RI_CLPM上手指南.md)
 - [LGCM 上手指南](docs/LGCM_上手指南.md)
 - [MLM 日记多层模型使用说明](docs/MLM_日记多层模型使用说明.md)

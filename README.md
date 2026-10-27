@@ -53,7 +53,7 @@ LongPsych looks for Mplus in the usual install locations. If it cannot find it, 
 
 Use "语言 / Language" at the bottom of the home page to switch between Chinese and English. Reports, tables and figures use the interface language that was active when the analysis was created; existing results do not change if you switch later. For English manuscript materials, switch to English before creating the analysis. Report file names stay `report_zh.html` etc., but their content is in the chosen language.
 
-See [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx) for data format examples and the [user manual](docs/LongPsych_完整使用手册.md) for full instructions (both in Chinese).
+See [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx) for data format examples (in Chinese) and the [user manual](docs/LongPsych_User_Manual.md) for full instructions.
 
 ## Where results are saved
 
@@ -61,9 +61,12 @@ Each analysis creates a new folder under `Documents/LongPsych/runs` containing a
 
 Run folders contain a snapshot of the raw data, so do not share them publicly. The manuscript materials ZIP contains only statistical tables, figures and draft text, without raw data or IDs.
 
-## Documentation (Chinese)
+## Documentation
 
-- [User manual](docs/LongPsych_完整使用手册.md)
+- [User manual](docs/LongPsych_User_Manual.md) ([PDF](docs/LongPsych_User_Manual.pdf)); Chinese version: [使用手册](docs/LongPsych_完整使用手册.md)
+
+The following are in Chinese:
+
 - [CLPM / RI-CLPM getting started](docs/CLPM_RI_CLPM上手指南.md)
 - [LGCM getting started](docs/LGCM_上手指南.md)
 - [MLM diary multilevel model guide](docs/MLM_日记多层模型使用说明.md)
