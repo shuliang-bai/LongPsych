@@ -2,8 +2,6 @@
 
 Version: LongPsych 0.5.0, with local CLPM, RI-CLPM, LGCM, MLM (diary multilevel models) and bivariate DSEM. Last updated: 2026-10-27.
 
-> This manual describes what the software does now, not planned features. LongPsych produces traceable analysis drafts. "The run finished", "the automatic checks passed" and "the research conclusion holds" are different things. All bundled examples use simulated data.
-
 How this manual is organized: chapters 1–3 apply to every module (choosing a method, installation, common steps). Chapters 4–8 each cover one method, from the first trial run through the settings to reading the results. Chapter 9 onward covers shared topics: checking output, files, troubleshooting, export and writing up.
 
 ## 1 Choose a method: what is your question?
