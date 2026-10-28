@@ -38,7 +38,7 @@ class CLPMApp:
         for name in [tr('1 数据'),tr('2 变量映射'),tr('3 测量质量'),tr('4 模型设定'),tr('5 运行与拟合'),'6 Results Studio',tr('7 审核与导出')]:
             f=ttk.Frame(self.tabs,padding=14);self.tabs.add(f,text=name);self.frames.append(scroll_form(f) if len(self.frames)<4 else f)
         self.data_ui();self.mapping_ui();self.measure_ui();self.model_ui();self.run_ui();self.studio_ui();self.review_ui();self.model_changed()
-        self.status=tk.StringVar(value=tr('可先载入三构念三波模拟数据，体验准备流程。'));ttk.Label(root,textvariable=self.status).pack(anchor='w',padx=18,pady=8)
+        self.status=tk.StringVar(value=tr('可先载入三构念三波模拟数据，体验准备流程。'));ttk.Label(root,textvariable=self.status).pack(side='bottom',anchor='w',padx=18,pady=8,before=self.tabs)
         self.poll_job=self.root.after(150,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
     def show_help(self,section=None):
         open_manual(self.root,'ri-clpm' if self.v['model_kind'].get()=='RI-CLPM' else 'clpm')

@@ -43,7 +43,7 @@ class MLMApp:
         configure_window(root);root.title(tr('LongPsych · MLM · v')+__version__)
         defaults={'data':'','sheet':'0','id':'','time':'','x':'','m':'','y':'','project':tr('日记多层分析'),'sample_type':'REAL DATA','mode':list(MODES)[0],'estimator':'MLR','missing':'-999','output':str(runs_dir()),'mplus':default_mplus()}
         self.v={k:tk.StringVar(value=v) for k,v in defaults.items()};self.trend=tk.BooleanVar(value=True);self.status=tk.StringVar(value=tr('载入独立模拟示例，或导入你自己的长表。'))
-        top=ttk.Frame(root,padding=12);top.pack(fill='x');ttk.Button(top,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(side='left');ttk.Label(top,text=tr('MLM · 日记多层回归与中介'),font=('',19,'bold')).pack(side='left',padx=12);ttk.Button(top,text=tr('用户指南'),command=lambda:open_manual(self.root,'mlm')).pack(side='right');ttk.Button(top,text=tr('模块指南'),command=self.help).pack(side='right',padx=6)
+        top=ttk.Frame(root,padding=12);top.pack(fill='x');ttk.Button(top,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(side='left');ttk.Label(top,text=tr('MLM · 日记多层回归与中介'),font=('',19,'bold')).pack(side='left',padx=12);ttk.Button(top,text=tr('用户指南'),command=lambda:open_manual(self.root,'mlm')).pack(side='right')
         self.book=ttk.Notebook(root);self.book.pack(fill='both',expand=True,padx=12);self.frames=[]
         for title in (tr('1 数据'),tr('2 变量映射'),tr('3 数据质量'),tr('4 模型设定'),tr('5 运行与拟合'),'6 Results Studio',tr('7 审核与导出')):
             f=ttk.Frame(self.book,padding=12);self.book.add(f,text=title);self.frames.append(f)
@@ -65,7 +65,7 @@ class MLMApp:
         for label,stage in [(tr('新建并准备'),'prepare'),(tr('新建并运行全部'),'all'),(tr('继续估计'),'estimate'),(tr('读取输出并更新报告'),'report')]:ttk.Button(bar,text=label,command=lambda s=stage:self.safe(lambda:self.start(s))).pack(side='left',padx=4)
         self.log=readable_text(f)
         self.studio=ResultsStudio(self.frames[5],lambda:self.active);self.review_panel=ReviewPanel(self.frames[6],lambda:self.active,('time_structure','missingness','model_fit','noncausal_interpretation'),lambda:self.safe(self.export),self.open_folder,lambda:self.busy)
-        ttk.Label(root,textvariable=self.status,padding=12,wraplength=1000).pack(fill='x');self.poll_job=root.after(150,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
+        ttk.Label(root,textvariable=self.status,padding=12,wraplength=1000).pack(side='bottom',fill='x',before=self.book);self.poll_job=root.after(150,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
     def field(self,parent,label,key,row,values=None):
         ttk.Label(parent,text=label).grid(row=row,column=0,sticky='w',pady=7)
         widget=ttk.Entry(parent,textvariable=self.v[key],width=65) if values is None else ttk.Combobox(parent,textvariable=self.v[key],values=values,state='readonly',width=45)
@@ -132,7 +132,6 @@ class MLMApp:
         if path:export_report_package(self.active,path);self.status.set(tr('已导出报告ZIP，不含逐人数据'))
     def open_folder(self):
         if self.active:webbrowser.open(self.active.as_uri())
-    def help(self):open_manual(self.root,'mlm')
     def close(self):
         if self.busy:messagebox.showinfo(tr('运行中'),tr('请等待当前模型结束'));return
         if self.poll_job:self.root.after_cancel(self.poll_job)

@@ -222,7 +222,12 @@ class LGCMApp:
     def refresh(self):
         if not self.batch or not (self.batch/'batch_manifest.json').exists():return
         m=read_json(self.batch/'batch_manifest.json');names=list(m['candidates']);self.selectbox.configure(values=names)
-        if self.selected.get() not in names:self.selected.set(names[0])
+        if self.selected.get() not in names:
+            # Start with the first candidate that passed the required checks, if any.
+            def passed(name):
+                try:return m['candidates'][name]['state']=='rendered' and read_json(self.batch/'candidates'/name/'analysis_result.json')['diagnostics']['publishable']
+                except (OSError,KeyError,ValueError):return False
+            self.selected.set(next((x for x in names if passed(x)),names[0]))
         self.show_result()
     def dest(self):
         if not self.batch or not self.selected.get():raise ValueError(tr('请先打开批次并选择候选'))

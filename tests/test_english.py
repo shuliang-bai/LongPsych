@@ -45,6 +45,7 @@ class EnglishTests(unittest.TestCase):
  def test_mlm_and_lgcm_reports_in_english(self):
   c=self.example('mlm');self.w.execute('prepare',MLM,c,self.base);out=self.base/'run';(out/'model.out').write_text((ROOT/'tests/fixtures/mlm/mediation.out').read_text())
   self.w.execute('report',MLM,c,self.base);self.assertEqual(chinese_in(out),{})
+  results=(out/'results_zh.md').read_text(encoding='utf-8');self.assertIn('- Within M ← CS: B = ',results);self.assertIn('- Derived effect Within-person indirect',results)
   fix=ROOT/'tests/fixtures/lgcm/linear3';c=read_json(fix/'analysis_spec.json');c.update(data_file=str(fix/'data_SIMULATED.csv'),output_dir='lgcm',language='en')
   execute('prepare',c,self.base);name=c['lgcm']['candidates'][0]['id'];import_output(self.base/'lgcm',name,fix/'model.out');execute('report',c,self.base)
   self.assertEqual(chinese_in(self.base/'lgcm'),{})

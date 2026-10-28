@@ -66,7 +66,7 @@ class App:
         self.data_tab=scroll_form(self.data_tab);self.demo_tab=scroll_form(self.demo_tab)
         self.data_ui(); self.demo_ui(); self.run_ui(); self.output_ui()
         self.status=tk.StringVar(value=tr('先点击“载入模拟示例”，或选择你自己的CSV文件。'))
-        ttk.Label(root,textvariable=self.status,padding=14,wraplength=1000).pack(fill='x')
+        ttk.Label(root,textvariable=self.status,padding=14,wraplength=1000).pack(side='bottom',fill='x',before=self.tabs)
         self.poll_job=root.after(150,self.poll); root.protocol('WM_DELETE_WINDOW',self.close)
     def entry(self,parent,label,key,row,col=0,width=24):
         ttk.Label(parent,text=label).grid(row=row,column=col,sticky='w',padx=5,pady=6)

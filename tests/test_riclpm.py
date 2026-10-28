@@ -76,6 +76,8 @@ class RICLPMTests(unittest.TestCase):
   report=(out/'report_zh.md').read_text()
   self.assertIn('个体内偏离',report);self.assertIn('仅预测随机截距',report)
   self.assertNotIn('未分离稳定个体差异',report)
+  self.assertRegex(report,r'β=-?\d\.\d{3}，p (= \d\.\d{3}|< \.001)，');self.assertNotRegex(report,r'，p ?\d')
+  table4=pd.read_csv(out/'table4_direct_effects.csv');self.assertEqual(list(table4.columns[:2]),['source_label','target_label'])
   self.assertIn('LongPsych RI-CLPM',(out/'report_zh.html').read_text())
  def test_maximum_dimensions_and_free_lags(self):
   c=copy.deepcopy(self.c);c.update(waves=[f'T{i+1}' for i in range(6)],times=list(range(6)),equal_ar=False,equal_cross=False,covariates=[],indirect=[],estimator='MLR')

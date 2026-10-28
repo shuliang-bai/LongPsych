@@ -57,7 +57,7 @@ def results(c,out):
     if diag['publishable']:
         for r in rows:
             if (r['section']=='ON' and r['term'] in ('XW','XB','XX','MM')) or (r['section']=='Means' and r['term']=='SL') or (r['level']=='DERIVED' and r['term'] in ('IW','IB')):
-                if r.get('ci_lower') is not None:text+=trf('- {0} {1} {2}：B={3:.3f}，95% CI [{4:.3f}, {5:.3f}]。\n',levels.get(r['level']),aliases.get(r['target'],r['target']),aliases.get(r['term'],r['term']),r['estimate'],r['ci_lower'],r['ci_upper'])
+                if r.get('ci_lower') is not None:text+=trf('- {0} {1}：B={2:.3f}，95% CI [{3:.3f}, {4:.3f}]。\n',levels.get(r['level']),(aliases.get(r['target'],r['target'])+' ← ' if r['section']=='ON' else '')+aliases.get(r['term'],r['term']),r['estimate'],r['ci_lower'],r['ci_upper'])
     text+=tr('\n均为非标准化参数。区间为Delta法/正态近似区间，不是bootstrap。个体内与个体间关联不能互相替代；同日中介不能证明时间先后或因果机制。\n')
     (out/'results_zh.md').write_text(text,encoding='utf-8');methods=(out/'methods_zh.md').read_text();(out/'report_zh.md').write_text(methods+'\n'+text,encoding='utf-8')
     tables=''

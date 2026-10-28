@@ -1,5 +1,5 @@
 import os;os.environ['LONGPSYCH_LANG']='zh'  # these tests check the Chinese source texts; English is covered in test_english.py
-import copy,importlib.util,json,os,shutil,tempfile,unittest,zipfile
+import copy,importlib.util,json,os,re,shutil,tempfile,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
@@ -34,6 +34,8 @@ class LongPsychTests(unittest.TestCase):
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name)
   self.c=read_json(ROOT/'examples/dsem/config.json');self.c['data_file']=str(ROOT/'examples/dsem/demo_SIMULATED.csv');self.c['output_dir']='run'
+  self.assertEqual(self.c['estimation']['random_effect_covariance'],'free')  # the example matches the GUI default
+  self.c['estimation']['random_effect_covariance']='zero'  # v0.2 baseline for the regression tests
   self.plugin=DSEMPlugin();self.w=Workflow(registry())
  def tearDown(self):self.temp.cleanup()
  def prepare(self):return self.w.execute('prepare',DEFAULT_MODEL,self.c,self.base)
@@ -41,14 +43,17 @@ class LongPsychTests(unittest.TestCase):
   a=self.base/'old';b=self.base/'new';a.mkdir();b.mkdir()
   old.prepare(self.c,self.base,a);bundle=self.plugin.prepare_data(self.c,self.base,b)
   for name in [p.name for p in a.iterdir() if p.name!='run_manifest.json']:
-   self.assertEqual((a/name).read_bytes(),(b/name).read_bytes(),name)
+   new=(b/name).read_bytes()
+   # 0.5.0 quotes category labels so '类别1 35人' no longer reads as '类别135人'.
+   if name=='participants_zh.md':new=re.sub('中“([^”]*)”：'.encode(),'中\\1'.encode(),new)
+   self.assertEqual((a/name).read_bytes(),new,name)
   for out in (a,b):(out/'model.out').write_text(FIXTURE)
   old.report(self.c,a);self.plugin.generate_results(self.c,bundle)
   # 0.5.0 adds one paragraph naming the random-effect covariance specification; everything else must match v0.2.
   note=('\n\n'+legacy.covariance_note(self.c)).replace('\n',os.linesep).encode()  # text-mode writes use CRLF on Windows
   for name in ('table3_lag_effects.csv','figure3_lag_effects.png','results_zh.md','report_zh.md'):
    new=(b/name).read_bytes()
-   if name.endswith('.md'):self.assertEqual(new.count(note),1,name);new=new.replace(note,b'')
+   if name.endswith('.md'):self.assertEqual(new.count(note),1,name);new=re.sub('中“([^”]*)”：'.encode(),'中\\1'.encode(),new.replace(note,b''))
    self.assertEqual((a/name).read_bytes(),new,name)
  def test_random_effect_covariance_choice(self):
   self.prepare();inp=(self.base/'run/model.inp').read_text();self.assertIn('xy WITH yx@0;',inp)

@@ -109,6 +109,8 @@ def results(c,meta,parsed,out):
         if 'p' in df:df['p_display']=df.p.map(ptext)
         if 'ci_lower' in df:df['CI_excludes_zero']=(df.ci_lower*df.ci_upper>0)
         df['interval_type']='percentile bootstrap' if c.get('indirect') else 'symmetric frequentist'
+    # Readable variable names first; the Mplus codes (C1T1, V1, ...) stay as later columns for tracing.
+    direct,ind=[df[[x for x in df if x.endswith('_label')]+[x for x in df if not x.endswith('_label')]] for df in (direct,ind)]
     direct.to_csv(out/'table4_direct_effects.csv',index=False,encoding='utf-8-sig')
     if not ind.empty:ind.to_csv(out/'table5_indirect_effects.csv',index=False,encoding='utf-8-sig')
     fit.to_csv(out/'table3_model_fit.csv',index=False,encoding='utf-8-sig')
@@ -128,7 +130,7 @@ def results(c,meta,parsed,out):
         for r in parsed['direct']:
             if r['standardization']!='STDYX' or r['operator']!='ON' or 'estimate' not in r:continue
             if {r['source'].split('T')[0],r['target'].split('T')[0]}!={f'{prefix}{a+1}',f'{prefix}{b+1}'}:continue
-            text+=[trf('{0} → {1}：β={2:.3f}，p{3}，95% CI [{4:.3f}, {5:.3f}]。这是控制模型内其他预测变量后的纵向关联。', meta['labels'][r['source'].lower()], meta['labels'][r['target'].lower()], r['estimate'], ptext(r['p']), r.get('ci_lower',float('nan')), r.get('ci_upper',float('nan')))]
+            text+=[trf('{0} → {1}：β={2:.3f}，p {3}，95% CI [{4:.3f}, {5:.3f}]。这是控制模型内其他预测变量后的纵向关联。', meta['labels'][r['source'].lower()], meta['labels'][r['target'].lower()], r['estimate'], ('< .001' if r['p']<.001 else '= '+ptext(r['p'])), r.get('ci_lower',float('nan')), r.get('ci_upper',float('nan')))]
     if not ind.empty:text+=[tr('## 纵向间接效应'),trf('使用ML及{0}次请求的百分位bootstrap；输出记录成功次数为{1}，仍须核对原始诊断。标准化与非标准化间接效应分别列于表5；CI不含0不等同于已确立因果中介。未作多重检验校正。', c['bootstrap'], parsed.get('bootstrap_completed',tr('未提取')))]
     (out/'results_zh.md').write_text('\n\n'.join(text),encoding='utf-8')
     manuscript='\n\n'.join((out/p).read_text(encoding='utf-8') for p in ('participants_zh.md','methods_zh.md','results_zh.md','captions_zh.md'))

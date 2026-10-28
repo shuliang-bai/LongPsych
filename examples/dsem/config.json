@@ -39,6 +39,7 @@
   "estimation": {
     "chains": 4,
     "min_iterations": 10000,
+    "random_effect_covariance": "free",
     "seed": 20260928
   },
   "mplus_executable": null

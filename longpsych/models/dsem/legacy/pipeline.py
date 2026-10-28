@@ -87,7 +87,7 @@ def prepare(c, base, out):
             for val,count in v.dropna().astype(str).value_counts().sort_index().items():
                 label=z.get('labels',{}).get(val,val)
                 demo.append({'variable':z['label'],'level':label,'n_valid':n,'n_missing':miss,'value':f'{count} ({count/n*100:.1f}%)','denominator':n})
-                prose.append(trf('{0}中{1}{2}人，占该变量非缺失人数的{3:.1f}%', z["label"], label, count, count/n*100))
+                prose.append(trf('{0}中“{1}”：{2}人，占该变量非缺失人数的{3:.1f}%', z["label"], label, count, count/n*100))
         else: raise ValueError('Unknown demographic type')
     pd.DataFrame(demo,columns=['variable','level','n_valid','n_missing','value','denominator']).to_csv(out/'table1_demographics.csv',index=False,encoding='utf-8-sig')
     scheduled=len(ids)*c['planned_slots']; ncomplete=int(q.complete_slots.sum())
