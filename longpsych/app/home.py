@@ -2,7 +2,7 @@ from ..i18n import tr,trf,LANGUAGES,interface_language,set_interface_language,us
 import sys
 import tkinter as tk
 from tkinter import ttk
-from .common_ui import set_app_icon,open_manual
+from .common_ui import set_app_icon,open_manual,open_doc
 from .. import __version__
 
 def reload_pages():
@@ -19,12 +19,13 @@ GUIDE='''第一次使用？按下面 5 步，用随附的模拟数据先走一�
 4. 运行：在“运行与拟合”页选择 Mplus 程序（软件通常会自动找到），点“新建并运行全部”。
 5. 看结果并导出：在 Results Studio 查看表格、图形和报告草稿，在“审核与导出”页完成审核并导出论文材料 ZIP（不含原始数据和 ID）。
 走通一遍后，再在第 1 页导入自己的 CSV 或 Excel 数据，按同样步骤分析（模拟数据的结果不是研究发现）。没有 Mplus 时，可以用“新建并准备”生成语法并检查数据。
-每次分析都保存在“文稿（Documents）/LongPsych/runs”下的新文件夹中；报告语言跟随创建分析时的界面语言。各方法的详细步骤见使用手册第 4–8 章，点下方“打开使用手册”即可查看。'''
+每次分析都保存在“文稿（Documents）/LongPsych/runs”下的新文件夹中；报告语言跟随创建分析时的界面语言。想看带截图的步骤，点下方“图文快速上手”；各方法的详细说明见“用户指南”，各模块右上角的“用户指南”按钮也会直接打开对应章节。'''
 
 def show_guide(root):
-    win=tk.Toplevel(root);win.title(tr('新手指南'));win.geometry('760x560');win.transient(root)
+    win=tk.Toplevel(root);win.title(tr('新手指南'));win.geometry('780x600');win.transient(root)
     buttons=ttk.Frame(win);buttons.pack(side='bottom',pady=8)
-    ttk.Button(buttons,text=tr('打开使用手册'),command=lambda:open_manual(root)).pack(side='left',padx=6)
+    ttk.Button(buttons,text=tr('图文快速上手'),command=lambda:open_doc('LongPsych_快速上手.html')).pack(side='left',padx=6)
+    ttk.Button(buttons,text=tr('用户指南'),command=lambda:open_manual(root)).pack(side='left',padx=6)
     ttk.Button(buttons,text=tr('开始使用'),command=win.destroy).pack(side='left',padx=6)
     # Tk word-wrapping keeps a whole Chinese sentence together, so Chinese text wraps by character.
     text=tk.Text(win,wrap='char' if interface_language()=='zh' else 'word',padx=14,pady=12,spacing3=8,font='TkTextFont');bar=ttk.Scrollbar(win,command=text.yview);text.configure(yscrollcommand=bar.set)

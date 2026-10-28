@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongPsych 5 分钟快速上手</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.8 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",Arial,"Helvetica Neue","Segoe UI",sans-serif;color:#253946;background:#f4f7f8;margin:0}main{max-width:1120px;margin:32px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.4;margin:0 0 22px}h2{font-size:23px;margin:38px 0 16px;border-bottom:2px solid #dce9eb;padding-bottom:8px;color:#245765}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}li{margin:7px 0}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #38848a;background:#eef6f7}blockquote p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#f1f4f6;font:14px/1.65 Menlo,Consolas,"Liberation Mono",monospace}code{background:#f1f4f6;padding:1px 4px}a{color:#1f6d87}img{max-width:100%;height:auto}.table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid #dce3e7;border-radius:6px}table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9ec;white-space:normal}th{background:#eef4f5;color:#244953}tr:nth-child(even){background:#fafcfc}.toc{background:#edf4f5;padding:18px 24px;border-radius:8px}.toc a{display:block}.toc .sub{display:block;padding-left:1.6em;font-size:14px;line-height:1.7}.toc .chap{margin-top:6px;font-weight:600}.badge{font-size:13px;color:#5e7480}.figure{margin:24px 0}.footnote{font-size:14px;color:#516977}@media(max-width:700px){main{margin:0;padding:22px 16px;border-radius:0}h1{font-size:25px}h2{font-size:21px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0}.toc{break-after:page}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:11.5px}td,th{padding:5px}.figure{break-inside:avoid}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}@media print{figure.shot img{max-height:400px}}</style></head><body><main><h1 id="s1">LongPsych 5 分钟快速上手</h1>
+<p>适用版本：LongPsych 0.5.0</p>
+<p>这份说明只做一件事：用软件自带的模拟数据跑通一次分析，确认软件和 Mplus 都能正常工作。第一次使用时，先不要用自己的数据。</p>
+<h2 id="开始之前">开始之前</h2>
+<p>你需要：</p>
+<ul>
+<li>已安装 LongPsych（Mac 从“应用程序”打开，Windows 从开始菜单打开）。</li>
+<li>本机已安装 Mplus，并且许可可用。</li>
+</ul>
+<h2 id="第 1 步">第 1 步：打开 CLPM</h2>
+<ol>
+<li>打开 LongPsych。</li>
+<li>第一次打开时会弹出“新手指南”窗口，点击 <strong>开始使用</strong> 关闭它。</li>
+<li>在首页点击 <strong>CLPM · 2–4构念 · 2–6波</strong>。</li>
+</ol>
+<figure class="shot"><img src="guide_images/zh/qs_home.png" alt="图 1 首页"><figcaption>图 1 首页</figcaption></figure>
+<h2 id="第 2 步">第 2 步：载入模拟示例</h2>
+<ol>
+<li>在 <strong>1 数据</strong> 页点击 <strong>载入模拟示例</strong>。</li>
+<li>软件会自动填好全部设置，并跳到 <strong>2 变量映射</strong> 页。</li>
+<li>不要修改任何设置。</li>
+</ol>
+<figure class="shot"><img src="guide_images/zh/qs_mapping.png" alt="图 2 载入模拟示例后的变量映射页"><figcaption>图 2 载入模拟示例后的变量映射页</figcaption></figure>
+<blockquote>
+<p>你应该看到：三个构念 SC、PA、PB，每个构念有 T1、T2、T3 三列。</p>
+</blockquote>
+<h2 id="第 3 步">第 3 步：运行</h2>
+<ol>
+<li>点击上方的 <strong>5 运行与拟合</strong>。</li>
+<li>看 <strong>Mplus 程序</strong> 一栏：</li>
+<li>已经有路径（例如 <code>/Applications/Mplus/mplus</code>），直接下一步。</li>
+<li>是空的，点击右边的 <strong>浏览…</strong>，选择 Mplus 程序本身。Mac 通常是 <code>/Applications/Mplus/mplus</code>，Windows 通常是 <code>C:\Program Files\Mplus\Mplus.exe</code>。</li>
+<li>点击 <strong>新建并运行全部</strong>。</li>
+<li>等待下方日志停止滚动。示例一般在一分钟内完成。</li>
+</ol>
+<figure class="shot"><img src="guide_images/zh/qs_run_done.png" alt="图 3 运行与拟合页：运行完成后"><figcaption>图 3 运行与拟合页：运行完成后</figcaption></figure>
+<blockquote>
+<p>你应该看到：页面中部出现拟合结果（chi_square、CFI、RMSEA 等），下方日志出现“完成：”和结果文件夹的路径。</p>
+</blockquote>
+<p>如果弹出“执行未完成”，先看下方日志的最后几行。最常见的原因是 Mplus 路径选错，见第 6 节。</p>
+<h2 id="第 4 步">第 4 步：看结果</h2>
+<ol>
+<li>点击上方的 <strong>6 Results Studio</strong>。</li>
+<li>依次点击这几个标签：</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标签</th>
+<th>下拉框里选</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概览</td>
+<td>—</td>
+<td>往下翻，每条路径一行：β、p 值和 95% CI</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>Table 3 · 模型拟合</td>
+<td>模型整体有没有明显的拟合问题</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>Table 4 · 直接效应</td>
+<td>上一波的 X 是否预测下一波的 Y</td>
+</tr>
+<tr>
+<td>图形</td>
+<td>Figure 2 · 路径图</td>
+<td>路径图，可直接放进论文</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>完整报告</td>
+<td>自动生成的方法与结果草稿</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="guide_images/zh/clpm_overview.png" alt="图 4 Results Studio 概览：每条路径一行"><figcaption>图 4 Results Studio 概览：每条路径一行</figcaption></figure>
+<blockquote>
+<p>你应该看到：<code>SC · T1 → PA · T2：β=0.184，p&lt;.001，95% CI [0.102, 0.266]</code>。</p>
+</blockquote>
+<figure class="shot"><img src="guide_images/zh/clpm_paths.png" alt="图 5 Results Studio：路径图"><figcaption>图 5 Results Studio：路径图</figcaption></figure>
+<blockquote>
+<p>如果这几页都能正常显示，说明软件安装成功，可以开始用自己的数据了。</p>
+</blockquote>
+<h2 id="第 5 步">第 5 步：导出</h2>
+<ol>
+<li>点击 <strong>7 审核与导出</strong>。</li>
+<li>在 <strong>人工审核</strong> 标签里，逐项勾选你已经检查过的内容，点击 <strong>保存审核记录</strong>。</li>
+<li>在 <strong>报告导出</strong> 标签里点击 <strong>导出报告 ZIP</strong>，选择保存位置。</li>
+</ol>
+<p>ZIP 里有统计表（CSV）、图形（PNG 和 SVG）和报告草稿（HTML 和 Markdown），不包含原始数据和被试 ID。</p>
+<h2 id="第 6 步">第 6 步：出问题了怎么办</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的提示</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到 Mplus</td>
+<td>Mplus 路径为空或不对</td>
+<td>在 5 运行与拟合页点击 <strong>浏览…</strong>，选 Mplus 程序本身，不要选文件夹或快捷方式</td>
+</tr>
+<tr>
+<td>执行未完成，日志里有 license 字样</td>
+<td>Mplus 许可不可用</td>
+<td>先在 Mplus 里确认许可，再回到 LongPsych 重新运行</td>
+</tr>
+<tr>
+<td>运行结束但没有结果表</td>
+<td>Mplus 报错</td>
+<td>在 Results Studio → 技术详情 → model.out 里查看 Mplus 的错误信息</td>
+</tr>
+<tr>
+<td>导出时提示“导出文件请放在分析文件夹之外”</td>
+<td>ZIP 选在了结果文件夹里面</td>
+<td>换一个位置保存，例如桌面</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>用自己的数据分析：看《LongPsych 用户指南》，五种方法各一章。</li>
+<li>想了解模型细节、诊断和限制：看《方法与技术参考手册》。</li>
+</ul></main></body></html>

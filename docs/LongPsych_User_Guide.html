@@ -1,0 +1,1363 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongPsych User Guide</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.8 Arial,"Helvetica Neue","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:#253946;background:#f4f7f8;margin:0}main{max-width:1120px;margin:32px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.4;margin:0 0 22px}h2{font-size:23px;margin:38px 0 16px;border-bottom:2px solid #dce9eb;padding-bottom:8px;color:#245765}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}li{margin:7px 0}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #38848a;background:#eef6f7}blockquote p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#f1f4f6;font:14px/1.65 Menlo,Consolas,"Liberation Mono",monospace}code{background:#f1f4f6;padding:1px 4px}a{color:#1f6d87}img{max-width:100%;height:auto}.table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid #dce3e7;border-radius:6px}table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9ec;white-space:normal}th{background:#eef4f5;color:#244953}tr:nth-child(even){background:#fafcfc}.toc{background:#edf4f5;padding:18px 24px;border-radius:8px}.toc a{display:block}.toc .sub{display:block;padding-left:1.6em;font-size:14px;line-height:1.7}.toc .chap{margin-top:6px;font-weight:600}.badge{font-size:13px;color:#5e7480}.figure{margin:24px 0}.footnote{font-size:14px;color:#516977}@media(max-width:700px){main{margin:0;padding:22px 16px;border-radius:0}h1{font-size:25px}h2{font-size:21px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0}.toc{break-after:page}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:11.5px}td,th{padding:5px}.figure{break-inside:avoid}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}@media print{figure.shot img{max-height:380px}h2{break-before:page}.keep{break-inside:avoid}h3,h4{break-after:avoid}}</style></head><body><main><h1 id="s1">LongPsych User Guide</h1><nav class="toc"><strong>Contents</strong><a class="chap" href="#preface">Preface</a><a class="sub" href="#s3">Choose a method first</a><a class="sub" href="#s4">How to use this guide</a><a class="chap" href="#clpm">1 CLPM: cross-lagged panel model</a><a class="sub" href="#s6">1.1 When to use CLPM</a><a class="sub" href="#s7">1.2 What your data should look like</a><a class="sub" href="#s8">1.3 Walk through once with the simulated example</a><a class="sub" href="#s9">1.4 Your own data: how to fill in each page</a><a class="sub" href="#s10">1.5 What to look at first after the run</a><a class="sub" href="#s11">1.6 Export</a><a class="sub" href="#s12">1.7 Advanced: longitudinal mediation</a><a class="sub" href="#s13">1.8 The three most common problems</a><a class="sub" href="#s14">1.9 Learn more</a><a class="chap" href="#ri-clpm">2 RI-CLPM: random-intercept cross-lagged panel model</a><a class="sub" href="#s16">2.1 When to use RI-CLPM</a><a class="sub" href="#s17">2.2 What your data should look like</a><a class="sub" href="#s18">2.3 Walk through once with the simulated example</a><a class="sub" href="#s19">2.4 Your own data: how to fill in each page</a><a class="sub" href="#s20">2.5 What to look at first after the run</a><a class="sub" href="#s21">2.6 Export</a><a class="sub" href="#s22">2.7 Advanced: turn a finished CLPM into RI-CLPM</a><a class="sub" href="#s23">2.8 The three most common problems</a><a class="sub" href="#s24">2.9 Learn more</a><a class="chap" href="#lgcm">3 LGCM: latent growth curve model</a><a class="sub" href="#s26">3.1 When to use LGCM</a><a class="sub" href="#s27">3.2 What your data should look like</a><a class="sub" href="#s28">3.3 Walk through once with the simulated example</a><a class="sub" href="#s29">3.4 Your own data: how to fill in each page</a><a class="sub" href="#s30">3.5 What to look at first after the run</a><a class="sub" href="#s31">3.6 Export</a><a class="sub" href="#s32">3.7 Advanced: months as the unit, or a different reference time</a><a class="sub" href="#s33">3.8 The three most common problems</a><a class="sub" href="#s34">3.9 Learn more</a><a class="chap" href="#dsem">4 DSEM: dynamic structural equation modelling</a><a class="sub" href="#s36">4.1 When to use DSEM</a><a class="sub" href="#s37">4.2 What your data should look like</a><a class="sub" href="#s38">4.3 Walk through once with the simulated example</a><a class="sub" href="#s39">4.4 Your own data: how to fill in each page</a><a class="sub" href="#s40">4.5 What to look at first after the run</a><a class="sub" href="#s41">4.6 Export</a><a class="sub" href="#s42">4.7 Advanced: complete the diagnostic review so the draft counts as reviewed</a><a class="sub" href="#s43">4.8 The three most common problems</a><a class="sub" href="#s44">4.9 Learn more</a><a class="chap" href="#mlm">5 MLM: diary multilevel regression and mediation</a><a class="sub" href="#s46">5.1 When to use MLM</a><a class="sub" href="#s47">5.2 What your data should look like</a><a class="sub" href="#s48">5.3 Walk through once with the simulated example</a><a class="sub" href="#s49">5.4 Your own data: how to fill in each page</a><a class="sub" href="#s50">5.5 What to look at first after the run</a><a class="sub" href="#s51">5.6 Export</a><a class="sub" href="#s52">5.7 Advanced: does the effect of X on Y differ between people?</a><a class="sub" href="#s53">5.8 The three most common problems</a><a class="sub" href="#s54">5.9 Learn more</a><a class="chap" href="#troubleshooting">6 Troubleshooting</a><a class="sub" href="#s56">6.1 Where to look first</a><a class="sub" href="#s57">6.2 Common messages and what to do</a></nav>
+<h2 id="preface">Preface</h2>
+<p>For LongPsych 0.5.0</p>
+<h3 id="s3">Choose a method first</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Your question</th>
+<th>Your data</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does X at one wave predict Y at the next?</td>
+<td>2–6 waves of questionnaires, 2–4 variables</td>
+<td>Chapter 1, CLPM</td>
+</tr>
+<tr>
+<td>When a person is higher than their own usual level, is another variable also higher than usual at the next wave?</td>
+<td>3–6 waves of questionnaires, 2–4 variables</td>
+<td>Chapter 2, RI-CLPM</td>
+</tr>
+<tr>
+<td>How does one variable change over time, and do people change at different rates?</td>
+<td>One variable, 3–8 waves</td>
+<td>Chapter 3, LGCM</td>
+</tr>
+<tr>
+<td>Does yesterday's X predict today's Y?</td>
+<td>Diary or experience sampling, two variables, many measurements per person</td>
+<td>Chapter 4, DSEM</td>
+</tr>
+<tr>
+<td>On days when X is high, is Y also high that day, and does this run through M?</td>
+<td>Diary data, many days per person</td>
+<td>Chapter 5, MLM</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4">How to use this guide</h3>
+<ul>
+<li>First time with LongPsych: read the <em>5-Minute Quick Start</em> and run the simulated example once.</li>
+<li>For method details, model assumptions and diagnostic criteria, see the <em>Methods and Technical Reference</em>.</li>
+</ul>
+<h2 id="clpm">1 CLPM: cross-lagged panel model</h2>
+<h3 id="s6">1.1 When to use CLPM</h3>
+<p>Use CLPM if you have 2–6 waves of questionnaire data and want to know whether X at one wave predicts Y at the next.</p>
+<p>For example: parental anxiety at T1 → adolescent test anxiety at T2.</p>
+<blockquote>
+<p>⚠ If your question is "what happens after a person is more anxious than they usually are", use RI-CLPM (at least 3 waves).</p>
+</blockquote>
+<p>CLPM in LongPsych supports 2–4 variables (called "constructs" in the software) and 2–6 waves, with one scale score per wave.</p>
+<h3 id="s7">1.2 What your data should look like</h3>
+<p>One row per person, with a separate column for each variable at each wave:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">anxiety_T1</th>
+<th style="text-align: right;">anxiety_T2</th>
+<th style="text-align: right;">anxiety_T3</th>
+<th style="text-align: right;">depression_T1</th>
+<th style="text-align: right;">depression_T2</th>
+<th style="text-align: right;">depression_T3</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Gender</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>003</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">-999</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check these points:</p>
+<ul>
+<li>One row per person, with no duplicate IDs.</li>
+<li>No duplicate column names; the first row holds the column names; no merged cells.</li>
+<li>Name columns like <code>variable_T1</code>, <code>variable_T2</code> so the software can recognise them.</li>
+<li>A blank cell means missing; nothing else is needed.</li>
+<li>If you use a number such as -999 for missing values, tell the software on page 1.</li>
+<li>Code categorical variables such as gender as 0/1 first.</li>
+<li>Save the file as <code>.xlsx</code> or <code>.csv</code>.</li>
+</ul>
+<h3 id="s8">1.3 Walk through once with the simulated example</h3>
+<p>The example has 3 constructs (SC, PA, PB), 3 waves, and two covariates, age and gender.</p>
+<ol>
+<li>On the home page, click <strong>CLPM · 2–4 constructs · 2–6 waves</strong>.</li>
+<li>On the <strong>1 Data</strong> page, click <strong>Load simulated example</strong>.</li>
+<li>The <strong>2 Variable mapping</strong> page opens, with three columns each for SC, PA and PB.</li>
+<li>Click <strong>5 Run &amp; fit</strong> and check that the <strong>Mplus program</strong> box has a path.</li>
+<li>Click <strong>New analysis: run all</strong> and wait for it to finish.</li>
+<li>Click <strong>6 Results Studio</strong> → <strong>Overview</strong>, scroll down to "SC ↔ PA", and find the line <code>SC · T1 → PA · T2: β = 0.184</code>.</li>
+<li>Click <strong>Figures</strong> and choose <strong>Figure 2 · Path diagram</strong> in the drop-down.</li>
+<li>Click <strong>7 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
+</ol>
+<h3 id="s9">1.4 Your own data: how to fill in each page</h3>
+<p>The example below is "anxiety and depression, three waves".</p>
+<div class="keep"><h4>1.4.1 Page 1: Data</h4>
+<figure class="shot"><img src="guide_images/en/clpm_p1.png" alt="Figure 1-1 Data page"><figcaption>Figure 1-1 Data page</figcaption></figure></div>
+<p>① Click <strong>Choose data file…</strong> and choose your <code>.xlsx</code> or <code>.csv</code>.</p>
+<p>② <strong>Excel sheet (name or index from 0)</strong>: keep <code>0</code> if there is only one sheet.</p>
+<p>③ <strong>Study name</strong>: any name, for example "Anxiety and depression, 3 waves".</p>
+<p>④ <strong>Data type</strong>: for your own data, choose <strong>Real data</strong>.</p>
+<p>⑤ <strong>Data layout</strong>: choose <code>wide</code> for one row per person.</p>
+<p>⑥ <strong>Participant ID column</strong>: choose <code>ID</code>. A column named ID is selected automatically.</p>
+<p>⑦ <strong>Wave codes</strong> and <strong>measurement times</strong>: filled in from the column names, for example <code>T1,T2,T3</code> and <code>0,1,2</code>. If the gaps between waves differ, enter the actual times, for example <code>0,0.5,1.5</code>.</p>
+<p>⑧ <strong>Missing-value codes</strong>: the default is <code>-999</code>. If your data use only blank cells for missing values, the default does no harm. If you use another number (such as <code>99</code>), enter that number.</p>
+<blockquote>
+<p>When done you should see: the full path in the data file box, and the mapping on page 2 already filled in from the column names.</p>
+</blockquote>
+<div class="keep"><h4>1.4.2 Page 2: Variable mapping</h4>
+<figure class="shot"><img src="guide_images/en/clpm_p2.png" alt="Figure 1-2 Variable mapping page"><figcaption>Figure 1-2 Variable mapping page</figcaption></figure></div>
+<p>After the data are read, the mapping is built from the column names. Check each row:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Construct display name</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anxiety</td>
+<td>anxiety_T1</td>
+<td>anxiety_T2</td>
+<td>anxiety_T3</td>
+</tr>
+<tr>
+<td>depression</td>
+<td>depression_T1</td>
+<td>depression_T2</td>
+<td>depression_T3</td>
+</tr>
+</tbody>
+</table></div>
+<p>① <strong>Number of constructs</strong>: <code>2</code> for two variables, <code>3</code> for three.</p>
+<p>② After changing the number of constructs, click <strong>Build / update mapping grid</strong>.</p>
+<p>③ If the automatic mapping is wrong, choose the column by hand in each drop-down.</p>
+<p>Do <strong>not</strong> add age, gender and similar variables as constructs. You choose them as covariates on page 4.</p>
+<p>④ To report age and gender in the sample description table: choose the column under <strong>Demographics for description (not added to the model)</strong> and click <strong>Add</strong>. This is for description only and does not enter the model.</p>
+<blockquote>
+<p>When done you should see: a column name for every construct at every wave, with no blanks.</p>
+</blockquote>
+<h4>1.4.3 Page 3: Measurement quality</h4>
+<p><strong>Only scale scores? Leave this page as it is and move on.</strong></p>
+<p>Most users only have scores such as anxiety_T1 and anxiety_T2, so skip it.</p>
+<p>You need this page only if you kept every item at every wave and want to test longitudinal measurement invariance. See Reference Manual 4.3.</p>
+<div class="keep"><h4>1.4.4 Page 4: Model setup</h4>
+<figure class="shot"><img src="guide_images/en/clpm_p4.png" alt="Figure 1-3 Model setup page"><figcaption>Figure 1-3 Model setup page</figcaption></figure></div>
+<p>For a first analysis, keep the defaults:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① Model</td>
+<td>CLPM</td>
+</tr>
+<tr>
+<td>② Time-invariant covariates</td>
+<td>The variables you want to control, for example Age and Gender; none if not needed</td>
+</tr>
+<tr>
+<td>③ Covariates predict</td>
+<td>all</td>
+</tr>
+<tr>
+<td>④ Estimator</td>
+<td>MLR</td>
+</tr>
+<tr>
+<td>⑤ The two "equal across intervals" boxes</td>
+<td>Unticked</td>
+</tr>
+<tr>
+<td>⑥ Longitudinal indirect effects</td>
+<td>None added</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When should you change them?</strong></p>
+<ul>
+<li>For longitudinal mediation (T1 X → T2 M → T3 Y): see section 1.7.</li>
+<li>If theory says the paths are equal over time: tick the two "equal across intervals" boxes. This needs at least 3 equally spaced waves.</li>
+<li>If covariates should predict only the first wave: set Covariates predict to baseline.</li>
+</ul>
+<div class="keep"><h4>1.4.5 Page 5: Run</h4>
+<figure class="shot"><img src="guide_images/en/clpm_p5.png" alt="Figure 1-4 Run &amp; fit page"><figcaption>Figure 1-4 Run &amp; fit page</figcaption></figure></div>
+<p>① <strong>Save results to</strong>: keep the default (Documents/LongPsych/runs).</p>
+<p>② <strong>Mplus program</strong>: usually filled in. If it is empty, click <strong>Browse…</strong> and choose the Mplus program.</p>
+<p>③ Click <strong>New analysis: run all</strong>.</p>
+<p>④ Wait until the log at the bottom stops scrolling.</p>
+<blockquote>
+<p>When it works you will see: fit values such as chi_square, CFI and RMSEA in the middle of the page, and "Done:" with the results folder in the log. At the end of <strong>7 Review &amp; export → Automatic checks</strong> you will see "Mplus terminated normally: Yes".</p>
+<p>If it fails: do not change the data straight away. Read the error in the last lines of the log, then check section 1.8.</p>
+</blockquote>
+<h3 id="s10">1.5 What to look at first after the run</h3>
+<p>Look in this order:</p>
+<p><strong>Step 1: Did the analysis finish normally?</strong> → <strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong></p>
+<p>Scroll to the end and check "Mplus terminated normally: Yes". If you see "Blocking issues" or "Output warnings" (for example a negative variance or an inadmissible solution), do not interpret the results yet; see section 1.8.</p>
+<figure class="shot"><img src="guide_images/en/clpm_review.png" alt="Figure 1-5 Automatic checks"><figcaption>Figure 1-5 Automatic checks</figcaption></figure>
+<p><strong>Step 2: Model fit</strong> → <strong>6 Results Studio</strong> → <strong>Tables</strong> → <strong>Table 3 · Model fit</strong></p>
+<p>Look at CFI, TLI, RMSEA and SRMR.</p>
+<p><strong>Step 3: Your hypotheses</strong> → <strong>Overview</strong></p>
+<p>Scroll down. Each pair of constructs has its own short section, with one line per cross-lagged path, for example:</p>
+<p><code>SC · T1 → PA · T2: β = 0.184, p &lt;.001, 95% CI [0.102, 0.266]</code></p>
+<p>β is the standardized coefficient (STDYX).</p>
+<figure class="shot"><img src="guide_images/en/clpm_overview.png" alt="Figure 1-6 Path results in the overview"><figcaption>Figure 1-6 Path results in the overview</figcaption></figure>
+<p>For the full numbers (including unstandardized coefficients and standard errors), open <strong>Tables</strong> → <strong>Table 4 · Direct effects</strong>. To read this table:</p>
+<ol>
+<li>Each path has two rows: <code>unstandardized</code> and <code>STDYX</code> (standardized).</li>
+<li><code>target</code> and <code>source</code> are codes: C1, C2 and C3 are the 1st, 2nd and 3rd constructs in the page 2 mapping; T1 and T2 are waves; V1 and V2 are covariates.</li>
+<li>Drag the scroll bar to the right. The last columns, <code>source_label</code> and <code>target_label</code>, give the variable names, for example <code>SC · T1</code> and <code>PA · T2</code>.</li>
+<li>A <code>p</code> of <code>0.0</code> means p &lt; .001.</li>
+</ol>
+<figure class="shot"><img src="guide_images/en/clpm_direct.png" alt="Figure 1-7 Table 4 Direct effects: the selected row is the standardized result for SC · T1 → PA · T2 (columns such as operator and z are hidden in this screenshot)"><figcaption>Figure 1-7 Table 4 Direct effects: the selected row is the standardized result for SC · T1 → PA · T2 (columns such as operator and z are hidden in this screenshot)</figcaption></figure>
+<p><strong>Step 4: Path diagram</strong> → <strong>Figures</strong> → choose <strong>Figure 2 · Path diagram</strong></p>
+<p>Click <strong>Edit path diagram display</strong> to show standardized coefficients, stars, p values or confidence intervals, and to fade or hide non-significant paths. This changes only the display, not the model.</p>
+<p>C1, C2 and C3 in the diagram are construct numbers; the note at the bottom left gives the key (C1: SC; C2: PA; C3: PB).</p>
+<figure class="shot"><img src="guide_images/en/clpm_paths.png" alt="Figure 1-8 Path diagram"><figcaption>Figure 1-8 Path diagram</figcaption></figure>
+<p><strong>Step 5: Writing the paper</strong> → <strong>Report</strong></p>
+<p>Choose <strong>Methods</strong> or <strong>Results</strong> in the drop-down to get the automatic draft. Fill in the places marked for checking.</p>
+<h4>What each table answers</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 0 · Demographics</td>
+<td>The age, gender and other make-up of the sample</td>
+</tr>
+<tr>
+<td>Table 1 · Descriptive statistics</td>
+<td>The mean level at each wave, and the correlations between variables</td>
+</tr>
+<tr>
+<td>Table 3 · Model fit</td>
+<td>Does the model show obvious fit problems?</td>
+</tr>
+<tr>
+<td>Table 4 · Direct effects</td>
+<td>Does X at one wave predict Y at the next? (Your main hypotheses are usually here)</td>
+</tr>
+<tr>
+<td>Table 5 · Indirect effects</td>
+<td>Is the specified T1 → T2 → T3 indirect path supported? (Only when a mediation path was added)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s11">1.6 Export</h3>
+<ol>
+<li>Click <strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong> and make sure there are no blocking issues.</li>
+<li>Under <strong>Manual review</strong>, tick the items you have checked and click <strong>Save review record</strong>.</li>
+<li>Under <strong>Report export</strong>, click <strong>Export report ZIP</strong> and save it outside the results folder, for example on the desktop.</li>
+</ol>
+<p>The ZIP contains the tables (CSV), path diagram (PNG and SVG) and report drafts (HTML and Markdown). It does not contain the raw data or participant IDs, so you can send it to collaborators as it is.</p>
+<h3 id="s12">1.7 Advanced: longitudinal mediation</h3>
+<ol>
+<li>Open <strong>4 Model setup</strong>.</li>
+<li>Set <strong>Estimator</strong> to <strong>ML</strong>.</li>
+<li>In the longitudinal indirect effects row, set <strong>Starting wave</strong> to <code>1</code>.</li>
+<li>Set <strong>X construct no.</strong>, <strong>M construct no.</strong> and <strong>Y construct no.</strong> to the matching construct numbers (the row numbers in the page 2 mapping).</li>
+<li>Click <strong>Add</strong>.</li>
+<li>Check that a path such as <code>T1 C1 → T2 C2 → T3 C3</code> appears in the list below.</li>
+<li>Keep <strong>Bootstrap draws (mediation)</strong> at the default <code>2000</code>.</li>
+<li>Go back to <strong>5 Run &amp; fit</strong> and click <strong>New analysis: run all</strong>.</li>
+</ol>
+<p>The results are in <strong>Table 5 · Indirect effects</strong>.</p>
+<h3 id="s13">1.8 The three most common problems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The page 2 mapping is empty or uses the wrong columns</td>
+<td>The column names are not in the <code>variable_T1</code> format</td>
+<td>Choose the columns by hand in each drop-down, or rename the Excel columns to the anxiety_T1 format and read the file again</td>
+</tr>
+<tr>
+<td>The overview shows a negative variance or an "inadmissible solution"</td>
+<td>The model is not estimated stably for these data</td>
+<td>Do not interpret the results yet; check that the data and mapping are correct, then see Reference Manual 12.1</td>
+</tr>
+<tr>
+<td>You changed a setting but the results did not change</td>
+<td>Each run freezes the settings it was started with</td>
+<td>Go back to page 5 and click <strong>New analysis: run all</strong> to create a new analysis</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s14">1.9 Learn more</h3>
+<p>See the <em>Methods and Technical Reference</em>:</p>
+<ul>
+<li>How CLPM and RI-CLPM differ (Chapters 4 and 5)</li>
+<li>Item CFA and longitudinal measurement invariance (4.3)</li>
+<li>Choosing ML or MLR, and equality constraints across intervals (4.4)</li>
+<li>What to do when bootstrap mediation results cannot be read (4.5)</li>
+<li>How to judge whether the output is usable (Chapter 9)</li>
+</ul>
+<h2 id="ri-clpm">2 RI-CLPM: random-intercept cross-lagged panel model</h2>
+<h3 id="s16">2.1 When to use RI-CLPM</h3>
+<p>Use RI-CLPM if you have 3–6 waves of data and want to know whether, when a person is higher than their own usual level, another variable is also higher than that person's usual level at the next wave.</p>
+<p>For example: when a student is more anxious than usual this term, do they sleep worse than usual next term?</p>
+<p>RI-CLPM first separates out each person's stable average level (the random intercept), then looks at how each person moves above and below their own average. CLPM does not do this, so CLPM paths mix "differences between people" with "change within the same person".</p>
+<p>It is not suitable when:</p>
+<ul>
+<li>You have only 2 waves. RI-CLPM needs at least 3; with 2 waves, use CLPM.</li>
+<li>Your question is "are people with high anxiety also more depressed?". That is a between-person question: use CLPM, or look at the correlations between the random intercepts in RI-CLPM.</li>
+</ul>
+<p>RI-CLPM in LongPsych supports 2–4 constructs and 3–6 waves, with one scale score per wave.</p>
+<h3 id="s17">2.2 What your data should look like</h3>
+<p>Exactly as for CLPM: one row per person, with a separate column for each variable at each wave.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">X_T1</th>
+<th style="text-align: right;">X_T2</th>
+<th style="text-align: right;">X_T3</th>
+<th style="text-align: right;">X_T4</th>
+<th style="text-align: right;">Y_T1</th>
+<th style="text-align: right;">Y_T2</th>
+<th style="text-align: right;">Y_T3</th>
+<th style="text-align: right;">Y_T4</th>
+<th style="text-align: right;">Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">-1.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The checks are the same as for CLPM (one row per person, no duplicate column names, the <code>variable_T1</code> format, categorical variables coded 0/1), plus:</p>
+<ul>
+<li>At least 3 waves.</li>
+<li>Equal gaps between waves are best. If they are not equal, enter the actual times on page 1 and do not tick "equal across intervals".</li>
+</ul>
+<h3 id="s18">2.3 Walk through once with the simulated example</h3>
+<p>The example has three constructs, X, M and Y, over 4 waves, one covariate Z, and a preset mediation path.</p>
+<ol>
+<li>On the home page, click <strong>RI-CLPM · 2–4 constructs · 3–6 waves</strong>.</li>
+<li>On the <strong>1 Data</strong> page, click <strong>Load simulated example</strong>.</li>
+<li>The <strong>2 Variable mapping</strong> page opens, with four columns each for X, M and Y.</li>
+<li>Click <strong>4 Model setup</strong> and check that <strong>Model</strong> is RI-CLPM, <strong>Estimator</strong> is ML, and the list at the bottom contains <code>T1 C1 → T2 C2 → T3 C3</code>.</li>
+<li>Click <strong>5 Run &amp; fit</strong> → <strong>New analysis: run all</strong>. The example includes 2000 bootstrap draws and usually takes under a minute.</li>
+<li>Click <strong>6 Results Studio</strong> → <strong>Overview</strong>, scroll down to "X ↔ M", and find the line <code>X · T1 · within-person deviation → M · T2 · within-person deviation: β = 0.236</code>.</li>
+<li>Click <strong>Tables</strong> and choose <strong>Table 5 · Indirect effects</strong> in the drop-down.</li>
+<li>Click <strong>7 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
+</ol>
+<h3 id="s19">2.4 Your own data: how to fill in each page</h3>
+<h4>2.4.1 Page 1: Data</h4>
+<p>Exactly as for CLPM; see section 1.4.1.</p>
+<div class="keep"><h4>2.4.2 Page 2: Variable mapping</h4>
+<figure class="shot"><img src="guide_images/en/ri_p2.png" alt="Figure 2-1 RI-CLPM variable mapping page (example)"><figcaption>Figure 2-1 RI-CLPM variable mapping page (example)</figcaption></figure></div>
+<p>As for CLPM: one row per construct, and the matching column for each wave. Do not add age, gender and similar variables as constructs; you choose them as covariates on page 4.</p>
+<blockquote>
+<p>When done you should see: a column name for every construct at every wave, with no blanks.</p>
+</blockquote>
+<h4>2.4.3 Page 3: Measurement quality</h4>
+<p><strong>Only scale scores? Leave this page as it is and move on.</strong></p>
+<div class="keep"><h4>2.4.4 Page 4: Model setup</h4>
+<figure class="shot"><img src="guide_images/en/ri_p4.png" alt="Figure 2-2 RI-CLPM model setup page (example)"><figcaption>Figure 2-2 RI-CLPM model setup page (example)</figcaption></figure></div>
+<p>① <strong>Model</strong>: choose RI-CLPM. It is already selected if you came in through the RI-CLPM button on the home page.</p>
+<p>② <strong>Time-invariant covariates</strong>: choose the variables you want to control, for example Z, age or gender. Choose none if not needed. Hold Ctrl (Command on a Mac) to select several.</p>
+<p>③ <strong>Covariates predict</strong>: this can only be <code>random_intercepts</code>. Covariates predict each person's stable level only, not the within-person fluctuations.</p>
+<p>④ <strong>Estimator</strong>: use <code>MLR</code> without mediation; you must use <code>ML</code> once a mediation path is added.</p>
+<p>⑤ The two <strong>equal across intervals</strong> boxes: tick them if the waves are equally spaced and theory says the effects are stable over time. If unsure, leave them unticked.</p>
+<p>⑥ <strong>Longitudinal indirect effects</strong>: for mediation, choose the starting wave and the construct numbers for X, M and Y in this row, then click <strong>Add</strong>. The steps are the same as in section 1.7.</p>
+<p>⑦ Added paths appear in this list. Leave it empty if you are not testing mediation.</p>
+<p>For a first analysis with your own data, we suggest:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covariates</td>
+<td>Only those you need to control</td>
+</tr>
+<tr>
+<td>Estimator</td>
+<td>MLR (ML with mediation)</td>
+</tr>
+<tr>
+<td>Equal across intervals</td>
+<td>Unticked</td>
+</tr>
+<tr>
+<td>Longitudinal indirect effects</td>
+<td>Add only paths you hypothesised in advance</td>
+</tr>
+</tbody>
+</table></div>
+<div class="keep"><h4>2.4.5 Page 5: Run</h4>
+<figure class="shot"><img src="guide_images/en/ri_p5.png" alt="Figure 2-3 RI-CLPM Run &amp; fit page after the run"><figcaption>Figure 2-3 RI-CLPM Run &amp; fit page after the run</figcaption></figure></div>
+<p>As for CLPM: check that <strong>Mplus program</strong> has a path, click <strong>New analysis: run all</strong>, and wait until the log stops scrolling.</p>
+<blockquote>
+<p>When it works you will see: fit values such as chi_square, CFI and RMSEA in the middle of the page, and "Done:" with the results folder in the log.</p>
+</blockquote>
+<h3 id="s20">2.5 What to look at first after the run</h3>
+<p><strong>Step 1: Did the analysis finish normally?</strong> → <strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong></p>
+<p>Scroll to the end and check "Mplus terminated normally: Yes". With mediation, this section also shows "Requested bootstrap draws: 2000" and "Completed bootstrap draws: 2000". The two numbers should match.</p>
+<figure class="shot"><img src="guide_images/en/ri_review.png" alt="Figure 2-4 RI-CLPM automatic checks"><figcaption>Figure 2-4 RI-CLPM automatic checks</figcaption></figure>
+<p><strong>Step 2: Model fit</strong> → <strong>6 Results Studio</strong> → <strong>Tables</strong> → <strong>Table 3 · Model fit</strong></p>
+<p>Look at CFI, TLI, RMSEA and SRMR.</p>
+<p><strong>Step 3: Within-person cross-lagged paths</strong> → <strong>Overview</strong></p>
+<p>Scroll down; there is one line per path. Names that contain "within-person deviation" are within-person effects, for example:</p>
+<p><code>X · T1 · within-person deviation → M · T2 · within-person deviation: β = 0.236, p &lt;.001, 95% CI [0.178, 0.290]</code></p>
+<p>This means: when a person's X at T1 is higher than their usual level, their M at T2 also tends to be higher than usual.</p>
+<figure class="shot"><img src="guide_images/en/ri_overview.png" alt="Figure 2-5 Path results in the RI-CLPM overview"><figcaption>Figure 2-5 Path results in the RI-CLPM overview</figcaption></figure>
+<p><strong>Step 4: How large are the stable differences?</strong> → <strong>Tables</strong> → <strong>Table 6 · Variance decomposition</strong></p>
+<ul>
+<li>Rows whose <code>level</code> is <code>between</code> (RI1, RI2, RI3): random-intercept variances, that is, the size of stable differences between people.</li>
+<li>Rows whose <code>level</code> is <code>within</code> (W1T1, W2T1, …): the variance of within-person fluctuation at each wave.</li>
+<li>The <code>label</code> column at the far right gives the variable name, for example <code>X · random intercept (between-person)</code>.</li>
+</ul>
+<figure class="shot"><img src="guide_images/en/ri_var.png" alt="Figure 2-6 Table 6 Variance decomposition"><figcaption>Figure 2-6 Table 6 Variance decomposition</figcaption></figure>
+<p><strong>Step 5: Mediation</strong> → <strong>Tables</strong> → <strong>Table 5 · Indirect effects</strong></p>
+<p>Example result: the standardized indirect effect of X · T1 → M · T2 → Y · T3 is 0.057, 95% CI [0.040, 0.074]. The interval is a percentile bootstrap interval and does not include 0.</p>
+<figure class="shot"><img src="guide_images/en/ri_ind.png" alt="Figure 2-7 Table 5 Indirect effects"><figcaption>Figure 2-7 Table 5 Indirect effects</figcaption></figure>
+<p><strong>Step 6: Path diagram</strong> → <strong>Figures</strong> → choose <strong>Figure 2 · Path diagram</strong></p>
+<p>RI1, RI2 and RI3 on the left are the random intercepts; W1T1, W2T1, … on the right are the within-person components at each wave. The note below the diagram says which construct W1, W2 and W3 stand for.</p>
+<figure class="shot"><img src="guide_images/en/ri_paths.png" alt="Figure 2-8 RI-CLPM path diagram"><figcaption>Figure 2-8 RI-CLPM path diagram</figcaption></figure>
+<h4>What each table answers</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · Descriptive statistics</td>
+<td>The mean level at each wave, and the correlations between variables</td>
+</tr>
+<tr>
+<td>Table 3 · Model fit</td>
+<td>Does the model show obvious fit problems?</td>
+</tr>
+<tr>
+<td>Table 4 · Direct effects</td>
+<td>Within-person autoregressive and cross-lagged paths, and covariates predicting the random intercepts</td>
+</tr>
+<tr>
+<td>Table 5 · Indirect effects</td>
+<td>Is the specified within-person T1 → T2 → T3 indirect path supported? (Only when a mediation path was added)</td>
+</tr>
+<tr>
+<td>Table 6 · Variance decomposition</td>
+<td>How large the stable differences between people are, and how much people fluctuate at each wave</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s21">2.6 Export</h3>
+<p>As for CLPM:</p>
+<ol>
+<li><strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong>: make sure there are no blocking issues.</li>
+<li>Under <strong>Manual review</strong>, tick the items you have checked and click <strong>Save review record</strong>.</li>
+<li>Under <strong>Report export</strong>, click <strong>Export report ZIP</strong> and save it outside the results folder.</li>
+</ol>
+<h3 id="s22">2.7 Advanced: turn a finished CLPM into RI-CLPM</h3>
+<p>If you have finished a CLPM and want to run RI-CLPM on the same variables:</p>
+<ol>
+<li>In the CLPM results, open <strong>7 Review &amp; export</strong> → <strong>Report export</strong>.</li>
+<li>Click <strong>Create RI-CLPM with the current mapping</strong>.</li>
+<li>The <strong>4 Model setup</strong> page opens, with the model set to RI-CLPM and Covariates predict set to <code>random_intercepts</code>.</li>
+<li>Check the settings, then go to <strong>5 Run &amp; fit</strong> and click <strong>New analysis: run all</strong>.</li>
+</ol>
+<p>The original CLPM results stay as they were. RI-CLPM needs at least 3 waves, so a 2-wave CLPM cannot be converted.</p>
+<h3 id="s23">2.8 The three most common problems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"RI-CLPM needs at least 3 waves"</td>
+<td>Only 2 waves are mapped</td>
+<td>On page 1, change the wave codes to at least three waves, and complete the mapping on page 2</td>
+</tr>
+<tr>
+<td>The overview shows a negative variance or an "inadmissible solution", often for a random-intercept variance</td>
+<td>Stable differences are small, or there are too few waves or people, so the decomposition is unstable</td>
+<td>Do not interpret the results yet; check the data and mapping, then see Reference Manual 5.3</td>
+</tr>
+<tr>
+<td>After adding mediation, running gives "Choose the ML estimator explicitly for bootstrap mediation"</td>
+<td>Bootstrap mediation is only available with ML</td>
+<td>On page 4, set the estimator to ML and click <strong>New analysis: run all</strong> again</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s24">2.9 Learn more</h3>
+<p>See the <em>Methods and Technical Reference</em>:</p>
+<ul>
+<li>What RI and W mean in the diagram (5.2)</li>
+<li>Why covariates predict only the random intercepts (5.3)</li>
+<li>Converting a CLPM to RI-CLPM (5.5)</li>
+<li>Bootstrap mediation (4.5)</li>
+</ul>
+<h2 id="lgcm">3 LGCM: latent growth curve model</h2>
+<h3 id="s26">3.1 When to use LGCM</h3>
+<p>Use LGCM (latent growth curve model) if you have 3–8 waves of one variable and want to know how it changes over time, and whether people change at different rates.</p>
+<p>For example: academic burnout measured five times from Grade 7 to Grade 9. Does it rise or fall on average, and does the rate of increase differ between students?</p>
+<p>It is not suitable when:</p>
+<ul>
+<li>You want two variables to predict each other: use CLPM or RI-CLPM.</li>
+<li>People were measured at different times (for example some at month 3 and others at month 5): this version requires one shared schedule for everyone.</li>
+<li>You want to analyse the growth of two variables together (parallel process) or compare the growth of two groups: not supported yet.</li>
+</ul>
+<p>LGCM in LongPsych supports one construct, 3–8 waves and one total score per wave, and can compare intercept-only, linear and quadratic growth at the same time.</p>
+<h3 id="s27">3.2 What your data should look like</h3>
+<p>One row per person, with one total-score column per wave:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>participant_id</th>
+<th style="text-align: right;">score_t1</th>
+<th style="text-align: right;">score_t2</th>
+<th style="text-align: right;">score_t3</th>
+<th style="text-align: right;">score_t4</th>
+<th style="text-align: right;">score_t5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>003</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">-999</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">51</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check these points:</p>
+<ul>
+<li>One row per person, no duplicate IDs, and the first row holds the column names.</li>
+<li>Every wave uses the same scale and the same scoring. Do not put scores from different scales into one construct.</li>
+<li>Score reversed items before computing the total.</li>
+<li>Note the actual timing of each wave, for example "every six months".</li>
+<li>To report α at each wave, keep the item columns for each wave (optional).</li>
+<li>Save the file as <code>.xlsx</code> or <code>.csv</code>. Long format (several rows per person) is also supported, with a wave column.</li>
+</ul>
+<h3 id="s28">3.3 Walk through once with the simulated example</h3>
+<p>The example has 2000 people and 5 waves (one every six months), with 5 items at each wave.</p>
+<ol>
+<li>On the home page, click <strong>LGCM · 1 construct · 3–8 waves</strong>.</li>
+<li>On the <strong>1 Data</strong> page, click <strong>Load simulated example</strong>.</li>
+<li>The <strong>2 Variable mapping</strong> page opens, with measurement times <code>0,0.5,1,1.5,2</code> and time unit <code>year</code>.</li>
+<li>Click <strong>4 Model setup</strong> and check that the intercept-only, linear and quadratic candidates are all ticked.</li>
+<li>Click <strong>5 Run &amp; fit</strong> → <strong>New analysis: run all</strong>. The three candidates are estimated one after another, usually in a few seconds.</li>
+<li>Click <strong>6 Results Studio</strong> and choose <code>quadratic</code> in the <strong>Candidate model</strong> drop-down at the top.</li>
+<li>Click <strong>Tables</strong> and choose <strong>Table 3 · Model comparison</strong>. The CFI of quadratic growth is 1.000.</li>
+<li>Click <strong>Figures</strong> → <strong>Figure 1 · Observed means and model-implied curve</strong>.</li>
+<li>Click <strong>7 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
+</ol>
+<h3 id="s29">3.4 Your own data: how to fill in each page</h3>
+<p>The example below is "academic burnout, five waves, every six months".</p>
+<div class="keep"><h4>3.4.1 Page 1: Data</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_p1.png" alt="Figure 3-1 LGCM data page (example)"><figcaption>Figure 3-1 LGCM data page (example)</figcaption></figure></div>
+<p>① First time: click <strong>Load simulated example</strong> to walk through once. Skip this with your own data.</p>
+<p>② <strong>Data file</strong>: click <strong>Choose data file…</strong> on the right and choose your <code>.xlsx</code> or <code>.csv</code>.</p>
+<p>③ <strong>Data format</strong>: <code>wide</code> for one row per person, <code>long</code> for several rows per person.</p>
+<p>④ <strong>Excel sheet (name or index from 0)</strong>: keep <code>0</code> if there is only one sheet.</p>
+<p>⑤ <strong>Save results to</strong>: keep the default (Documents/LongPsych/runs). In LGCM the save location is on this page, not on the run page.</p>
+<p>⑥ <strong>Data type</strong>: for your own data, choose <strong>Real data</strong>.</p>
+<div class="keep"><h4>3.4.2 Page 1 → Data quality checks</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_q.png" alt="Figure 3-2 Data quality checks (example)"><figcaption>Figure 3-2 Data quality checks (example)</figcaption></figure></div>
+<p>Page 1 has two small tabs at the top; click <strong>Data quality checks</strong>. Finish the mapping on page 2 first, then come back for this step.</p>
+<p>① <strong>Minimum valid waves</strong>: keep <code>1</code>. People with only one wave of data are also included.</p>
+<p>② Click <strong>Check data &amp; mapping</strong>.</p>
+<p>③ Look at the valid N, missing rate, mean and minimum/maximum for each wave. An implausible minimum or maximum usually means a wrong missing-value code or scoring error.</p>
+<p>④ Look at the distribution of valid waves: ideally most people have 4–5 waves. If many people have only one or two, there is little information about growth.</p>
+<div class="keep"><h4>3.4.3 Page 2: Variable mapping</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_p2.png" alt="Figure 3-3 LGCM variable mapping page (example)"><figcaption>Figure 3-3 LGCM variable mapping page (example)</figcaption></figure></div>
+<p>① <strong>Participant ID column</strong>: choose the ID column.</p>
+<p>② <strong>Construct display name</strong>: enter a name, for example "Academic burnout".</p>
+<p>③ <strong>Wave codes (comma-separated, 3–8)</strong>: for example <code>T1,T2,T3,T4,T5</code>.</p>
+<p>④ <strong>Actual measurement times (comma-separated)</strong>: enter the actual spacing. Every six months is <code>0,0.5,1,1.5,2</code>. If the gaps differ, enter the actual times, for example <code>0,0.5,1.5,2</code>.</p>
+<p>⑤ <strong>Time unit</strong>: matching the times above, for example <code>year</code>. In months, enter <code>0,6,12,18,24</code> and <code>month</code>.</p>
+<p>⑥ <strong>Intercept reference time</strong>: usually <code>0</code>, which makes the intercept the level at the first measurement.</p>
+<p>⑦ After changing the waves, click <strong>Refresh score mapping for the number of waves</strong>, then choose the total-score column for each wave in the drop-downs below.</p>
+<blockquote>
+<p>When done you should see: a column chosen in every row from T1 to T5, with no repeats.</p>
+</blockquote>
+<div class="keep"><h4>3.4.4 Page 3: Measurement quality</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_p3.png" alt="Figure 3-4 LGCM measurement quality page (example)"><figcaption>Figure 3-4 LGCM measurement quality page (example)</figcaption></figure></div>
+<p><strong>Only total scores? You only need to look at this page, not change it.</strong></p>
+<p>① If you have items, click <strong>Select items per wave (optional)</strong>, choose each wave's items, and click <strong>Save and check</strong>. The software computes α for each wave.</p>
+<p>② <strong>Theoretical minimum / maximum of the score</strong>: fill in from the scoring rules, for example 5 and 25 for five items scored 1–5 and summed. The software then flags people outside the range.</p>
+<p>③ Internal consistency per wave: α appears only when items were given.</p>
+<p>④ Cross-wave correlations of scores: adjacent waves usually correlate highly.</p>
+<div class="keep"><h4>3.4.5 Page 4: Model setup</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_p4.png" alt="Figure 3-5 LGCM model setup page (example)"><figcaption>Figure 3-5 LGCM model setup page (example)</figcaption></figure></div>
+<p>①②③ <strong>Intercept-only model, Linear growth, Quadratic growth</strong>: for a first analysis, tick all three and compare them. Quadratic growth needs at least 4 waves.</p>
+<p>④ <strong>Estimator</strong>: keep <code>MLR</code>.</p>
+<p>⑤ <strong>Observed residual variances</strong>: keep <code>free_by_wave</code> (a separate residual for each wave).</p>
+<p>⑥ <strong>I, S and Q variance</strong>: keep <code>free</code>. Enter <code>0</code> only if theory clearly says a growth factor has no individual differences.</p>
+<div class="keep"><h4>3.4.6 Page 5: Run</h4>
+<figure class="shot"><img src="guide_images/en/lgcm_p5.png" alt="Figure 3-6 LGCM Run &amp; fit page (example)"><figcaption>Figure 3-6 LGCM Run &amp; fit page (example)</figcaption></figure></div>
+<p>① <strong>Mplus program</strong>: usually filled in. If it is empty, click <strong>Browse…</strong> and choose the Mplus program.</p>
+<p>② Click <strong>New analysis: run all</strong>.</p>
+<p>③ Wait for "Process ended: 0" in the log below.</p>
+<blockquote>
+<p>When it works you will see: "Process ended: 0" as the last line of the log, and <code>intercept_only</code>, <code>linear</code> and <code>quadratic</code> in the Results Studio candidate model drop-down.</p>
+</blockquote>
+<h3 id="s30">3.5 What to look at first after the run</h3>
+<p><strong>Step 1: Which of the three candidates can be used?</strong> → <strong>6 Results Studio</strong> → <strong>Tables</strong> → <strong>Table 3 · Model comparison</strong></p>
+<p>This table puts the three candidates side by side. Look at the <strong>Required checks</strong> column first:</p>
+<ul>
+<li>"Failed; conclusions stopped": this candidate has a problem such as a negative variance, and no conclusions are generated for it.</li>
+<li>"Passed (manual review still needed)": you can go on.</li>
+</ul>
+<p>Then compare CFI, RMSEA, SRMR, AIC and BIC. In the example, CFI is 0.507 for the intercept-only model, 0.935 for linear and 1.000 for quadratic, and only quadratic growth passes the required checks.</p>
+<figure class="shot"><img src="guide_images/en/lgcm_cmp.png" alt="Figure 3-7 Table 3 Model comparison"><figcaption>Figure 3-7 Table 3 Model comparison</figcaption></figure>
+<p><strong>Step 2: Select the candidate you will report</strong> → the <strong>Candidate model</strong> drop-down at the top</p>
+<p>In the example, choose <code>quadratic</code>. The overview, tables and figures below switch to this candidate.</p>
+<p><strong>Step 3: Growth parameters</strong> → <strong>Overview</strong>, or <strong>Tables</strong> → <strong>Table 4 · Growth parameters</strong></p>
+<p>Example results (quadratic growth):</p>
+<ul>
+<li>I (intercept, the mean level at T1) = 49.941, 95% CI [49.769, 50.112]</li>
+<li>S (the linear rate of change at T1, per year) = 2.031, 95% CI [1.926, 2.135]</li>
+<li>Q (quadratic term) = -0.596, 95% CI [-0.638, -0.553]</li>
+</ul>
+<p>S is positive and Q is negative: scores rise at first, then the rise slows. The <strong>Growth variances</strong> rows in Table 4 show whether people differ in their starting points and rates of change.</p>
+<figure class="shot"><img src="guide_images/en/lgcm_params.png" alt="Figure 3-8 Table 4 Growth parameters"><figcaption>Figure 3-8 Table 4 Growth parameters</figcaption></figure>
+<p><strong>Step 4: The curve</strong> → <strong>Figures</strong> → <strong>Figure 1 · Observed means and model-implied curve</strong></p>
+<p>The dashed line and open circles are the observed means at each wave, labelled with the valid N; the solid line is the model-implied mean curve. If the two lines are close, the model describes the average change well. Click <strong>Edit growth curve display</strong> to change the title and axis labels.</p>
+<figure class="shot"><img src="guide_images/en/lgcm_curve.png" alt="Figure 3-9 Observed means and model-implied curve"><figcaption>Figure 3-9 Observed means and model-implied curve</figcaption></figure>
+<h4>What each table answers</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · Sample</td>
+<td>How many people were included and excluded</td>
+</tr>
+<tr>
+<td>Table 2 · Descriptive statistics</td>
+<td>N, mean, SD and range at each wave</td>
+</tr>
+<tr>
+<td>Table 3 · Model comparison</td>
+<td>Which candidates pass the required checks, and which fits better</td>
+</tr>
+<tr>
+<td>Table 4 · Growth parameters</td>
+<td>The mean starting point and rate of change, and how much people differ</td>
+</tr>
+<tr>
+<td>Figure 1 · Observed means and model-implied curve</td>
+<td>Is the model-implied mean curve close to the observed means?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s31">3.6 Export</h3>
+<ol>
+<li>First choose the candidate you will report in the <strong>Candidate model</strong> drop-down at the top.</li>
+<li><strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong>: make sure there are no blocking issues.</li>
+<li>Under <strong>Manual review</strong>, tick the items you have checked and click <strong>Save review record</strong>.</li>
+<li>Under <strong>Report export</strong>, click <strong>Export report ZIP</strong>. Only the selected candidate is exported.</li>
+</ol>
+<p>To keep these settings for next time, click <strong>Save current settings JSON</strong> under <strong>Report export</strong>.</p>
+<h3 id="s32">3.7 Advanced: months as the unit, or a different reference time</h3>
+<ul>
+<li>Months as the unit: on page 2, change the times to <code>0,6,12,18,24</code> and the time unit to <code>month</code>. S then means "change per month".</li>
+<li>To make the intercept the level at the last measurement: set the intercept reference time to the time of the last wave, for example <code>2</code>. I then becomes the mean level at T5.</li>
+<li>After the change, go to page 5 and click <strong>New analysis: run all</strong>. Existing results are not overwritten.</li>
+</ul>
+<h3 id="s33">3.8 The three most common problems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On opening the results: "Growth conclusions stopped: Negative variance (inadmissible solution)"</td>
+<td>The selected candidate does not suit these data (the first candidate is shown by default)</td>
+<td>Choose another candidate in the <strong>Candidate model</strong> drop-down, and check the "Required checks" column in Table 3</td>
+</tr>
+<tr>
+<td>"Actual times must be finite, strictly increasing and match the number of waves"</td>
+<td>The number of times differs from the number of waves, or they are not in increasing order</td>
+<td>On page 2, check the wave codes and measurement times one by one</td>
+</tr>
+<tr>
+<td>Reopening an earlier analysis gives an error after choosing a folder</td>
+<td>A single candidate's folder was chosen</td>
+<td>Click <strong>Open existing analysis…</strong> at the top right and choose the folder that contains <code>batch_manifest.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s34">3.9 Learn more</h3>
+<p>See the <em>Methods and Technical Reference</em>:</p>
+<ul>
+<li>Each item in the data quality check (6.2)</li>
+<li>α and cross-wave correlations (6.3)</li>
+<li>Real time and the reference point (6.4)</li>
+<li>What the three candidates mean (6.5)</li>
+<li>Settings for growth variances and residuals (6.6)</li>
+<li>The order for reading tables and curves (6.7)</li>
+</ul>
+<h2 id="dsem">4 DSEM: dynamic structural equation modelling</h2>
+<h3 id="s36">4.1 When to use DSEM</h3>
+<p>Use DSEM if you have diary or experience-sampling data (many measurements per person, for example 40 days in a row) and want to know whether, when X is higher than usual today, Y is also higher than usual tomorrow.</p>
+<p>For example: when someone feels more respected than usual today, is their self-esteem higher than usual tomorrow? And the other way round: when self-esteem is high today, do they feel more respected tomorrow?</p>
+<p>DSEM in LongPsych is a bivariate first-order lag model (VAR(1)): two continuous variables, with "yesterday → today" autoregressive and cross-lagged effects that may differ between people.</p>
+<p>It is not suitable when:</p>
+<ul>
+<li>You have only a few waves of questionnaires: use CLPM or RI-CLPM.</li>
+<li>You want same-day mediation (X → M → Y): use MLM.</li>
+<li>You have three or more variables, or measurement times differ between people and cannot be aligned to one shared sequence: not supported in this version.</li>
+</ul>
+<h3 id="s37">4.2 What your data should look like</h3>
+<p>One row per measurement of one person (long format), saved as <code>.csv</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>id</th>
+<th style="text-align: right;">day</th>
+<th style="text-align: right;">status</th>
+<th style="text-align: right;">selfesteem</th>
+<th style="text-align: right;">age</th>
+<th style="text-align: right;">sex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check these points:</p>
+<ul>
+<li>The time column is the planned occasion number, starting at 1: day 1 is 1, day 2 is 2.</li>
+<li><strong>Do not renumber after a missed day.</strong> Person 1 above missed day 3, so the next row is still 4, not 3.</li>
+<li>Both variables are continuous scores.</li>
+<li>Age, gender and similar variables have one value per person; repeat it on every row.</li>
+<li>Only <code>.csv</code> is supported. Save Excel files as CSV (UTF-8) first.</li>
+</ul>
+<h3 id="s38">4.3 Walk through once with the simulated example</h3>
+<p>The example has 80 people with 40 planned days each. X is "Daily feeling respected" and Y is "Daily self-esteem".</p>
+<ol>
+<li>On the home page, click <strong>DSEM · Bivariate VAR(1)</strong>.</li>
+<li>On the <strong>1 Data &amp; variables</strong> page, click <strong>Load simulated example</strong>. All settings are filled in.</li>
+<li>Click <strong>3 Run &amp; fit</strong> and check that the <strong>Mplus program</strong> box has a path.</li>
+<li>Click <strong>New analysis: run all</strong>. Bayesian estimation is slow; the example takes about a minute and a half on a MacBook Air.</li>
+<li>When the run ends, <strong>4 Results Studio</strong> opens. Click <strong>Tables</strong> → <strong>Table 3 · Lagged effects</strong> and find the <code>XY</code> row: 0.131.</li>
+<li>Click <strong>Figures</strong> → <strong>Figure 3 · Lagged effects</strong>.</li>
+<li>Click <strong>5 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
+</ol>
+<h3 id="s39">4.4 Your own data: how to fill in each page</h3>
+<div class="keep"><h4>4.4.1 Page 1: Data &amp; variables</h4>
+<figure class="shot"><img src="guide_images/en/dsem_p1.png" alt="Figure 4-1 DSEM data &amp; variables page (example)"><figcaption>Figure 4-1 DSEM data &amp; variables page (example)</figcaption></figure></div>
+<p>① Click <strong>Choose data file…</strong> and choose your <code>.csv</code>.</p>
+<p>② First time: click <strong>Load simulated example</strong> to walk through once. Skip this with your own data.</p>
+<p>③ <strong>Study name</strong>: any name, for example "Respect and self-esteem diary".</p>
+<p>④ <strong>Data type</strong>: for your own data, choose <strong>Real data</strong>.</p>
+<p>⑤ <strong>Participant ID column</strong>: choose the ID column.</p>
+<p>⑥ <strong>Time column (planned occasion)</strong>: choose the day or occasion column.</p>
+<p>⑦ <strong>Variable X column</strong>: choose the first variable.</p>
+<p>⑧ <strong>X display name</strong>: filled in with the column name once X is chosen. You can change it, for example to "Daily feeling respected". Reports and figures use this name.</p>
+<p>⑨ <strong>Variable Y column</strong>: choose the second variable. The <strong>Y display name</strong> next to it can be changed in the same way.</p>
+<p>⑩ <strong>Planned occasions per person</strong>: from your design, for example <code>40</code> for 40 days.</p>
+<p>⑪ <strong>One time interval represents</strong>: state the time unit, for example "One day (once daily)".</p>
+<p>⑫ <strong>Missing-value codes (comma-separated)</strong>: the default is <code>-999</code>. If your data use only blank cells for missing values, keep the default.</p>
+<p>The minimum and maximum of X and Y can be left empty.</p>
+<div class="keep"><h4>4.4.2 Page 2: Demographics</h4>
+<figure class="shot"><img src="guide_images/en/dsem_p2.png" alt="Figure 4-2 DSEM demographics page (example)"><figcaption>Figure 4-2 DSEM demographics page (example)</figcaption></figure></div>
+<p>Fill this in to report age and gender in the sample description; otherwise skip it. These variables are only described and do not enter the model.</p>
+<p>① In this row, choose the data column, enter a display name (for example "Age"), choose the type (Continuous or Categorical), and click <strong>Add</strong>.</p>
+<p>② Added variables appear in the list below. Select a row and click <strong>Delete selected variable</strong> to remove it.</p>
+<div class="keep"><h4>4.4.3 Page 3: Run &amp; fit</h4>
+<figure class="shot"><img src="guide_images/en/dsem_p3.png" alt="Figure 4-3 DSEM Run &amp; fit page (example)"><figcaption>Figure 4-3 DSEM Run &amp; fit page (example)</figcaption></figure></div>
+<p>① <strong>Save results to</strong>: keep the default (Documents/LongPsych/runs).</p>
+<p>② <strong>Mplus program</strong>: usually filled in. If it is empty, click <strong>Browse…</strong> on the right and choose the Mplus program.</p>
+<p>③ <strong>Chains</strong>: keep <code>4</code>.</p>
+<p>④ <strong>Minimum iterations</strong>: keep <code>10000</code>.</p>
+<p>⑤ <strong>Random seed</strong>: keep the default. Report this number in your paper so others can reproduce the result.</p>
+<p>⑥ <strong>Random-effect covariances</strong>: keep <strong>Freely estimated (recommended)</strong>.</p>
+<p>⑦ Click <strong>New analysis: run all</strong> and wait until the log stops scrolling.</p>
+<blockquote>
+<p>When it works you will see: <strong>4 Results Studio</strong> opens on its own, and <strong>Table 3 · Lagged effects</strong> can be chosen under <strong>Tables</strong>.</p>
+</blockquote>
+<h3 id="s40">4.5 What to look at first after the run</h3>
+<p><strong>Step 1: Did the analysis finish normally?</strong> → <strong>5 Review &amp; export</strong> → <strong>Automatic checks</strong></p>
+<p>Scroll to the end and check "Mplus terminated normally: Yes". The 8 items to review listed above it (chain traces, PSR, stability with more iterations and so on) are for you to check; see section 4.7.</p>
+<figure class="shot"><img src="guide_images/en/dsem_review.png" alt="Figure 4-4 DSEM automatic checks"><figcaption>Figure 4-4 DSEM automatic checks</figcaption></figure>
+<p><strong>Step 2: The four lagged effects</strong> → <strong>4 Results Studio</strong> → <strong>Tables</strong> → <strong>Table 3 · Lagged effects</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Meaning</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AX</td>
+<td>Autoregression of X: if X was high yesterday, is it also high today?</td>
+<td>0.365 [0.319, 0.407]</td>
+</tr>
+<tr>
+<td>AY</td>
+<td>Autoregression of Y</td>
+<td>0.374 [0.330, 0.416]</td>
+</tr>
+<tr>
+<td>XY</td>
+<td>X yesterday → Y today</td>
+<td>0.131 [0.090, 0.172]</td>
+</tr>
+<tr>
+<td>YX</td>
+<td>Y yesterday → X today</td>
+<td>-0.096 [-0.138, -0.055]</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are population-average effects (unstandardized); the brackets give the 95% credible interval. The <code>path</code> column at the far right describes each row in words.</p>
+<figure class="shot"><img src="guide_images/en/dsem_lag.png" alt="Figure 4-5 Table 3 Lagged effects"><figcaption>Figure 4-5 Table 3 Lagged effects</figcaption></figure>
+<p><strong>Step 3: Figures</strong> → <strong>Figures</strong></p>
+<ul>
+<li><strong>Figure 3 · Lagged effects</strong>: the four effects and their credible intervals in one figure; the dashed vertical line is 0.</li>
+<li><strong>Figure 2 · Time series</strong>: daily X and Y for the first 6 people, to check that the data look plausible.</li>
+<li><strong>Figure 1 · Completion rate</strong>: how many measurements each person completed.</li>
+</ul>
+<figure class="shot"><img src="guide_images/en/dsem_lagfig.png" alt="Figure 4-6 Figure 3 Lagged effects"><figcaption>Figure 4-6 Figure 3 Lagged effects</figcaption></figure>
+<p><strong>Step 4: Text draft</strong> → <strong>Overview</strong></p>
+<figure class="shot"><img src="guide_images/en/dsem_overview.png" alt="Figure 4-7 DSEM overview"><figcaption>Figure 4-7 DSEM overview</figcaption></figure>
+<p>The heading reads "Preliminary results without a complete diagnostic review; not for the final manuscript". This is expected: after the manual review in section 4.7, the heading changes to "Results draft after the user's diagnostic review".</p>
+<h4>What each table answers</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table/figure</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · Demographics</td>
+<td>The age and gender make-up of the sample</td>
+</tr>
+<tr>
+<td>Table 2 · Descriptive statistics</td>
+<td>Overall means and SDs of the two variables, and how much people fluctuate around their own level</td>
+</tr>
+<tr>
+<td>Table 3 · Lagged effects</td>
+<td>Do yesterday's X and Y predict today's X and Y?</td>
+</tr>
+<tr>
+<td>Figure 1 · Completion rate</td>
+<td>How many measurements each person completed</td>
+</tr>
+<tr>
+<td>Figure 2 · Time series</td>
+<td>What the raw data look like over time</td>
+</tr>
+<tr>
+<td>Figure 3 · Lagged effects</td>
+<td>Table 3 as a figure</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s41">4.6 Export</h3>
+<ol>
+<li><strong>5 Review &amp; export</strong> → <strong>Automatic checks</strong>: make sure there are no blocking issues.</li>
+<li>Under <strong>Manual review</strong>, tick the items you have checked and click <strong>Save review record</strong>.</li>
+<li>Under <strong>Report export</strong>, click <strong>Export report ZIP</strong> and save it outside the results folder.</li>
+</ol>
+<p>The ZIP contains neither the raw data nor <code>id_mapping_PRIVATE.csv</code> (the participant ID key). The key stays only in the results folder on your own computer.</p>
+<h3 id="s42">4.7 Advanced: complete the diagnostic review so the draft counts as reviewed</h3>
+<p>Normal termination of a Bayesian estimation does not mean it converged. Before writing the paper:</p>
+<ol>
+<li>Open <strong>4 Results Studio</strong> → <strong>Technical details</strong> and choose <code>model.out</code> in the drop-down.</li>
+<li>Find <code>TECHNICAL 8 OUTPUT</code> and look at the last rows of the <code>POTENTIAL SCALE REDUCTION</code> column. The values should be close to 1 (for example below 1.01).</li>
+<li>Open <code>model.gh5</code> in the results folder with Mplus's own plotting tool and look at the chain traces.</li>
+<li>Go back to <strong>3 Run &amp; fit</strong>, double <strong>Minimum iterations</strong> (for example to <code>20000</code>), click <strong>New analysis: run all</strong>, and check that the two Table 3 results are essentially the same. Then write the paper from the run with more iterations.</li>
+<li>Under <strong>5 Review &amp; export</strong> → <strong>Manual review</strong>, once all 8 items are checked, tick them all and click <strong>Save review record</strong>.</li>
+<li>Go back to <strong>3 Run &amp; fit</strong> and, without changing any setting, click <strong>Read output &amp; update report</strong>. The overview heading changes to "Results draft after the user's diagnostic review".</li>
+</ol>
+<h3 id="s43">4.8 The three most common problems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your file does not appear when choosing a data file</td>
+<td>DSEM reads only <code>.csv</code></td>
+<td>Save it as "CSV UTF-8" in Excel, then choose it</td>
+</tr>
+<tr>
+<td>"The settings in the window differ from the current analysis."</td>
+<td>You clicked <strong>Continue estimation</strong> or <strong>Read output &amp; update report</strong> after changing settings</td>
+<td>Restore the original settings, or click <strong>New analysis: run all</strong> to create a new analysis</td>
+</tr>
+<tr>
+<td>The run takes a long time</td>
+<td>Bayesian estimation samples repeatedly, and is slower with more people and days</td>
+<td>Wait until the log stops scrolling; do not close the window (you will be asked to "wait for the analysis to finish before closing the window")</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s44">4.9 Learn more</h3>
+<p>See the <em>Methods and Technical Reference</em>:</p>
+<ul>
+<li>Data and planned time (7.2)</li>
+<li>What the model estimates (7.3)</li>
+<li>Bayesian estimation and diagnostics (7.4)</li>
+<li>Interpreting the results (7.5)</li>
+</ul>
+<h2 id="mlm">5 MLM: diary multilevel regression and mediation</h2>
+<h3 id="s46">5.1 When to use MLM</h3>
+<p>Use MLM (diary multilevel regression and mediation) if you have diary data (many days per person) and want to know whether, on a day when X is higher than the person's usual level, Y is also higher that day, or whether this relation runs through M.</p>
+<p>For example: on days when a student's homework pressure is higher than usual, do they also procrastinate more that day? Does this run through that day's negative mood?</p>
+<p>MLM splits each person's X into two parts: the person's usual average level (between-person) and how far that day is above or below the average (within-person). Results are given separately for the two parts.</p>
+<p>MLM in LongPsych has three modes:</p>
+<ul>
+<li><strong>Multilevel regression (random intercept)</strong>: X predicts Y.</li>
+<li><strong>Multilevel regression (random slope)</strong>: also tests whether the effect of X on Y differs between people.</li>
+<li><strong>Multilevel mediation (1-1-1, fixed slopes)</strong>: X → M → Y, all three measured daily.</li>
+</ul>
+<p>It is not suitable when:</p>
+<ul>
+<li>You want lagged "yesterday → today" effects: use DSEM.</li>
+<li>The mediator has only one value per person, such as age or gender: in this version, X, M and Y must all be measured daily.</li>
+</ul>
+<h3 id="s47">5.2 What your data should look like</h3>
+<p>One row per person per day (long format):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">day</th>
+<th style="text-align: right;">CS</th>
+<th style="text-align: right;">M</th>
+<th style="text-align: right;">PB</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Gender01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check these points:</p>
+<ul>
+<li>The time column holds the actual day or the planned occasion number. <strong>Do not renumber after a missed day</strong>: person 1 above missed day 3, so the next row is still 4.</li>
+<li>Only one row per person per day (ID + time must not repeat).</li>
+<li>Age, gender and similar variables have one value per person, repeated on every row; code gender as 0/1.</li>
+<li>Save the file as <code>.xlsx</code> or <code>.csv</code>.</li>
+</ul>
+<h3 id="s48">5.3 Walk through once with the simulated example</h3>
+<p>The example has 240 people with 14 days each. X is CS, M is M and Y is PB, with two person-level variables, Age and Gender01.</p>
+<ol>
+<li>On the home page, click <strong>MLM · Diary multilevel regression &amp; mediation</strong>.</li>
+<li>On the <strong>1 Data</strong> page, click <strong>Load simulated example</strong>. All settings are filled in and a data check is run once.</li>
+<li>Click <strong>4 Model setup</strong> and check that <strong>Model mode</strong> is <strong>Multilevel mediation (1-1-1, fixed slopes)</strong>.</li>
+<li>Click <strong>5 Run &amp; fit</strong> → <strong>New analysis: run all</strong>. This usually takes a few seconds.</li>
+<li>Click <strong>6 Results Studio</strong> → <strong>Tables</strong> → choose <strong>Table 5 · Indirect and total effects</strong> in the drop-down, and find "Within-person indirect effect a×b": 0.224.</li>
+<li>Click <strong>Figures</strong> → <strong>Figure 2 · Multilevel mediation path diagram</strong>.</li>
+<li>Click <strong>7 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
+</ol>
+<h3 id="s49">5.4 Your own data: how to fill in each page</h3>
+<p>The example below is "homework pressure → negative mood → procrastination, 14 days in a row".</p>
+<div class="keep"><h4>5.4.1 Page 1: Data</h4>
+<figure class="shot"><img src="guide_images/en/mlm_p1.png" alt="Figure 5-1 MLM data page (example)"><figcaption>Figure 5-1 MLM data page (example)</figcaption></figure></div>
+<p>① Click <strong>Choose data file…</strong> and choose your <code>.xlsx</code> or <code>.csv</code>.</p>
+<p>② First time: click <strong>Load simulated example</strong> to walk through once. Skip this with your own data.</p>
+<p>③ <strong>Data file</strong>: shows the full path once chosen. If the Excel file has several sheets, enter the name or number (from 0) in <strong>Excel sheet (name or index from 0)</strong> on the next line.</p>
+<p>④ <strong>Study name</strong>: any name, for example "Homework pressure diary".</p>
+<p>⑤ <strong>Data type</strong>: for your own data, choose <strong>Real data</strong>.</p>
+<p>⑥ <strong>Participant ID column</strong>: choose the ID column. A column named ID is selected automatically.</p>
+<p>⑦ <strong>Time column (planned occasion)</strong>: choose the day column. A column named day or time is selected automatically.</p>
+<div class="keep"><h4>5.4.2 Page 2: Variable mapping</h4>
+<figure class="shot"><img src="guide_images/en/mlm_p2.png" alt="Figure 5-2 MLM variable mapping page (example)"><figcaption>Figure 5-2 MLM variable mapping page (example)</figcaption></figure></div>
+<p>① <strong>X daily predictor</strong>: choose homework pressure.</p>
+<p>② <strong>M daily mediator (mediation mode only)</strong>: choose negative mood for mediation; leave it empty for regression only.</p>
+<p>③ <strong>Y daily outcome</strong>: choose procrastination.</p>
+<p>④ <strong>Person-level covariates</strong>: to control for age and gender, choose them in the list (hold Ctrl or Command to select several). Choose none if not needed; if you chose the wrong ones, click <strong>Clear covariate selection</strong>.</p>
+<div class="keep"><h4>5.4.3 Page 3: Data quality</h4>
+<figure class="shot"><img src="guide_images/en/mlm_p3.png" alt="Figure 5-3 MLM data quality page (example)"><figcaption>Figure 5-3 MLM data quality page (example)</figcaption></figure></div>
+<p>① Click <strong>Check data &amp; mapping</strong>.</p>
+<p>② Look at the records and missing counts for each variable in the table, then at the summary line above it, for example: "3360 input rows; 240 people / 3360 rows included; 0 rows excluded for missing data; 0 rows excluded as single records; 14–14 occasions per person."</p>
+<blockquote>
+<p>Note: a day with any selected variable missing is excluded as a whole row, and people left with only one day of records are excluded. If many rows are excluded, check the missing-value codes first.</p>
+</blockquote>
+<div class="keep"><h4>5.4.4 Page 4: Model setup</h4>
+<figure class="shot"><img src="guide_images/en/mlm_p4.png" alt="Figure 5-4 MLM model setup page (example)"><figcaption>Figure 5-4 MLM model setup page (example)</figcaption></figure></div>
+<p>① <strong>Model mode</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Your question</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does X predict Y?</td>
+<td>Multilevel regression (random intercept)</td>
+</tr>
+<tr>
+<td>Also: does the effect of X on Y differ between people?</td>
+<td>Multilevel regression (random slope)</td>
+</tr>
+<tr>
+<td>Does X affect Y through M?</td>
+<td>Multilevel mediation (1-1-1, fixed slopes)</td>
+</tr>
+</tbody>
+</table></div>
+<p>② <strong>Estimator</strong>: keep <code>MLR</code>.</p>
+<p>③ <strong>Missing-value codes (comma-separated)</strong>: the default is <code>-999</code>. If your data use only blank cells for missing values, keep the default.</p>
+<p>④ <strong>Control for a within-person linear time trend</strong>: keep it ticked. It controls for scores rising or falling overall as the days go on.</p>
+<p>The text lower on the page explains this page in detail; you can also open it with <strong>Module guide</strong> at the top right.</p>
+<div class="keep"><h4>5.4.5 Page 5: Run</h4>
+<figure class="shot"><img src="guide_images/en/mlm_p5.png" alt="Figure 5-5 MLM Run &amp; fit page after the run"><figcaption>Figure 5-5 MLM Run &amp; fit page after the run</figcaption></figure></div>
+<p>① <strong>Save results to</strong>: keep the default (Documents/LongPsych/runs).</p>
+<p>② <strong>Mplus program</strong>: usually filled in. If it is empty, enter the full path of the Mplus program (on a Mac usually <code>/Applications/Mplus/mplus</code>).</p>
+<p>③ Click <strong>New analysis: run all</strong>.</p>
+<p>④ Wait for "Done: rendered" below.</p>
+<h3 id="s50">5.5 What to look at first after the run</h3>
+<p><strong>Step 1: Did the analysis finish normally?</strong> → <strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong></p>
+<p>Check "Required automatic checks found no blocking issues" and "Mplus terminated normally: Yes".</p>
+<figure class="shot"><img src="guide_images/en/mlm_review.png" alt="Figure 5-6 MLM automatic checks"><figcaption>Figure 5-6 MLM automatic checks</figcaption></figure>
+<p><strong>Step 2: Sample and ICC</strong> → <strong>6 Results Studio</strong> → <strong>Overview</strong></p>
+<p>The overview starts with the analysis sample (example: 240 people, 3360 records) and the null-model ICC (example: 0.440). The ICC is the share of the total variance in Y that comes from differences between people; 0.440 means both the between-person and within-person variance are substantial, so a multilevel model is appropriate.</p>
+<figure class="shot"><img src="guide_images/en/mlm_overview.png" alt="Figure 5-7 MLM overview"><figcaption>Figure 5-7 MLM overview</figcaption></figure>
+<p><strong>Step 3: Each path</strong> → <strong>Tables</strong> → <strong>Table 4 · Multilevel parameters</strong></p>
+<p>The <code>Level</code> column has two kinds of rows, "Within" and "Between". Read them separately:</p>
+<ul>
+<li>Within, M ← CS: 0.484. On days when pressure is higher than usual, negative mood that day is also higher (the a path).</li>
+<li>Within, PB ← M: 0.462 (the b path).</li>
+<li>Within, PB ← CS: 0.210 (the direct effect c′, controlling for M).</li>
+<li>The between-person paths with the same names describe the difference between people who usually feel high pressure and those who usually feel low pressure.</li>
+</ul>
+<figure class="shot"><img src="guide_images/en/mlm_params.png" alt="Figure 5-8 Table 4 Multilevel parameters"><figcaption>Figure 5-8 Table 4 Multilevel parameters</figcaption></figure>
+<p><strong>Step 4: Mediation</strong> → <strong>Tables</strong> → <strong>Table 5 · Indirect and total effects</strong></p>
+<p>Example results: within-person indirect effect a×b = 0.224, 95% CI [0.200, 0.247]; between-person indirect effect a×b = 0.297, 95% CI [0.202, 0.392]. All coefficients are unstandardized.</p>
+<p><strong>Step 5: Figures</strong> → <strong>Figures</strong></p>
+<p><strong>Figure 2 · Multilevel mediation path diagram</strong> shows a, b, c′ and the indirect effect at the between-person level (Level 2, top) and the within-person level (Level 1, bottom). <strong>Figure 1 · Multilevel effects and intervals</strong> shows all effects and intervals in one figure.</p>
+<figure class="shot"><img src="guide_images/en/mlm_fig.png" alt="Figure 5-9 Figure 2 Multilevel mediation path diagram"><figcaption>Figure 5-9 Figure 2 Multilevel mediation path diagram</figcaption></figure>
+<h4>What each table answers</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · Multilevel sample / Missing-data check</td>
+<td>How many people and records were included, and how many were excluded</td>
+</tr>
+<tr>
+<td>Table 2 · Descriptive statistics</td>
+<td>The mean and SD of each variable</td>
+</tr>
+<tr>
+<td>Table 3 · Stepwise models</td>
+<td>Fit information for the null model, the model with controls, and the full model in turn</td>
+</tr>
+<tr>
+<td>Table 4 · Multilevel parameters</td>
+<td>Every within-person and between-person path</td>
+</tr>
+<tr>
+<td>Table 5 · Indirect and total effects</td>
+<td>Within-person and between-person indirect and total effects (mediation mode only)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s51">5.6 Export</h3>
+<ol>
+<li><strong>7 Review &amp; export</strong> → <strong>Automatic checks</strong>: make sure there are no blocking issues.</li>
+<li>Under <strong>Manual review</strong>, tick the items you have checked and click <strong>Save review record</strong>.</li>
+<li>Under <strong>Report export</strong>, click <strong>Export report ZIP</strong> and save it outside the results folder. The ZIP does not contain person-level data.</li>
+</ol>
+<h3 id="s52">5.7 Advanced: does the effect of X on Y differ between people?</h3>
+<ol>
+<li>Open <strong>2 Variable mapping</strong>; M can be left empty.</li>
+<li>Open <strong>4 Model setup</strong> and set <strong>Model mode</strong> to <strong>Multilevel regression (random slope)</strong>.</li>
+<li>Go to <strong>5 Run &amp; fit</strong> and click <strong>New analysis: run all</strong>.</li>
+<li>In <strong>Table 4 · Multilevel parameters</strong>, find the variance of the within-person slope and the covariance between intercept and slope.</li>
+</ol>
+<p>The software does not give a chi-square difference p value for comparing the random-slope and random-intercept models; see Reference Manual 8.4 for why.</p>
+<h3 id="s53">5.8 The three most common problems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Duplicate ID and time; Excel rows: …"</td>
+<td>One person has two rows for the same day</td>
+<td>Use the row numbers to find the duplicates in Excel, check them, delete or merge them, then choose the file again</td>
+</tr>
+<tr>
+<td>Many records "excluded for missing data"</td>
+<td>The missing-value code was not given, or one variable has many missing values</td>
+<td>Check the missing-value codes on page 4; on page 3, see which variable has many missing values</td>
+</tr>
+<tr>
+<td>"Person-level covariate … varies within … people" or "… has non-numeric/infinite values"</td>
+<td>The covariate is text (such as "male/female"), or one person has different values on different days</td>
+<td>Code it as 0/1 first, and make sure each person has the same value on every row</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s54">5.9 Learn more</h3>
+<p>See Chapter 8 of the <em>Methods and Technical Reference</em>:</p>
+<ul>
+<li>Requirements for data and variables (8.2)</li>
+<li>How the three models differ (8.3)</li>
+<li>Estimation, missing data and intervals (8.4)</li>
+</ul>
+<h2 id="troubleshooting">6 Troubleshooting</h2>
+<h3 id="s56">6.1 Where to look first</h3>
+<p>When something goes wrong, look in this order:</p>
+<ol>
+<li>The message box: most messages say which setting is wrong.</li>
+<li>The log at the bottom of the <strong>Run &amp; fit</strong> page: read the last few lines.</li>
+<li><strong>Results Studio</strong> → <strong>Technical details</strong> → choose <code>model.out</code> in the drop-down: Mplus writes its own errors here, usually in lines starting with <code>*** ERROR</code>.</li>
+<li><strong>Review &amp; export</strong> → <strong>Automatic checks</strong>: look for "Blocking issues" and "Output warnings".</li>
+</ol>
+<h3 id="s57">6.2 Common messages and what to do</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mplus cannot be found, or "Please choose the Mplus executable first."</td>
+<td>The Mplus program box is empty or the path is wrong</td>
+<td>On the run page, click <strong>Browse…</strong> and choose the Mplus program itself (Mac: <code>/Applications/Mplus/mplus</code>; Windows: <code>C:\Program Files\Mplus\Mplus.exe</code>), not a folder or shortcut</td>
+</tr>
+<tr>
+<td>The run failed and the log mentions a licence</td>
+<td>The Mplus licence is not available</td>
+<td>Open Mplus on its own to check the licence, then run again in LongPsych</td>
+</tr>
+<tr>
+<td>The run ended but there are no result tables</td>
+<td>Mplus reported an error</td>
+<td>In <strong>Technical details</strong> → <code>model.out</code>, find <code>*** ERROR</code>, fix the data or settings as it says, then click <strong>New analysis: run all</strong></td>
+</tr>
+<tr>
+<td>You changed a setting but the results did not change</td>
+<td>Each run freezes the settings it was started with</td>
+<td>Go back to the run page and click <strong>New analysis: run all</strong> to create a new analysis; the old results stay as they were</td>
+</tr>
+<tr>
+<td>"The settings in the window differ from the current analysis."</td>
+<td>You clicked <strong>Continue estimation</strong> or <strong>Read output &amp; update report</strong> after changing settings</td>
+<td>Restore the original settings, or click <strong>New analysis: run all</strong></td>
+</tr>
+<tr>
+<td>"Please save exports outside the analysis folder"</td>
+<td>The ZIP was saved inside the results folder</td>
+<td>Save it somewhere else, for example the desktop</td>
+</tr>
+<tr>
+<td>The results mention "negative variance", "inadmissible solution" or "conclusions are stopped"</td>
+<td>The model is not estimated stably for these data</td>
+<td>Do not interpret the results yet; check the data, mapping and missing-value codes, then see Reference Manual 12.1</td>
+</tr>
+<tr>
+<td>The window will not close because a task is running</td>
+<td>The analysis is still running</td>
+<td>Wait until the log stops scrolling; in LGCM you can click <strong>Cancel run</strong> first</td>
+</tr>
+<tr>
+<td>Opening an existing analysis gives an error</td>
+<td>The wrong folder was chosen</td>
+<td>Choose this analysis's folder under Documents/LongPsych/runs; for LGCM, choose the folder that contains <code>batch_manifest.json</code></td>
+</tr>
+</tbody>
+</table></div></main></body></html>

@@ -57,12 +57,21 @@ class EnglishTests(unittest.TestCase):
  def test_getting_started_guide(self):
   from longpsych.app.home import GUIDE
   with using('en'):
-   for text in (GUIDE,'新手指南','打开使用手册','开始使用'):self.assertFalse(CJK.search(tr(text)),text)
+   for text in (GUIDE,'新手指南','图文快速上手','用户指南','开始使用'):self.assertFalse(CJK.search(tr(text)),text)
   with patch.dict(os.environ,{'LONGPSYCH_HOME':str(self.base)}),patch.object(i18n,'_interface',None):
    i18n.set_interface_language('en');i18n.save_user_setting('guide_shown',True)
    self.assertEqual(read_json(self.base/'settings.json'),{'language':'en','guide_shown':True})
- def test_english_manual_exists(self):
+ def test_guides_exist_in_both_languages(self):
+  from longpsych.app.common_ui import doc_link
   docs=ROOT/'docs'
+  for name,en in (('LongPsych_用户指南.html','LongPsych_User_Guide.html'),('LongPsych_快速上手.html','LongPsych_Quick_Start.html')):
+   with using('en'):self.assertEqual(tr(name),en)
+   for lang in ('zh','en'):
+    with using(lang):
+     page=(docs/tr(name)).read_text(encoding='utf-8')
+     for src in re.findall(r'src="([^"]+)"',page):self.assertTrue((docs/src).exists(),src)
   for lang in ('zh','en'):
-   with using(lang):self.assertTrue((docs/tr('LongPsych_完整使用手册.html')).exists(),lang)
-  with using('en'):self.assertEqual(tr('LongPsych_完整使用手册.html'),'LongPsych_User_Manual.html')
+   with using(lang):
+    page=(docs/tr('LongPsych_用户指南.html')).read_text(encoding='utf-8')
+    for section in ('clpm','ri-clpm','lgcm','dsem','mlm','troubleshooting'):self.assertIn(f'id="{section}"',page)
+    self.assertTrue(doc_link('LongPsych_用户指南.html','lgcm').endswith('#lgcm'))

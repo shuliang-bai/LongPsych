@@ -19,35 +19,6 @@ from ..models.lgcm.data import load
 from ..models.lgcm.reporting import curve,results
 from ..models.lgcm.presentation import table_view,review_text,quality_text
 
-HELP=tr('''LGCM 第一版：单构念连续总分，3–8波；截距、线性、二次增长。
-
-怎样选模型？
-• 截距模型：总体平均水平不随时间变，但允许个体水平不同。
-• 线性：平均变化率恒定；至少3波。I是参考时间水平，S是每个时间单位的变化。
-• 二次：允许变化率随时间改变；至少4波，仍须识别检查。Q不是直接的“增长速度”。
-先按研究问题选择候选，再结合拟合、信息准则、参数适当性和曲线判断。软件不自动宣布唯一最佳模型。
-
-时间怎么填？
-例如每半年一次、共五次：0, 0.5, 1, 1.5, 2，单位year，参考点0。也可以用0, 6, 12, 18, 24、单位month，系数单位随之改变。间隔不相等时填写真实间隔。本版要求所有人的测量时间相同。
-
-测量质量怎么选？
-本页可刷新实际跨波相关；提供题项后，逐波计算Cronbach α（完整个案法）。请先完成反向计分。数据质量位于“1 数据”的子页，可查看逐波缺失、分布和有效波次；理论量表范围在测量质量页填写。
-本版只分析总分，没有自动执行题项纵向等值性。相同量表/计分方式不等于已经证明可比；请结合量表结构、信度与既有等值性证据。不要将不同量表的总分混成一个构念。
-
-方差怎么选？
-free允许个体增长不同。固定为0表示该增长因子没有个体差异，其关联协方差同时固定0；这是很强的理论约束。不要为消除负方差而事后随意固定。残差默认各波自由；选择跨波相等也需要理由。
-
-缺失怎么处理？
-原始总分缺失由似然处理，依赖MAR和模型正确等假设。最低有效波次1允许只有一次测量的人进入，但其增长信息有限；提高门槛会改变分析样本。软件不填补观察均值。
-
-如何读曲线？
-Observed mean：各波实际非缺失总分均值，标注有效N。
-Model-implied mean：Mplus非标准化增长因子均值计算的预测。不会对原始均值另拟合一条多项式冒充LGCM。两条线不同可能来自缺失样本构成或模型约束。本版不画置信带。
-
-必要检查失败时，仅保留诊断图和参数，不生成增长结论。整体df=0不能据此判断拟合。比较有无随机斜率或二次方差的模型时，被检验的方差不能小于0，普通卡方差异检验的p值不准确，所以软件不自动计算。
-
-操作顺序：选数据→确认映射/时间→检查数据→选候选→准备或运行→选候选看结果。准备后可导入该语法生成的.out；来源标为外部待核查。修改统计设置必须新建运行。可重新打开批次、继续估计或报告。
-条件、平行过程、多组和题项等值性将在后续阶段开放。''')
 
 class LGCMApp:
     def __init__(self,root,on_back=None):
@@ -56,7 +27,7 @@ class LGCMApp:
         self.forms={k:tk.BooleanVar(value=True) for k in FACTORS};self.fixed={f:tk.StringVar(value='free') for f in ('I','S','Q')};self.columns=[];self.mapping=[]
         top=ttk.Frame(root);top.pack(fill='x',padx=12,pady=8)
         ttk.Button(top,text=tr('← 返回首页'),command=self.go_home).pack(side='left',padx=(0,12))
-        ttk.Label(top,text=tr('LGCM · 潜变量增长曲线模型'),font=('',19,'bold')).pack(side='left');ttk.Button(top,text=tr('使用手册'),command=lambda:open_manual(self.root)).pack(side='right');ttk.Button(top,text=tr('打开已有分析…'),command=self.reopen).pack(side='right',padx=8)
+        ttk.Label(top,text=tr('LGCM · 潜变量增长曲线模型'),font=('',19,'bold')).pack(side='left');ttk.Button(top,text=tr('用户指南'),command=lambda:open_manual(self.root,'lgcm')).pack(side='right');ttk.Button(top,text=tr('打开已有分析…'),command=self.reopen).pack(side='right',padx=8)
         self.book=ttk.Notebook(root);self.book.pack(fill='both',expand=True,padx=12,pady=8);self.pages=[]
         # Same seven-step workflow as CLPM/RI-CLPM; quality and export have subpages.
         main=[]
@@ -309,8 +280,7 @@ class LGCMApp:
             c=self.config();p=filedialog.asksaveasfilename(defaultextension='.json')
             if p:write_json(p,c)
         except Exception as e:self.error(e)
-    def help(self):
-        win=tk.Toplevel(self.root);win.title(tr('LGCM 模块指南'));win.geometry('820x720');t=self.text(win);set_document(t,HELP)
+    def help(self):open_manual(self.root,'lgcm')
     def close(self):
         if self.proc and self.proc.poll() is None:self.error(tr('请先取消运行，待进程结束后关闭，以保留状态。'));return
         self.stop_polling();self.root.destroy()

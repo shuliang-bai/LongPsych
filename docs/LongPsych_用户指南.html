@@ -1,0 +1,1363 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongPsych 用户指南</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.8 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",Arial,"Helvetica Neue","Segoe UI",sans-serif;color:#253946;background:#f4f7f8;margin:0}main{max-width:1120px;margin:32px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.4;margin:0 0 22px}h2{font-size:23px;margin:38px 0 16px;border-bottom:2px solid #dce9eb;padding-bottom:8px;color:#245765}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}li{margin:7px 0}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #38848a;background:#eef6f7}blockquote p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#f1f4f6;font:14px/1.65 Menlo,Consolas,"Liberation Mono",monospace}code{background:#f1f4f6;padding:1px 4px}a{color:#1f6d87}img{max-width:100%;height:auto}.table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid #dce3e7;border-radius:6px}table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9ec;white-space:normal}th{background:#eef4f5;color:#244953}tr:nth-child(even){background:#fafcfc}.toc{background:#edf4f5;padding:18px 24px;border-radius:8px}.toc a{display:block}.toc .sub{display:block;padding-left:1.6em;font-size:14px;line-height:1.7}.toc .chap{margin-top:6px;font-weight:600}.badge{font-size:13px;color:#5e7480}.figure{margin:24px 0}.footnote{font-size:14px;color:#516977}@media(max-width:700px){main{margin:0;padding:22px 16px;border-radius:0}h1{font-size:25px}h2{font-size:21px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0}.toc{break-after:page}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:11.5px}td,th{padding:5px}.figure{break-inside:avoid}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}@media print{figure.shot img{max-height:380px}h2{break-before:page}.keep{break-inside:avoid}h3,h4{break-after:avoid}}</style></head><body><main><h1 id="s1">LongPsych 用户指南</h1><nav class="toc"><strong>目录</strong><a class="chap" href="#preface">前言</a><a class="sub" href="#s3">先选方法</a><a class="sub" href="#s4">怎么用这本指南</a><a class="chap" href="#clpm">1 CLPM：交叉滞后面板模型</a><a class="sub" href="#s6">1.1 什么时候用 CLPM</a><a class="sub" href="#s7">1.2 你的数据应该长什么样</a><a class="sub" href="#s8">1.3 跟着做一次：用模拟示例跑完整个流程</a><a class="sub" href="#s9">1.4 用自己的数据：每一页怎么填</a><a class="sub" href="#s10">1.5 跑完以后先看哪里</a><a class="sub" href="#s11">1.6 导出</a><a class="sub" href="#s12">1.7 进阶：添加纵向中介</a><a class="sub" href="#s13">1.8 三个最常见的问题</a><a class="sub" href="#s14">1.9 想了解更多</a><a class="chap" href="#ri-clpm">2 RI-CLPM：随机截距交叉滞后模型</a><a class="sub" href="#s16">2.1 什么时候用 RI-CLPM</a><a class="sub" href="#s17">2.2 你的数据应该长什么样</a><a class="sub" href="#s18">2.3 跟着做一次：用模拟示例跑完整个流程</a><a class="sub" href="#s19">2.4 用自己的数据：每一页怎么填</a><a class="sub" href="#s20">2.5 跑完以后先看哪里</a><a class="sub" href="#s21">2.6 导出</a><a class="sub" href="#s22">2.7 进阶：把做好的 CLPM 改成 RI-CLPM</a><a class="sub" href="#s23">2.8 三个最常见的问题</a><a class="sub" href="#s24">2.9 想了解更多</a><a class="chap" href="#lgcm">3 LGCM：潜变量增长曲线模型</a><a class="sub" href="#s26">3.1 什么时候用 LGCM</a><a class="sub" href="#s27">3.2 你的数据应该长什么样</a><a class="sub" href="#s28">3.3 跟着做一次：用模拟示例跑完整个流程</a><a class="sub" href="#s29">3.4 用自己的数据：每一页怎么填</a><a class="sub" href="#s30">3.5 跑完以后先看哪里</a><a class="sub" href="#s31">3.6 导出</a><a class="sub" href="#s32">3.7 进阶：用月作单位、换参考时间</a><a class="sub" href="#s33">3.8 三个最常见的问题</a><a class="sub" href="#s34">3.9 想了解更多</a><a class="chap" href="#dsem">4 DSEM：动态结构方程模型</a><a class="sub" href="#s36">4.1 什么时候用 DSEM</a><a class="sub" href="#s37">4.2 你的数据应该长什么样</a><a class="sub" href="#s38">4.3 跟着做一次：用模拟示例跑完整个流程</a><a class="sub" href="#s39">4.4 用自己的数据：每一页怎么填</a><a class="sub" href="#s40">4.5 跑完以后先看哪里</a><a class="sub" href="#s41">4.6 导出</a><a class="sub" href="#s42">4.7 进阶：完成诊断核查，把草稿变成“已核查”</a><a class="sub" href="#s43">4.8 三个最常见的问题</a><a class="sub" href="#s44">4.9 想了解更多</a><a class="chap" href="#mlm">5 MLM：日记多层回归与中介</a><a class="sub" href="#s46">5.1 什么时候用 MLM</a><a class="sub" href="#s47">5.2 你的数据应该长什么样</a><a class="sub" href="#s48">5.3 跟着做一次：用模拟示例跑完整个流程</a><a class="sub" href="#s49">5.4 用自己的数据：每一页怎么填</a><a class="sub" href="#s50">5.5 跑完以后先看哪里</a><a class="sub" href="#s51">5.6 导出</a><a class="sub" href="#s52">5.7 进阶：看 X 对 Y 的影响是否因人而异</a><a class="sub" href="#s53">5.8 三个最常见的问题</a><a class="sub" href="#s54">5.9 想了解更多</a><a class="chap" href="#troubleshooting">6 出错了怎么办</a><a class="sub" href="#s56">6.1 先看哪里</a><a class="sub" href="#s57">6.2 常见提示和处理办法</a></nav>
+<h2 id="preface">前言</h2>
+<p>适用版本：LongPsych 0.5.0</p>
+<h3 id="s3">先选方法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你的问题</th>
+<th>你的数据</th>
+<th>用哪一章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上一波的 X 是否预测下一波的 Y</td>
+<td>2–6 波问卷，2–4 个变量</td>
+<td>第 1 章 CLPM</td>
+</tr>
+<tr>
+<td>一个人比自己平常高时，下一波另一个变量是否也比平常高</td>
+<td>3–6 波问卷，2–4 个变量</td>
+<td>第 2 章 RI-CLPM</td>
+</tr>
+<tr>
+<td>一个变量随时间怎么变，每人变化速度是否不同</td>
+<td>一个变量，3–8 波</td>
+<td>第 3 章 LGCM</td>
+</tr>
+<tr>
+<td>昨天的 X 是否预测今天的 Y</td>
+<td>日记或经验取样，两个变量，每人测很多次</td>
+<td>第 4 章 DSEM</td>
+</tr>
+<tr>
+<td>某天 X 高时同一天 Y 是否也高，是否通过 M 传递</td>
+<td>日记数据，每人测多天</td>
+<td>第 5 章 MLM</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4">怎么用这本指南</h3>
+<ul>
+<li>第一次用 LongPsych：先看《5 分钟快速上手》，用模拟数据跑通一次。</li>
+<li>方法细节、模型假设和诊断标准见《方法与技术参考手册》。</li>
+</ul>
+<h2 id="clpm">1 CLPM：交叉滞后面板模型</h2>
+<h3 id="s6">1.1 什么时候用 CLPM</h3>
+<p>如果你有 2–6 波问卷数据，想知道“上一波的 X 是否预测下一波的 Y”，用 CLPM。</p>
+<p>例如：T1 父母焦虑 → T2 青少年考试焦虑。</p>
+<blockquote>
+<p>⚠ 如果你想回答的是“一个人比自己平常更焦虑以后会怎样”，请用 RI-CLPM（至少 3 波）。</p>
+</blockquote>
+<p>LongPsych 的 CLPM 支持 2–4 个变量（软件里叫“构念”），2–6 波，每波用一个量表总分。</p>
+<h3 id="s7">1.2 你的数据应该长什么样</h3>
+<p>一个人一行，每一波的每个变量单独一列：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">anxiety_T1</th>
+<th style="text-align: right;">anxiety_T2</th>
+<th style="text-align: right;">anxiety_T3</th>
+<th style="text-align: right;">depression_T1</th>
+<th style="text-align: right;">depression_T2</th>
+<th style="text-align: right;">depression_T3</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Gender</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>003</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">-999</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查这几点：</p>
+<ul>
+<li>一个人一行，ID 不重复。</li>
+<li>列名不重复，第一行是列名，不要合并单元格。</li>
+<li>列名用“变量名_T1、变量名_T2”这样的格式，软件可以自动识别。</li>
+<li>空白表示缺失，不需要额外处理。</li>
+<li>如果用 -999 等数字表示缺失，稍后在第 1 页告诉软件。</li>
+<li>性别等分类变量先编成 0/1。</li>
+<li>文件保存为 <code>.xlsx</code> 或 <code>.csv</code>。</li>
+</ul>
+<h3 id="s8">1.3 跟着做一次：用模拟示例跑完整个流程</h3>
+<p>示例有 3 个构念（SC、PA、PB）、3 波，以及年龄和性别两个协变量。</p>
+<ol>
+<li>首页点击 <strong>CLPM · 2–4构念 · 2–6波</strong>。</li>
+<li>在 <strong>1 数据</strong> 页点击 <strong>载入模拟示例</strong>。</li>
+<li>软件自动跳到 <strong>2 变量映射</strong>，看到 SC、PA、PB 各三列。</li>
+<li>点击 <strong>5 运行与拟合</strong>，确认 <strong>Mplus 程序</strong> 一栏有路径。</li>
+<li>点击 <strong>新建并运行全部</strong>，等待完成。</li>
+<li>点击 <strong>6 Results Studio</strong> → <strong>概览</strong>，往下翻到“SC ↔ PA”，找到 <code>SC · T1 → PA · T2：β=0.184</code> 这一行。</li>
+<li>点击 <strong>图形</strong>，在下拉框里选 <strong>Figure 2 · 路径图</strong>。</li>
+<li>点击 <strong>7 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
+</ol>
+<h3 id="s9">1.4 用自己的数据：每一页怎么填</h3>
+<p>下面以“焦虑与抑郁，三波”为例。</p>
+<div class="keep"><h4>1.4.1 第 1 页：数据</h4>
+<figure class="shot"><img src="guide_images/zh/clpm_p1.png" alt="图 1-1 数据页"><figcaption>图 1-1 数据页</figcaption></figure></div>
+<p>① 点击 <strong>选择数据文件…</strong>，选择你的 <code>.xlsx</code> 或 <code>.csv</code>。</p>
+<p>② <strong>Excel 工作表</strong>：只有一个工作表时保持 <code>0</code>。</p>
+<p>③ <strong>研究名称</strong>：随便起一个，例如“焦虑抑郁三波”。</p>
+<p>④ <strong>数据性质</strong>：自己的数据选 <strong>真实数据</strong>。</p>
+<p>⑤ <strong>数据布局</strong>：一个人一行选 <code>wide</code>。</p>
+<p>⑥ <strong>被试 ID 列</strong>：选 <code>ID</code>。列名叫 ID 时软件会自动选好。</p>
+<p>⑦ <strong>波次编码</strong> 和 <strong>测量时间</strong>：软件根据列名自动填写，例如 <code>T1,T2,T3</code> 和 <code>0,1,2</code>。如果两次测量间隔不等，按实际时间改，例如 <code>0,0.5,1.5</code>。</p>
+<p>⑧ <strong>缺失值编码</strong>：默认是 <code>-999</code>。你的数据只用空白表示缺失时，保持默认也没有影响。用其他数字（如 <code>99</code>）时改成那个数字。</p>
+<blockquote>
+<p>完成后你应该看到：数据文件一栏有完整路径，第 2 页的映射表已经按列名填好。</p>
+</blockquote>
+<div class="keep"><h4>1.4.2 第 2 页：变量映射</h4>
+<figure class="shot"><img src="guide_images/zh/clpm_p2.png" alt="图 1-2 变量映射页"><figcaption>图 1-2 变量映射页</figcaption></figure></div>
+<p>读取数据后，软件会按列名自动建好映射。逐行核对：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>构念显示名称</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anxiety</td>
+<td>anxiety_T1</td>
+<td>anxiety_T2</td>
+<td>anxiety_T3</td>
+</tr>
+<tr>
+<td>depression</td>
+<td>depression_T1</td>
+<td>depression_T2</td>
+<td>depression_T3</td>
+</tr>
+</tbody>
+</table></div>
+<p>① <strong>构念数量</strong>：两个变量选 <code>2</code>，三个选 <code>3</code>。</p>
+<p>② 改了构念数量后，点击 <strong>建立 / 更新映射网格</strong>。</p>
+<p>③ 如果自动映射不对，在每个下拉框里手动选列。</p>
+<p>年龄、性别等<strong>不要</strong>放进构念。它们在第 4 页作为协变量选择。</p>
+<p>④ 想在样本描述表里报告年龄、性别：在下方 <strong>人口学描述</strong> 里选列，点击 <strong>添加</strong>。这里只做描述，不进入模型。</p>
+<blockquote>
+<p>完成后你应该看到：每个构念每一波都对应一个列名，没有空格。</p>
+</blockquote>
+<h4>1.4.3 第 3 页：测量质量</h4>
+<p><strong>只有量表总分？这一页什么都不用选，直接下一步。</strong></p>
+<p>大多数用户的数据只有 anxiety_T1、anxiety_T2 这样的总分，跳过即可。</p>
+<p>只有一种情况需要这一页：你保留了每一波每一道题的数据，并且要检验纵向测量等值性。具体做法见《方法与技术参考手册》4.3 节。</p>
+<div class="keep"><h4>1.4.4 第 4 页：模型设定</h4>
+<figure class="shot"><img src="guide_images/zh/clpm_p4.png" alt="图 1-3 模型设定页"><figcaption>图 1-3 模型设定页</figcaption></figure></div>
+<p>第一次分析建议保持默认：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 分析模型</td>
+<td>CLPM</td>
+</tr>
+<tr>
+<td>② 时不变协变量</td>
+<td>选你要控制的变量，例如 Age、Gender；不需要就不选</td>
+</tr>
+<tr>
+<td>③ 协变量预测范围</td>
+<td>all</td>
+</tr>
+<tr>
+<td>④ 估计量</td>
+<td>MLR</td>
+</tr>
+<tr>
+<td>⑤ 两个“跨间隔相等”复选框</td>
+<td>不勾选</td>
+</tr>
+<tr>
+<td>⑥ 纵向间接效应</td>
+<td>不添加</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>什么时候需要改？</strong></p>
+<ul>
+<li>要做纵向中介（T1 X → T2 M → T3 Y）：见第 1.7 节。</li>
+<li>理论上假定路径跨时间相等：勾选两个“跨间隔相等”。需要至少 3 波，且间隔相等。</li>
+<li>协变量只预测第一波：协变量预测范围改为 baseline。</li>
+</ul>
+<div class="keep"><h4>1.4.5 第 5 页：运行</h4>
+<figure class="shot"><img src="guide_images/zh/clpm_p5.png" alt="图 1-4 运行与拟合页"><figcaption>图 1-4 运行与拟合页</figcaption></figure></div>
+<p>① <strong>结果保存位置</strong>：保持默认（文稿/LongPsych/runs）。</p>
+<p>② <strong>Mplus 程序</strong>：通常已自动填好。是空的，点击 <strong>浏览…</strong> 选择 Mplus 程序。</p>
+<p>③ 点击 <strong>新建并运行全部</strong>。</p>
+<p>④ 等待下方日志停止滚动。</p>
+<blockquote>
+<p>成功时你会看到：页面中部出现 chi_square、CFI、RMSEA 等拟合值，下方日志出现“完成：”和结果文件夹的路径。在 <strong>7 审核与导出 → 自动检查</strong> 的最后能看到“Mplus 正常结束：是”。</p>
+<p>失败时：不要急着改数据。先看下方日志最后几行的错误信息，再对照第 1.8 节。</p>
+</blockquote>
+<h3 id="s10">1.5 跑完以后先看哪里</h3>
+<p>按这个顺序看：</p>
+<p><strong>第一步：分析有没有正常完成</strong> → <strong>7 审核与导出</strong> → <strong>自动检查</strong></p>
+<p>拉到最后，确认“Mplus 正常结束：是”。如果出现“阻断项”或“输出警告”（例如负方差、不适当解），先不要解释结果，看第 1.8 节。</p>
+<figure class="shot"><img src="guide_images/zh/clpm_review.png" alt="图 1-5 自动检查"><figcaption>图 1-5 自动检查</figcaption></figure>
+<p><strong>第二步：模型拟合</strong> → <strong>6 Results Studio</strong> → <strong>表格</strong> → <strong>Table 3 · 模型拟合</strong></p>
+<p>看 CFI、TLI、RMSEA、SRMR。</p>
+<p><strong>第三步：你的研究假设</strong> → <strong>概览</strong></p>
+<p>往下翻，每一对构念一小节，每条交叉滞后路径一行，例如：</p>
+<p><code>SC · T1 → PA · T2：β=0.184，p&lt;.001，95% CI [0.102, 0.266]</code></p>
+<p>β 是标准化系数（STDYX）。</p>
+<figure class="shot"><img src="guide_images/zh/clpm_overview.png" alt="图 1-6 概览里的路径结果"><figcaption>图 1-6 概览里的路径结果</figcaption></figure>
+<p>要看完整数字（包括未标准化系数和标准误），打开 <strong>表格</strong> → <strong>Table 4 · 直接效应</strong>。读这张表：</p>
+<ol>
+<li>每条路径有两行：<code>unstandardized</code>（未标准化）和 <code>STDYX</code>（标准化）。</li>
+<li><code>target</code> 和 <code>source</code> 是代码：C1、C2、C3 是第 2 页映射表的第 1、2、3 个构念，T1、T2 是波次，V1、V2 是协变量。</li>
+<li>向右拖动滚动条，最右边的 <code>source_label</code> 和 <code>target_label</code> 写着变量名，例如 <code>SC · T1</code> 和 <code>PA · T2</code>。</li>
+<li><code>p</code> 显示 <code>0.0</code> 表示 p &lt; .001。</li>
+</ol>
+<figure class="shot"><img src="guide_images/zh/clpm_direct.png" alt="图 1-7 Table 4 直接效应：选中的一行是 SC · T1 → PA · T2 的标准化结果（截图隐藏了 operator、z 等列）"><figcaption>图 1-7 Table 4 直接效应：选中的一行是 SC · T1 → PA · T2 的标准化结果（截图隐藏了 operator、z 等列）</figcaption></figure>
+<p><strong>第四步：路径图</strong> → <strong>图形</strong> → 下拉框选 <strong>Figure 2 · 路径图</strong></p>
+<p>点击 <strong>编辑路径图显示</strong> 可以选择显示标准化系数、星号、p 值或置信区间，也可以淡化或隐藏不显著的路径。只改变显示，不改变模型。</p>
+<p>图中 C1、C2、C3 是构念编号，左下角写着对应关系（C1: SC; C2: PA; C3: PB）。</p>
+<figure class="shot"><img src="guide_images/zh/clpm_paths.png" alt="图 1-8 路径图"><figcaption>图 1-8 路径图</figcaption></figure>
+<p><strong>第五步：写论文</strong> → <strong>报告</strong></p>
+<p>下拉框选 <strong>方法</strong> 或 <strong>结果</strong>，得到自动生成的草稿。标“待核查”的地方需要你补充。</p>
+<h4>每张表回答什么</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 0 · 人口学</td>
+<td>样本的年龄、性别等构成</td>
+</tr>
+<tr>
+<td>Table 1 · 描述统计</td>
+<td>每一波的平均水平，以及变量之间的相关</td>
+</tr>
+<tr>
+<td>Table 3 · 模型拟合</td>
+<td>模型整体有没有明显的拟合问题</td>
+</tr>
+<tr>
+<td>Table 4 · 直接效应</td>
+<td>上一波 X 是否预测下一波 Y（你的主要假设一般在这里）</td>
+</tr>
+<tr>
+<td>Table 5 · 中介效应</td>
+<td>指定的 T1 → T2 → T3 间接路径是否获得支持（添加了中介路径才有）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s11">1.6 导出</h3>
+<ol>
+<li>点击 <strong>7 审核与导出</strong> → <strong>自动检查</strong>，确认没有阻断项。</li>
+<li>在 <strong>人工审核</strong> 里勾选你检查过的项目，点击 <strong>保存审核记录</strong>。</li>
+<li>在 <strong>报告导出</strong> 里点击 <strong>导出报告 ZIP</strong>，保存到结果文件夹以外的位置，例如桌面。</li>
+</ol>
+<p>ZIP 里有统计表（CSV）、路径图（PNG 和 SVG）和报告草稿（HTML 和 Markdown），不包含原始数据和被试 ID，可以直接发给合作者。</p>
+<h3 id="s12">1.7 进阶：添加纵向中介</h3>
+<ol>
+<li>打开 <strong>4 模型设定</strong>。</li>
+<li>把 <strong>估计量</strong> 改为 <strong>ML</strong>。</li>
+<li>在“纵向间接效应”一行，<strong>起始波序号</strong> 选 <code>1</code>。</li>
+<li><strong>X构念编号</strong>、<strong>M构念编号</strong>、<strong>Y构念编号</strong> 分别选对应的构念编号（构念编号就是第 2 页映射表里的行号）。</li>
+<li>点击 <strong>添加</strong>。</li>
+<li>在下方列表确认出现 <code>T1 C1 → T2 C2 → T3 C3</code> 这样的路径。</li>
+<li><strong>bootstrap次数</strong> 保持默认 <code>2000</code>。</li>
+<li>回到 <strong>5 运行与拟合</strong>，点击 <strong>新建并运行全部</strong>。</li>
+</ol>
+<p>结果在 <strong>Table 5 · 中介效应</strong>。</p>
+<h3 id="s13">1.8 三个最常见的问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 2 页映射是空的，或者对错了列</td>
+<td>列名不是“变量名_T1”格式</td>
+<td>在每个下拉框里手动选列；或者把 Excel 列名改成 anxiety_T1 这样的格式后重新读取</td>
+</tr>
+<tr>
+<td>概览里出现负方差或“不适当解”</td>
+<td>模型对这批数据估计不稳定</td>
+<td>先不要解释结果；检查数据和映射是否正确，再看《方法与技术参考手册》12.1 节</td>
+</tr>
+<tr>
+<td>改了设置后结果没变</td>
+<td>每次运行会冻结当时的设置</td>
+<td>回到第 5 页点击 <strong>新建并运行全部</strong>，生成一次新的分析</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s14">1.9 想了解更多</h3>
+<p>以下内容见《方法与技术参考手册》：</p>
+<ul>
+<li>CLPM 和 RI-CLPM 的区别（参考手册第 4、5 章）</li>
+<li>题项 CFA 与纵向测量等值性（参考手册 4.3 节）</li>
+<li>ML 和 MLR 怎么选，跨间隔相等约束（参考手册 4.4 节）</li>
+<li>bootstrap 中介结果读不出来怎么办（参考手册 4.5 节）</li>
+<li>怎样判断输出是否可用（参考手册第 9 章）</li>
+</ul>
+<h2 id="ri-clpm">2 RI-CLPM：随机截距交叉滞后模型</h2>
+<h3 id="s16">2.1 什么时候用 RI-CLPM</h3>
+<p>如果你有 3–6 波数据，想知道“一个人某一波比自己平常更高，下一波另一个变量是否也比他自己平常更高”，用 RI-CLPM。</p>
+<p>例如：一个学生这学期比自己平时更焦虑，下学期是否比自己平时睡得更差。</p>
+<p>RI-CLPM 先把每个人稳定的平均水平（随机截距）分出去，再看每个人围绕自己平均水平的上下波动。CLPM 不做这一步，所以 CLPM 的路径同时混有“人和人之间的差别”和“同一个人自己的变化”。</p>
+<p>不适合的情况：</p>
+<ul>
+<li>只有 2 波。RI-CLPM 至少要 3 波，2 波请用 CLPM。</li>
+<li>你想回答“焦虑高的人是不是抑郁也高”，这是人与人之间的问题，用 CLPM，或看 RI-CLPM 里随机截距之间的相关。</li>
+</ul>
+<p>LongPsych 的 RI-CLPM 支持 2–4 个构念、3–6 波，每波用一个量表总分。</p>
+<h3 id="s17">2.2 你的数据应该长什么样</h3>
+<p>和 CLPM 完全一样：一个人一行，每一波的每个变量单独一列。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">X_T1</th>
+<th style="text-align: right;">X_T2</th>
+<th style="text-align: right;">X_T3</th>
+<th style="text-align: right;">X_T4</th>
+<th style="text-align: right;">Y_T1</th>
+<th style="text-align: right;">Y_T2</th>
+<th style="text-align: right;">Y_T3</th>
+<th style="text-align: right;">Y_T4</th>
+<th style="text-align: right;">Z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">-1.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查要点和 CLPM 相同（一人一行、列名不重复、<code>变量名_T1</code> 格式、分类变量编成 0/1），另外：</p>
+<ul>
+<li>至少 3 波。</li>
+<li>各波间隔最好相等。不相等时在第 1 页按实际时间填写测量时间，不要勾选“跨间隔相等”。</li>
+</ul>
+<h3 id="s18">2.3 跟着做一次：用模拟示例跑完整个流程</h3>
+<p>示例有 X、M、Y 三个构念、4 波，一个协变量 Z，并预设了一条中介路径。</p>
+<ol>
+<li>首页点击 <strong>RI-CLPM · 2–4构念 · 3–6波</strong>。</li>
+<li>在 <strong>1 数据</strong> 页点击 <strong>载入模拟示例</strong>。</li>
+<li>软件自动跳到 <strong>2 变量映射</strong>，看到 X、M、Y 各四列。</li>
+<li>点击 <strong>4 模型设定</strong>，确认 <strong>分析模型</strong> 是 RI-CLPM，<strong>估计量</strong> 是 ML，下方列表里有 <code>T1 C1 → T2 C2 → T3 C3</code>。</li>
+<li>点击 <strong>5 运行与拟合</strong> → <strong>新建并运行全部</strong>。示例包含 2000 次 bootstrap，通常不到一分钟。</li>
+<li>点击 <strong>6 Results Studio</strong> → <strong>概览</strong>，往下翻到“X ↔ M”，找到 <code>X · T1 · 个体内偏离 → M · T2 · 个体内偏离：β=0.236</code> 这一行。</li>
+<li>点击 <strong>表格</strong>，在下拉框里选 <strong>Table 5 · 中介效应</strong>。</li>
+<li>点击 <strong>7 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
+</ol>
+<h3 id="s19">2.4 用自己的数据：每一页怎么填</h3>
+<h4>2.4.1 第 1 页：数据</h4>
+<p>和 CLPM 完全一样，见 1.4.1 节。</p>
+<div class="keep"><h4>2.4.2 第 2 页：变量映射</h4>
+<figure class="shot"><img src="guide_images/zh/ri_p2.png" alt="图 2-1 RI-CLPM 变量映射页（示例）"><figcaption>图 2-1 RI-CLPM 变量映射页（示例）</figcaption></figure></div>
+<p>和 CLPM 一样：每个构念一行，每一波选对应的列。年龄、性别等不要放进构念，它们在第 4 页作为协变量选择。</p>
+<blockquote>
+<p>完成后你应该看到：每个构念每一波都对应一个列名，没有空格。</p>
+</blockquote>
+<h4>2.4.3 第 3 页：测量质量</h4>
+<p><strong>只有量表总分？这一页什么都不用选，直接下一步。</strong></p>
+<div class="keep"><h4>2.4.4 第 4 页：模型设定</h4>
+<figure class="shot"><img src="guide_images/zh/ri_p4.png" alt="图 2-2 RI-CLPM 模型设定页（示例）"><figcaption>图 2-2 RI-CLPM 模型设定页（示例）</figcaption></figure></div>
+<p>① <strong>分析模型</strong>：选 RI-CLPM。从首页 RI-CLPM 按钮进入时已经选好。</p>
+<p>② <strong>时不变协变量</strong>：选你要控制的变量，例如 Z、年龄、性别。不需要就不选。按住 Ctrl（Mac 是 Command）可以多选。</p>
+<p>③ <strong>协变量预测范围</strong>：只能是 <code>random_intercepts</code>。协变量只预测每个人的稳定水平，不预测个体内波动。</p>
+<p>④ <strong>估计量</strong>：不做中介时用 <code>MLR</code>；添加了中介路径必须用 <code>ML</code>。</p>
+<p>⑤ 两个 <strong>跨间隔相等</strong> 复选框：各波间隔相等、并且理论上认为效应跨时间稳定时勾选。不确定就不勾。</p>
+<p>⑥ <strong>纵向间接效应</strong>：要做中介时，在这一行选起始波和 X、M、Y 的构念编号，点击 <strong>添加</strong>。步骤和 1.7 节相同。</p>
+<p>⑦ 添加后，路径出现在这个列表里。不做中介就让它空着。</p>
+<p>第一次分析用自己的数据时，建议这样设：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>协变量</td>
+<td>需要控制的才选</td>
+</tr>
+<tr>
+<td>估计量</td>
+<td>MLR（有中介时 ML）</td>
+</tr>
+<tr>
+<td>跨间隔相等</td>
+<td>不勾选</td>
+</tr>
+<tr>
+<td>纵向间接效应</td>
+<td>有预先假设才添加</td>
+</tr>
+</tbody>
+</table></div>
+<div class="keep"><h4>2.4.5 第 5 页：运行</h4>
+<figure class="shot"><img src="guide_images/zh/ri_p5.png" alt="图 2-3 RI-CLPM 运行与拟合页：运行完成后"><figcaption>图 2-3 RI-CLPM 运行与拟合页：运行完成后</figcaption></figure></div>
+<p>和 CLPM 一样：确认 <strong>Mplus 程序</strong> 有路径，点击 <strong>新建并运行全部</strong>，等日志停止滚动。</p>
+<blockquote>
+<p>成功时你会看到：页面中部出现 chi_square、CFI、RMSEA 等拟合值，下方日志出现“完成：”和结果文件夹的路径。</p>
+</blockquote>
+<h3 id="s20">2.5 跑完以后先看哪里</h3>
+<p><strong>第一步：分析有没有正常完成</strong> → <strong>7 审核与导出</strong> → <strong>自动检查</strong></p>
+<p>拉到最后，确认“Mplus 正常结束：是”。做了中介时，这里还会写“请求 bootstrap 次数：2000”和“实际完成 bootstrap 次数：2000”，两个数应该一样。</p>
+<figure class="shot"><img src="guide_images/zh/ri_review.png" alt="图 2-4 RI-CLPM 自动检查"><figcaption>图 2-4 RI-CLPM 自动检查</figcaption></figure>
+<p><strong>第二步：模型拟合</strong> → <strong>6 Results Studio</strong> → <strong>表格</strong> → <strong>Table 3 · 模型拟合</strong></p>
+<p>看 CFI、TLI、RMSEA、SRMR。</p>
+<p><strong>第三步：个体内交叉滞后路径</strong> → <strong>概览</strong></p>
+<p>往下翻，每条路径一行。名字里带“个体内偏离”，说明这是个体内效应，例如：</p>
+<p><code>X · T1 · 个体内偏离 → M · T2 · 个体内偏离：β=0.236，p&lt;.001，95% CI [0.178, 0.290]</code></p>
+<p>意思是：一个人在 T1 的 X 比自己平常高时，T2 的 M 也倾向于比自己平常高。</p>
+<figure class="shot"><img src="guide_images/zh/ri_overview.png" alt="图 2-5 RI-CLPM 概览里的路径结果"><figcaption>图 2-5 RI-CLPM 概览里的路径结果</figcaption></figure>
+<p><strong>第四步：稳定差异有多大</strong> → <strong>表格</strong> → <strong>Table 6 · 方差分解</strong></p>
+<ul>
+<li><code>level</code> 列是 <code>between</code> 的行（RI1、RI2、RI3）：随机截距的方差，也就是人与人之间稳定差异的大小。</li>
+<li><code>level</code> 列是 <code>within</code> 的行（W1T1、W2T1……）：各波个体内波动的方差。</li>
+<li>最右边的 <code>label</code> 列写着变量名，例如 <code>X · 随机截距（个体间）</code>。</li>
+</ul>
+<figure class="shot"><img src="guide_images/zh/ri_var.png" alt="图 2-6 Table 6 方差分解"><figcaption>图 2-6 Table 6 方差分解</figcaption></figure>
+<p><strong>第五步：中介</strong> → <strong>表格</strong> → <strong>Table 5 · 中介效应</strong></p>
+<p>示例结果：X · T1 → M · T2 → Y · T3 的标准化间接效应是 0.057，95% CI [0.040, 0.074]。区间是百分位 bootstrap 区间，不含 0。</p>
+<figure class="shot"><img src="guide_images/zh/ri_ind.png" alt="图 2-7 Table 5 中介效应"><figcaption>图 2-7 Table 5 中介效应</figcaption></figure>
+<p><strong>第六步：路径图</strong> → <strong>图形</strong> → 下拉框选 <strong>Figure 2 · 路径图</strong></p>
+<p>左边 RI1、RI2、RI3 是随机截距，右边 W1T1、W2T1…… 是各波的个体内成分。图下方注明了 W1、W2、W3 各对应哪个构念。</p>
+<figure class="shot"><img src="guide_images/zh/ri_paths.png" alt="图 2-8 RI-CLPM 路径图"><figcaption>图 2-8 RI-CLPM 路径图</figcaption></figure>
+<h4>每张表回答什么</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · 描述统计</td>
+<td>每一波的平均水平，以及变量之间的相关</td>
+</tr>
+<tr>
+<td>Table 3 · 模型拟合</td>
+<td>模型整体有没有明显的拟合问题</td>
+</tr>
+<tr>
+<td>Table 4 · 直接效应</td>
+<td>个体内的自回归和交叉滞后路径，以及协变量对随机截距的预测</td>
+</tr>
+<tr>
+<td>Table 5 · 中介效应</td>
+<td>指定的 T1 → T2 → T3 个体内间接路径是否获得支持（添加了中介路径才有）</td>
+</tr>
+<tr>
+<td>Table 6 · 方差分解</td>
+<td>人与人之间的稳定差异有多大，各波个体内波动有多大</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s21">2.6 导出</h3>
+<p>和 CLPM 一样：</p>
+<ol>
+<li><strong>7 审核与导出</strong> → <strong>自动检查</strong>，确认没有阻断项。</li>
+<li><strong>人工审核</strong> 里勾选检查过的项目，点击 <strong>保存审核记录</strong>。</li>
+<li><strong>报告导出</strong> 里点击 <strong>导出报告 ZIP</strong>，保存到结果文件夹以外的位置。</li>
+</ol>
+<h3 id="s22">2.7 进阶：把做好的 CLPM 改成 RI-CLPM</h3>
+<p>已经跑完一个 CLPM，想用同样的变量再做 RI-CLPM：</p>
+<ol>
+<li>在 CLPM 结果里打开 <strong>7 审核与导出</strong> → <strong>报告导出</strong>。</li>
+<li>点击 <strong>以当前映射新建 RI-CLPM</strong>。</li>
+<li>软件自动跳到 <strong>4 模型设定</strong>，分析模型已改为 RI-CLPM，协变量范围改为 <code>random_intercepts</code>。</li>
+<li>检查设置后，到 <strong>5 运行与拟合</strong> 点击 <strong>新建并运行全部</strong>。</li>
+</ol>
+<p>原来的 CLPM 结果保持不变。RI-CLPM 至少要 3 波，2 波的 CLPM 不能转换。</p>
+<h3 id="s23">2.8 三个最常见的问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示“RI-CLPM至少需要3波”</td>
+<td>只映射了 2 波</td>
+<td>在第 1 页把波次编码改成至少三波，并在第 2 页补齐映射</td>
+</tr>
+<tr>
+<td>概览里出现负方差或“不适当解”，常见于随机截距方差</td>
+<td>稳定差异很小，或波数、样本太少，模型分解不稳定</td>
+<td>先不要解释结果；检查数据和映射，再看《方法与技术参考手册》5.3 节</td>
+</tr>
+<tr>
+<td>添加中介后运行，提示“bootstrap中介请显式选择ML估计”</td>
+<td>中介的 bootstrap 只能在 ML 下进行</td>
+<td>在第 4 页把估计量改为 ML，重新 <strong>新建并运行全部</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s24">2.9 想了解更多</h3>
+<p>以下内容见《方法与技术参考手册》：</p>
+<ul>
+<li>图中的 RI 和 W 是什么（参考手册 5.2 节）</li>
+<li>协变量为什么只预测随机截距（参考手册 5.3 节）</li>
+<li>从 CLPM 转为 RI-CLPM（参考手册 5.5 节）</li>
+<li>bootstrap 中介（参考手册 4.5 节）</li>
+</ul>
+<h2 id="lgcm">3 LGCM：潜变量增长曲线模型</h2>
+<h3 id="s26">3.1 什么时候用 LGCM</h3>
+<p>如果你有一个变量的 3–8 波数据，想知道“它随时间怎么变，每个人变化得快慢是否不同”，用 LGCM（潜变量增长曲线模型）。</p>
+<p>例如：初一到初三五次测量的学业倦怠，平均是上升还是下降，上升的速度是否因人而异。</p>
+<p>不适合的情况：</p>
+<ul>
+<li>想看两个变量互相预测：用 CLPM 或 RI-CLPM。</li>
+<li>每个人测量的时间不一样（例如有人第 3 个月测、有人第 5 个月测）：本版要求所有人用同一张时间表。</li>
+<li>想同时分析两个变量的增长（平行过程）或比较两组的增长：本版还不支持。</li>
+</ul>
+<p>LongPsych 的 LGCM 支持一个构念、3–8 波，每波一个总分，可同时比较截距、线性、二次三种增长形式。</p>
+<h3 id="s27">3.2 你的数据应该长什么样</h3>
+<p>一个人一行，每一波一列总分：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>participant_id</th>
+<th style="text-align: right;">score_t1</th>
+<th style="text-align: right;">score_t2</th>
+<th style="text-align: right;">score_t3</th>
+<th style="text-align: right;">score_t4</th>
+<th style="text-align: right;">score_t5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>001</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td>002</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>003</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">-999</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">51</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查这几点：</p>
+<ul>
+<li>一个人一行，ID 不重复，第一行是列名。</li>
+<li>每一波用同一个量表、同一种计分方式。不同量表的分数不要放进同一个构念。</li>
+<li>反向题先计分好，再算总分。</li>
+<li>记下每一波的实际测量时间，例如“每半年一次”。</li>
+<li>想报告每波的 α：保留每一波的题项列（可选）。</li>
+<li>文件保存为 <code>.xlsx</code> 或 <code>.csv</code>。也支持一人多行的长表，需要一列波次。</li>
+</ul>
+<h3 id="s28">3.3 跟着做一次：用模拟示例跑完整个流程</h3>
+<p>示例有 2000 人、5 波（每半年一次），每波还有 5 个题项。</p>
+<ol>
+<li>首页点击 <strong>LGCM · 单构念 · 3–8波</strong>。</li>
+<li>在 <strong>1 数据</strong> 页点击 <strong>载入模拟示例</strong>。</li>
+<li>软件自动跳到 <strong>2 变量映射</strong>，看到测量时间 <code>0,0.5,1,1.5,2</code>，单位 <code>year</code>。</li>
+<li>点击 <strong>4 模型设定</strong>，确认截距、线性、二次三个候选都已勾选。</li>
+<li>点击 <strong>5 运行与拟合</strong> → <strong>新建并运行全部</strong>。三个候选依次估计，一般几秒钟。</li>
+<li>点击 <strong>6 Results Studio</strong>，在最上方 <strong>候选模型</strong> 下拉框里选 <code>quadratic</code>。</li>
+<li>点击 <strong>表格</strong> → 下拉框选 <strong>Table 3 · 模型比较</strong>，看到二次增长的 CFI 是 1.000。</li>
+<li>点击 <strong>图形</strong> → <strong>Figure 1 · 观察均值与预测曲线</strong>。</li>
+<li>点击 <strong>7 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
+</ol>
+<h3 id="s29">3.4 用自己的数据：每一页怎么填</h3>
+<p>下面以“学业倦怠，五波，每半年一次”为例。</p>
+<div class="keep"><h4>3.4.1 第 1 页：数据</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_p1.png" alt="图 3-1 LGCM 数据页（示例）"><figcaption>图 3-1 LGCM 数据页（示例）</figcaption></figure></div>
+<p>① 第一次用：点击 <strong>载入模拟示例</strong> 先走一遍。用自己的数据时跳过这一步。</p>
+<p>② <strong>数据文件</strong>：点击右边的 <strong>选择数据文件…</strong>，选择你的 <code>.xlsx</code> 或 <code>.csv</code>。</p>
+<p>③ <strong>数据格式</strong>：一个人一行选 <code>wide</code>，一人多行选 <code>long</code>。</p>
+<p>④ <strong>Excel 工作表</strong>：只有一个工作表时保持 <code>0</code>。</p>
+<p>⑤ <strong>结果保存位置</strong>：保持默认（文稿/LongPsych/runs）。LGCM 的保存位置在这一页，不在运行页。</p>
+<p>⑥ <strong>数据性质</strong>：自己的数据选 <strong>真实数据</strong>。</p>
+<div class="keep"><h4>3.4.2 第 1 页 → 数据质量检查</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_q.png" alt="图 3-2 数据质量检查（示例）"><figcaption>图 3-2 数据质量检查（示例）</figcaption></figure></div>
+<p>第 1 页上方有两个小标签，点击 <strong>数据质量检查</strong>。先完成第 2 页的映射，再回来做这一步。</p>
+<p>① <strong>最低有效波次</strong>：保持 <code>1</code>。只有一波数据的人也会纳入。</p>
+<p>② 点击 <strong>检查数据与映射</strong>。</p>
+<p>③ 看每一波的有效人数、缺失率、均值和最小/最大值。最小值、最大值不合理，多半是缺失编码或计分写错了。</p>
+<p>④ 看有效波次数分布：大多数人有 4–5 波数据最好。只有一两波的人很多时，增长信息有限。</p>
+<div class="keep"><h4>3.4.3 第 2 页：变量映射</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_p2.png" alt="图 3-3 LGCM 变量映射页（示例）"><figcaption>图 3-3 LGCM 变量映射页（示例）</figcaption></figure></div>
+<p>① <strong>被试 ID 列</strong>：选 ID 列。</p>
+<p>② <strong>构念显示名称</strong>：写一个名字，例如“学业倦怠”。</p>
+<p>③ <strong>波次编码</strong>：例如 <code>T1,T2,T3,T4,T5</code>。</p>
+<p>④ <strong>真实测量时间</strong>：按实际间隔填。每半年一次填 <code>0,0.5,1,1.5,2</code>。间隔不等时按实际填，例如 <code>0,0.5,1.5,2</code>。</p>
+<p>⑤ <strong>时间单位</strong>：和上一项一致，例如 <code>year</code>。用月填就写 <code>0,6,12,18,24</code> 和 <code>month</code>。</p>
+<p>⑥ <strong>截距参考时间</strong>：一般填 <code>0</code>，表示截距是第一次测量时的水平。</p>
+<p>⑦ 改了波次后点击 <strong>按波次数刷新总分映射</strong>，然后在下面每一波的下拉框里选对应的总分列。</p>
+<blockquote>
+<p>完成后你应该看到：T1–T5 每一行都选好了一列，没有重复。</p>
+</blockquote>
+<div class="keep"><h4>3.4.4 第 3 页：测量质量</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_p3.png" alt="图 3-4 LGCM 测量质量页（示例）"><figcaption>图 3-4 LGCM 测量质量页（示例）</figcaption></figure></div>
+<p><strong>只有总分？这一页只需要看，不用改。</strong></p>
+<p>① 有题项时点击 <strong>逐波选择题项（可选）</strong>，每一波选这一波的题项，点击 <strong>保存并检查</strong>。软件算出每波的 α。</p>
+<p>② <strong>总分理论最小值 / 最大值</strong>：按量表计分规则填，例如 5 题 1–5 分求和就是 5 和 25。填了以后软件会标出超出范围的人。</p>
+<p>③ 各波内部一致性：有题项才显示 α。</p>
+<p>④ 总分跨波关联：相邻波次的相关一般较高。</p>
+<div class="keep"><h4>3.4.5 第 4 页：模型设定</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_p4.png" alt="图 3-5 LGCM 模型设定页（示例）"><figcaption>图 3-5 LGCM 模型设定页（示例）</figcaption></figure></div>
+<p>①②③ <strong>截距模型、线性增长、二次增长</strong>：第一次分析三个都勾上，一起比较。二次增长至少要 4 波。</p>
+<p>④ <strong>估计量</strong>：保持 <code>MLR</code>。</p>
+<p>⑤ <strong>观测残差方差</strong>：保持 <code>free_by_wave</code>（每波残差各自估计）。</p>
+<p>⑥ <strong>I、S、Q 方差</strong>：保持 <code>free</code>。只有理论上明确认为某个增长因子没有个体差异时才填 <code>0</code>。</p>
+<div class="keep"><h4>3.4.6 第 5 页：运行</h4>
+<figure class="shot"><img src="guide_images/zh/lgcm_p5.png" alt="图 3-6 LGCM 运行与拟合页（示例）"><figcaption>图 3-6 LGCM 运行与拟合页（示例）</figcaption></figure></div>
+<p>① <strong>Mplus 程序</strong>：通常已自动填好。是空的，点击 <strong>浏览…</strong> 选择 Mplus 程序。</p>
+<p>② 点击 <strong>新建并运行全部</strong>。</p>
+<p>③ 等下方日志出现“进程结束：0”。</p>
+<blockquote>
+<p>成功时你会看到：日志最后一行是“进程结束：0”，Results Studio 的候选模型下拉框里出现 <code>intercept_only</code>、<code>linear</code>、<code>quadratic</code>。</p>
+</blockquote>
+<h3 id="s30">3.5 跑完以后先看哪里</h3>
+<p><strong>第一步：三个候选哪个能用</strong> → <strong>6 Results Studio</strong> → <strong>表格</strong> → <strong>Table 3 · 模型比较</strong></p>
+<p>这张表把三个候选放在一起。先看 <strong>必要检查</strong> 一列：</p>
+<ul>
+<li>“未通过，停止结论”：这个候选出现了负方差等问题，软件不会为它生成结论。</li>
+<li>“通过（仍需人工审阅）”：可以继续看。</li>
+</ul>
+<p>再比较 CFI、RMSEA、SRMR、AIC、BIC。示例里截距模型 CFI 0.507、线性 0.935、二次 1.000，并且只有二次增长通过必要检查。</p>
+<figure class="shot"><img src="guide_images/zh/lgcm_cmp.png" alt="图 3-7 Table 3 模型比较"><figcaption>图 3-7 Table 3 模型比较</figcaption></figure>
+<p><strong>第二步：选中你要报告的候选</strong> → 最上方 <strong>候选模型</strong> 下拉框</p>
+<p>示例选 <code>quadratic</code>。下面的概览、表格和图形都会换成这个候选的结果。</p>
+<p><strong>第三步：增长参数</strong> → <strong>概览</strong> 或 <strong>表格</strong> → <strong>Table 4 · 增长参数</strong></p>
+<p>示例结果（二次增长）：</p>
+<ul>
+<li>I（截距，T1 的平均水平）= 49.941，95% CI [49.769, 50.112]</li>
+<li>S（T1 时的线性变化率，每年）= 2.031，95% CI [1.926, 2.135]</li>
+<li>Q（二次项）= -0.596，95% CI [-0.638, -0.553]</li>
+</ul>
+<p>S 为正、Q 为负：开始上升，之后上升变慢。Table 4 的 <strong>增长方差</strong> 行说明每个人的起点和变化速度是否不同。</p>
+<figure class="shot"><img src="guide_images/zh/lgcm_params.png" alt="图 3-8 Table 4 增长参数"><figcaption>图 3-8 Table 4 增长参数</figcaption></figure>
+<p><strong>第四步：曲线</strong> → <strong>图形</strong> → <strong>Figure 1 · 观察均值与预测曲线</strong></p>
+<p>虚线和空心圆是每波实际观察的均值，旁边标着有效人数；实线是模型预测的平均曲线。两条线贴得近，说明模型能描述平均变化。点击 <strong>编辑增长曲线显示</strong> 可以改标题和坐标轴文字。</p>
+<figure class="shot"><img src="guide_images/zh/lgcm_curve.png" alt="图 3-9 观察均值与预测曲线"><figcaption>图 3-9 观察均值与预测曲线</figcaption></figure>
+<h4>每张表回答什么</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · 样本信息</td>
+<td>纳入和排除了多少人</td>
+</tr>
+<tr>
+<td>Table 2 · 描述统计</td>
+<td>每一波的人数、均值、标准差和范围</td>
+</tr>
+<tr>
+<td>Table 3 · 模型比较</td>
+<td>三个候选哪个通过必要检查、哪个拟合更好</td>
+</tr>
+<tr>
+<td>Table 4 · 增长参数</td>
+<td>平均起点和变化速度，以及个体差异有多大</td>
+</tr>
+<tr>
+<td>Figure 1 · 观察均值与预测曲线</td>
+<td>模型预测的平均曲线和实际均值是否接近</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s31">3.6 导出</h3>
+<ol>
+<li>先在最上方 <strong>候选模型</strong> 里选中你要报告的候选。</li>
+<li><strong>7 审核与导出</strong> → <strong>自动检查</strong>，确认没有阻断项。</li>
+<li><strong>人工审核</strong> 里勾选检查过的项目，点击 <strong>保存审核记录</strong>。</li>
+<li><strong>报告导出</strong> 里点击 <strong>导出报告 ZIP</strong>。导出的只是当前选中的那个候选。</li>
+</ol>
+<p>想把这次的设置留着下次用：在 <strong>报告导出</strong> 里点击 <strong>保存当前设置 JSON</strong>。</p>
+<h3 id="s32">3.7 进阶：用月作单位、换参考时间</h3>
+<ul>
+<li>用月作单位：在第 2 页把测量时间改成 <code>0,6,12,18,24</code>，时间单位改成 <code>month</code>。S 的含义变成“每月变化多少”。</li>
+<li>想让截距代表最后一次测量的水平：截距参考时间填最后一波的时间，例如 <code>2</code>。I 就变成 T5 的平均水平。</li>
+<li>改完以后到第 5 页 <strong>新建并运行全部</strong>。已有的结果不会被改写。</li>
+</ul>
+<h3 id="s33">3.8 三个最常见的问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开结果后看到“停止生成增长结论：负方差（不适当解）”</td>
+<td>当前选中的候选不适合这批数据（软件默认先显示第一个候选）</td>
+<td>在 <strong>候选模型</strong> 下拉框换一个候选，并对照 Table 3 的“必要检查”列</td>
+</tr>
+<tr>
+<td>提示“实际时间须有限、严格递增，并与波次数一致”</td>
+<td>测量时间个数和波次个数不同，或没有从小到大</td>
+<td>在第 2 页逐一核对波次编码和测量时间</td>
+</tr>
+<tr>
+<td>想重新打开以前的分析，选了文件夹却报错</td>
+<td>选成了某个候选的文件夹</td>
+<td>点击右上角 <strong>打开已有分析…</strong>，选包含 <code>batch_manifest.json</code> 的那一层文件夹</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s34">3.9 想了解更多</h3>
+<p>以下内容见《方法与技术参考手册》：</p>
+<ul>
+<li>数据质量检查的每一项（参考手册 6.2 节）</li>
+<li>α 与跨波相关（参考手册 6.3 节）</li>
+<li>真实时间与参考点（参考手册 6.4 节）</li>
+<li>三种候选的含义（参考手册 6.5 节）</li>
+<li>增长方差与残差的设置（参考手册 6.6 节）</li>
+<li>看表与曲线的顺序（参考手册 6.7 节）</li>
+</ul>
+<h2 id="dsem">4 DSEM：动态结构方程模型</h2>
+<h3 id="s36">4.1 什么时候用 DSEM</h3>
+<p>如果你有日记或经验取样数据（每人测很多次，例如连续 40 天），想知道“今天 X 比自己平常高，明天 Y 是否也比自己平常高”，用 DSEM。</p>
+<p>例如：今天感到被尊重的程度比平时高，明天的自尊是否也比平时高；反过来，今天自尊高，明天是否感到更被尊重。</p>
+<p>LongPsych 的 DSEM 是双变量一阶滞后模型（VAR(1)）：两个连续变量，看“昨天 → 今天”的自回归和交叉滞后，并允许这些效应因人而异。</p>
+<p>不适合的情况：</p>
+<ul>
+<li>只有几波问卷：用 CLPM 或 RI-CLPM。</li>
+<li>想看同一天内的中介（X → M → Y）：用 MLM。</li>
+<li>有三个及以上变量，或者测量时间点每个人都不一样、无法对齐成统一序号：本版不支持。</li>
+</ul>
+<h3 id="s37">4.2 你的数据应该长什么样</h3>
+<p>一行是一个人的一次测量（长表），保存为 <code>.csv</code>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>id</th>
+<th style="text-align: right;">day</th>
+<th style="text-align: right;">status</th>
+<th style="text-align: right;">selfesteem</th>
+<th style="text-align: right;">age</th>
+<th style="text-align: right;">sex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查这几点：</p>
+<ul>
+<li>时间列是计划测量序号，从 1 开始：第 1 天是 1，第 2 天是 2。</li>
+<li><strong>漏测的那天不要重新编号。</strong> 上表第 1 人漏了第 3 天，下一行仍写 4，不能写 3。</li>
+<li>两个变量都是连续分数。</li>
+<li>年龄、性别等每人一个值，每一行重复写即可。</li>
+<li>只支持 <code>.csv</code>。Excel 文件请先另存为 CSV（UTF-8）。</li>
+</ul>
+<h3 id="s38">4.3 跟着做一次：用模拟示例跑完整个流程</h3>
+<p>示例有 80 人、每人计划 40 天，X 是“当日被尊重感”，Y 是“当日自尊”。</p>
+<ol>
+<li>首页点击 <strong>DSEM · 双变量 VAR(1)</strong>。</li>
+<li>在 <strong>1 数据与变量</strong> 页点击 <strong>载入模拟示例</strong>。全部设置自动填好。</li>
+<li>点击 <strong>3 运行与拟合</strong>，确认 <strong>Mplus 程序</strong> 一栏有路径。</li>
+<li>点击 <strong>新建并运行全部</strong>。贝叶斯估计比较慢，示例在一台 MacBook Air 上约 1 分半钟。</li>
+<li>运行结束后软件自动跳到 <strong>4 Results Studio</strong>。点击 <strong>表格</strong> → <strong>Table 3 · 滞后效应</strong>，找到 <code>XY</code> 这一行：0.131。</li>
+<li>点击 <strong>图形</strong> → <strong>Figure 3 · 滞后效应</strong>。</li>
+<li>点击 <strong>5 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
+</ol>
+<h3 id="s39">4.4 用自己的数据：每一页怎么填</h3>
+<div class="keep"><h4>4.4.1 第 1 页：数据与变量</h4>
+<figure class="shot"><img src="guide_images/zh/dsem_p1.png" alt="图 4-1 DSEM 数据与变量页（示例）"><figcaption>图 4-1 DSEM 数据与变量页（示例）</figcaption></figure></div>
+<p>① 点击 <strong>选择数据文件…</strong>，选择你的 <code>.csv</code>。</p>
+<p>② 第一次用：点击 <strong>载入模拟示例</strong> 先走一遍。用自己的数据时跳过这一步。</p>
+<p>③ <strong>研究名称</strong>：随便起一个，例如“被尊重感与自尊日记”。</p>
+<p>④ <strong>数据性质</strong>：自己的数据选 <strong>真实数据</strong>。</p>
+<p>⑤ <strong>被试 ID 列</strong>：选 ID 列。</p>
+<p>⑥ <strong>时间列（计划测量序号）</strong>：选天数或次数那一列。</p>
+<p>⑦ <strong>变量 X 列</strong>：选第一个变量。</p>
+<p>⑧ <strong>X 显示名称</strong>：选好 X 列后自动填上列名，可以改成中文，例如“当日被尊重感”。报告和图里用这个名字。</p>
+<p>⑨ <strong>变量 Y 列</strong>：选第二个变量，右边的 <strong>Y 显示名称</strong> 同样可以改。</p>
+<p>⑩ <strong>每人计划测量次数</strong>：按研究设计填，例如 40 天就填 <code>40</code>。</p>
+<p>⑪ <strong>一个时间间隔代表</strong>：写清楚时间单位，例如“一天（每日一次）”。</p>
+<p>⑫ <strong>缺失值编码</strong>：默认 <code>-999</code>。数据只用空白表示缺失时保持默认。</p>
+<p>X、Y 的最小值和最大值可以留空。</p>
+<div class="keep"><h4>4.4.2 第 2 页：人口学</h4>
+<figure class="shot"><img src="guide_images/zh/dsem_p2.png" alt="图 4-2 DSEM 人口学页（示例）"><figcaption>图 4-2 DSEM 人口学页（示例）</figcaption></figure></div>
+<p>想在样本描述里报告年龄、性别时填写，不想报告可以跳过。这些变量只做描述，不进入模型。</p>
+<p>① 在这一行依次选数据列，写显示名称（例如“年龄”），选类型（连续型或分类），点击 <strong>添加</strong>。</p>
+<p>② 添加的变量出现在下面的列表里。选中一行，点击 <strong>删除选中变量</strong> 可以删掉。</p>
+<div class="keep"><h4>4.4.3 第 3 页：运行与拟合</h4>
+<figure class="shot"><img src="guide_images/zh/dsem_p3.png" alt="图 4-3 DSEM 运行与拟合页（示例）"><figcaption>图 4-3 DSEM 运行与拟合页（示例）</figcaption></figure></div>
+<p>① <strong>结果保存位置</strong>：保持默认（文稿/LongPsych/runs）。</p>
+<p>② <strong>Mplus 程序</strong>：通常已自动填好。是空的，点击右边的 <strong>浏览…</strong> 选择 Mplus 程序。</p>
+<p>③ <strong>链数</strong>：保持 <code>4</code>。</p>
+<p>④ <strong>最小迭代次数</strong>：保持 <code>10000</code>。</p>
+<p>⑤ <strong>随机种子</strong>：保持默认。写进论文时报告这个数，别人就能复现。</p>
+<p>⑥ <strong>随机效应协方差</strong>：保持 <strong>自由估计（推荐）</strong>。</p>
+<p>⑦ 点击 <strong>新建并运行全部</strong>，等下方日志停止滚动。</p>
+<blockquote>
+<p>成功时你会看到：软件自动跳到 <strong>4 Results Studio</strong>，<strong>表格</strong> 里能选到 <strong>Table 3 · 滞后效应</strong>。</p>
+</blockquote>
+<h3 id="s40">4.5 跑完以后先看哪里</h3>
+<p><strong>第一步：分析有没有正常完成</strong> → <strong>5 审核与导出</strong> → <strong>自动检查</strong></p>
+<p>拉到最后，确认“Mplus 正常结束：是”。上面列出的 8 个待核查项目（链轨迹、PSR、增加迭代后的稳定性等）需要你自己检查，见第 4.7 节。</p>
+<figure class="shot"><img src="guide_images/zh/dsem_review.png" alt="图 4-4 DSEM 自动检查"><figcaption>图 4-4 DSEM 自动检查</figcaption></figure>
+<p><strong>第二步：四条滞后效应</strong> → <strong>4 Results Studio</strong> → <strong>表格</strong> → <strong>Table 3 · 滞后效应</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>行</th>
+<th>意思</th>
+<th>示例结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AX</td>
+<td>X 的自回归：昨天 X 高，今天 X 是否也高</td>
+<td>0.365 [0.319, 0.407]</td>
+</tr>
+<tr>
+<td>AY</td>
+<td>Y 的自回归</td>
+<td>0.374 [0.330, 0.416]</td>
+</tr>
+<tr>
+<td>XY</td>
+<td>昨天 X → 今天 Y</td>
+<td>0.131 [0.090, 0.172]</td>
+</tr>
+<tr>
+<td>YX</td>
+<td>昨天 Y → 今天 X</td>
+<td>-0.096 [-0.138, -0.055]</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是全体被试的平均效应（非标准化），方括号里是 95% 可信区间。最右边的 <code>path</code> 列写着中文说明。</p>
+<figure class="shot"><img src="guide_images/zh/dsem_lag.png" alt="图 4-5 Table 3 滞后效应"><figcaption>图 4-5 Table 3 滞后效应</figcaption></figure>
+<p><strong>第三步：图</strong> → <strong>图形</strong></p>
+<ul>
+<li><strong>Figure 3 · 滞后效应</strong>：四条效应和可信区间画在一张图上，竖虚线是 0。</li>
+<li><strong>Figure 2 · 时间序列</strong>：前 6 个人每天的 X 和 Y，用来看数据是否合理。</li>
+<li><strong>Figure 1 · 完成率</strong>：每个人完成了多少次测量。</li>
+</ul>
+<figure class="shot"><img src="guide_images/zh/dsem_lagfig.png" alt="图 4-6 Figure 3 滞后效应"><figcaption>图 4-6 Figure 3 滞后效应</figcaption></figure>
+<p><strong>第四步：文字草稿</strong> → <strong>概览</strong></p>
+<figure class="shot"><img src="guide_images/zh/dsem_overview.png" alt="图 4-7 DSEM 概览"><figcaption>图 4-7 DSEM 概览</figcaption></figure>
+<p>标题写着“未经完整诊断核查的初步结果，不能作为论文定稿”。这是正常的：完成第 4.7 节的人工核查后，标题会变成“诊断经使用者核查后的结果草稿”。</p>
+<h4>每张表回答什么</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表/图</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · 人口学</td>
+<td>样本的年龄、性别构成</td>
+</tr>
+<tr>
+<td>Table 2 · 描述统计</td>
+<td>两个变量的总体均值、标准差，以及人内波动有多大</td>
+</tr>
+<tr>
+<td>Table 3 · 滞后效应</td>
+<td>昨天的 X、Y 是否预测今天的 X、Y</td>
+</tr>
+<tr>
+<td>Figure 1 · 完成率</td>
+<td>每人完成测量的情况</td>
+</tr>
+<tr>
+<td>Figure 2 · 时间序列</td>
+<td>原始数据随时间的样子</td>
+</tr>
+<tr>
+<td>Figure 3 · 滞后效应</td>
+<td>Table 3 的图形版</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s41">4.6 导出</h3>
+<ol>
+<li><strong>5 审核与导出</strong> → <strong>自动检查</strong>，确认没有阻断项。</li>
+<li><strong>人工审核</strong> 里勾选检查过的项目，点击 <strong>保存审核记录</strong>。</li>
+<li><strong>报告导出</strong> 里点击 <strong>导出报告 ZIP</strong>，保存到结果文件夹以外的位置。</li>
+</ol>
+<p>ZIP 里没有原始数据，也没有 <code>id_mapping_PRIVATE.csv</code>（被试编号对照表）。这个对照表只留在你自己电脑上的结果文件夹里。</p>
+<h3 id="s42">4.7 进阶：完成诊断核查，把草稿变成“已核查”</h3>
+<p>贝叶斯估计正常结束不等于收敛。写论文前按下面做：</p>
+<ol>
+<li>打开 <strong>4 Results Studio</strong> → <strong>技术详情</strong>，下拉框选 <code>model.out</code>。</li>
+<li>找到 <code>TECHNICAL 8 OUTPUT</code>，看 <code>POTENTIAL SCALE REDUCTION</code> 一列最后几行，应接近 1（例如 1.01 以下）。</li>
+<li>用 Mplus 自带的绘图功能打开结果文件夹里的 <code>model.gh5</code>，查看链轨迹。</li>
+<li>回到 <strong>3 运行与拟合</strong>，把 <strong>最小迭代次数</strong> 加倍（例如 <code>20000</code>），点击 <strong>新建并运行全部</strong>，比较两次的 Table 3 是否基本一致。之后用这次迭代更多的结果写论文。</li>
+<li>在 <strong>5 审核与导出</strong> → <strong>人工审核</strong> 里，8 项都检查过后全部勾选，点击 <strong>保存审核记录</strong>。</li>
+<li>回到 <strong>3 运行与拟合</strong>，不要改任何设置，点击 <strong>读取输出并更新报告</strong>。概览的标题会变成“诊断经使用者核查后的结果草稿”。</li>
+</ol>
+<h3 id="s43">4.8 三个最常见的问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选择数据文件时看不到你的文件</td>
+<td>DSEM 只读 <code>.csv</code></td>
+<td>在 Excel 里另存为“CSV UTF-8”再选择</td>
+</tr>
+<tr>
+<td>提示“界面设置与当前分析不同”</td>
+<td>点了 <strong>继续估计</strong> 或 <strong>读取输出并更新报告</strong>，但界面上的设置已经改过</td>
+<td>改回原来的设置；或者点击 <strong>新建并运行全部</strong> 新建一次分析</td>
+</tr>
+<tr>
+<td>运行时间很长</td>
+<td>贝叶斯估计需要反复抽样，人数和天数多时更慢</td>
+<td>等日志停止滚动；不要关闭窗口，软件会提示“请等待分析结束后再关闭窗口”</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s44">4.9 想了解更多</h3>
+<p>以下内容见《方法与技术参考手册》：</p>
+<ul>
+<li>数据与计划时间（参考手册 7.2 节）</li>
+<li>模型里估计了什么（参考手册 7.3 节）</li>
+<li>贝叶斯估计与诊断（参考手册 7.4 节）</li>
+<li>结果怎么解释（参考手册 7.5 节）</li>
+</ul>
+<h2 id="mlm">5 MLM：日记多层回归与中介</h2>
+<h3 id="s46">5.1 什么时候用 MLM</h3>
+<p>如果你有日记数据（每人测很多天），想知道“某天 X 比自己平常高的时候，同一天 Y 是否也更高”，或者“这种关系是否通过 M 传递”，用 MLM（日记多层回归与中介）。</p>
+<p>例如：某天课业压力比自己平时大的学生，当天的拖延是否也更多；这是否通过当天的负面情绪传递。</p>
+<p>MLM 会把每个人的 X 拆成两部分：这个人平时的平均水平（个体间）和当天相对平均水平的高低（个体内），两部分分别给出结果。</p>
+<p>LongPsych 的 MLM 有三种模式：</p>
+<ul>
+<li><strong>多层回归（随机截距）</strong>：X 预测 Y。</li>
+<li><strong>多层回归（随机斜率）</strong>：另外看 X 对 Y 的影响是否因人而异。</li>
+<li><strong>多层中介（1-1-1固定斜率）</strong>：X → M → Y，三个都是每天测量的变量。</li>
+</ul>
+<p>不适合的情况：</p>
+<ul>
+<li>想看“昨天 → 今天”的滞后效应：用 DSEM。</li>
+<li>中介变量是年龄、性别等每人只有一个值的变量：本版的中介要求 X、M、Y 都是每天测量的。</li>
+</ul>
+<h3 id="s47">5.2 你的数据应该长什么样</h3>
+<p>一行是一个人一天的记录（长表）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">day</th>
+<th style="text-align: right;">CS</th>
+<th style="text-align: right;">M</th>
+<th style="text-align: right;">PB</th>
+<th style="text-align: right;">Age</th>
+<th style="text-align: right;">Gender01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.6</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查这几点：</p>
+<ul>
+<li>时间列写真实的天数或计划序号。<strong>漏测的那天不要重新编号</strong>：上表第 1 人漏了第 3 天，下一行仍写 4。</li>
+<li>同一个人同一天只有一行（ID + 时间不能重复）。</li>
+<li>年龄、性别等每人一个值，每一行重复写；性别编成 0/1。</li>
+<li>文件保存为 <code>.xlsx</code> 或 <code>.csv</code>。</li>
+</ul>
+<h3 id="s48">5.3 跟着做一次：用模拟示例跑完整个流程</h3>
+<p>示例有 240 人、每人 14 天，X 是 CS，M 是 M，Y 是 PB，另有 Age 和 Gender01 两个被试层面变量。</p>
+<ol>
+<li>首页点击 <strong>MLM · 日记多层回归与中介</strong>。</li>
+<li>在 <strong>1 数据</strong> 页点击 <strong>载入模拟示例</strong>。全部设置自动填好，并自动做完一次数据检查。</li>
+<li>点击 <strong>4 模型设定</strong>，确认 <strong>模型模式</strong> 是 <strong>多层中介（1-1-1固定斜率）</strong>。</li>
+<li>点击 <strong>5 运行与拟合</strong> → <strong>新建并运行全部</strong>。一般几秒钟。</li>
+<li>点击 <strong>6 Results Studio</strong> → <strong>表格</strong> → 下拉框选 <strong>Table 5 · 间接与总效应</strong>，找到“个体内间接效应 a×b”：0.224。</li>
+<li>点击 <strong>图形</strong> → <strong>Figure 2 · 多层中介路径图</strong>。</li>
+<li>点击 <strong>7 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
+</ol>
+<h3 id="s49">5.4 用自己的数据：每一页怎么填</h3>
+<p>下面以“课业压力 → 负面情绪 → 拖延，连续 14 天”为例。</p>
+<div class="keep"><h4>5.4.1 第 1 页：数据</h4>
+<figure class="shot"><img src="guide_images/zh/mlm_p1.png" alt="图 5-1 MLM 数据页（示例）"><figcaption>图 5-1 MLM 数据页（示例）</figcaption></figure></div>
+<p>① 点击 <strong>选择数据文件…</strong>，选择你的 <code>.xlsx</code> 或 <code>.csv</code>。</p>
+<p>② 第一次用：点击 <strong>载入模拟示例</strong> 先走一遍。用自己的数据时跳过这一步。</p>
+<p>③ <strong>数据文件</strong>：选好后这里显示完整路径。Excel 有多个工作表时，在下一行 <strong>Excel 工作表</strong> 填名称或序号（从 0 开始）。</p>
+<p>④ <strong>研究名称</strong>：随便起一个，例如“课业压力日记”。</p>
+<p>⑤ <strong>数据性质</strong>：自己的数据选 <strong>真实数据</strong>。</p>
+<p>⑥ <strong>被试 ID 列</strong>：选 ID 列。列名叫 ID 时软件会自动选好。</p>
+<p>⑦ <strong>时间列（计划测量序号）</strong>：选天数那一列。列名叫 day 或 time 时会自动选好。</p>
+<div class="keep"><h4>5.4.2 第 2 页：变量映射</h4>
+<figure class="shot"><img src="guide_images/zh/mlm_p2.png" alt="图 5-2 MLM 变量映射页（示例）"><figcaption>图 5-2 MLM 变量映射页（示例）</figcaption></figure></div>
+<p>① <strong>X 每日预测变量</strong>：选课业压力。</p>
+<p>② <strong>M 每日中介</strong>：做中介时选负面情绪；只做回归时可以不选。</p>
+<p>③ <strong>Y 每日结局变量</strong>：选拖延。</p>
+<p>④ <strong>被试层面协变量</strong>：想控制年龄、性别就在列表里选（按住 Ctrl 或 Command 多选）。不需要就不选；选错了点击 <strong>清除协变量选择</strong>。</p>
+<div class="keep"><h4>5.4.3 第 3 页：数据质量</h4>
+<figure class="shot"><img src="guide_images/zh/mlm_p3.png" alt="图 5-3 MLM 数据质量页（示例）"><figcaption>图 5-3 MLM 数据质量页（示例）</figcaption></figure></div>
+<p>① 点击 <strong>检查数据与映射</strong>。</p>
+<p>② 看表格里每个变量的记录数和缺失数，再看上方一行汇总，例如：“输入 3360 条；纳入 240 人 / 3360 条；缺失排除 0 条；单次记录排除 0 条；每人 14–14 次”。</p>
+<blockquote>
+<p>注意：任何一个所选变量缺失的那一天会整行排除；只剩一天记录的人也会被排除。排除太多时先回头检查缺失编码。</p>
+</blockquote>
+<div class="keep"><h4>5.4.4 第 4 页：模型设定</h4>
+<figure class="shot"><img src="guide_images/zh/mlm_p4.png" alt="图 5-4 MLM 模型设定页（示例）"><figcaption>图 5-4 MLM 模型设定页（示例）</figcaption></figure></div>
+<p>① <strong>模型模式</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你的问题</th>
+<th>选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X 是否预测 Y</td>
+<td>多层回归（随机截距）</td>
+</tr>
+<tr>
+<td>另外想知道 X 对 Y 的影响是否因人而异</td>
+<td>多层回归（随机斜率）</td>
+</tr>
+<tr>
+<td>X 是否通过 M 影响 Y</td>
+<td>多层中介（1-1-1固定斜率）</td>
+</tr>
+</tbody>
+</table></div>
+<p>② <strong>估计量</strong>：保持 <code>MLR</code>。</p>
+<p>③ <strong>缺失值编码</strong>：默认 <code>-999</code>。数据只用空白表示缺失时保持默认。</p>
+<p>④ <strong>控制个体内线性时间趋势</strong>：保持勾选。它控制“越往后几天分数整体升高或降低”的趋势。</p>
+<p>页面下方的文字是这一页的详细说明，也可以点右上角 <strong>模块指南</strong> 打开。</p>
+<div class="keep"><h4>5.4.5 第 5 页：运行</h4>
+<figure class="shot"><img src="guide_images/zh/mlm_p5.png" alt="图 5-5 MLM 运行与拟合页：运行完成后"><figcaption>图 5-5 MLM 运行与拟合页：运行完成后</figcaption></figure></div>
+<p>① <strong>结果保存位置</strong>：保持默认（文稿/LongPsych/runs）。</p>
+<p>② <strong>Mplus 程序</strong>：通常已自动填好。是空的，填入 Mplus 程序的完整路径（Mac 通常是 <code>/Applications/Mplus/mplus</code>）。</p>
+<p>③ 点击 <strong>新建并运行全部</strong>。</p>
+<p>④ 等下方出现“完成：rendered”。</p>
+<h3 id="s50">5.5 跑完以后先看哪里</h3>
+<p><strong>第一步：分析有没有正常完成</strong> → <strong>7 审核与导出</strong> → <strong>自动检查</strong></p>
+<p>确认“必要自动检查未发现阻断项”和“Mplus 正常结束：是”。</p>
+<figure class="shot"><img src="guide_images/zh/mlm_review.png" alt="图 5-6 MLM 自动检查"><figcaption>图 5-6 MLM 自动检查</figcaption></figure>
+<p><strong>第二步：样本和 ICC</strong> → <strong>6 Results Studio</strong> → <strong>概览</strong></p>
+<p>概览开头写着分析样本（示例：240 人、3360 条记录）和空模型 ICC（示例 0.440）。ICC 表示 Y 的总变异里有多少来自人与人之间的差别；0.440 说明个体间和个体内的变异都不小，适合用多层模型。</p>
+<figure class="shot"><img src="guide_images/zh/mlm_overview.png" alt="图 5-7 MLM 概览"><figcaption>图 5-7 MLM 概览</figcaption></figure>
+<p><strong>第三步：各条路径</strong> → <strong>表格</strong> → <strong>Table 4 · 多层参数</strong></p>
+<p><code>层面</code> 列分“个体内”和“个体间”两类，分开读：</p>
+<ul>
+<li>个体内 M ← CS：0.484。某天压力比自己平时高时，当天负面情绪也更高（a 路径）。</li>
+<li>个体内 PB ← M：0.462（b 路径）。</li>
+<li>个体内 PB ← CS：0.210（控制 M 后的直接效应 c′）。</li>
+<li>个体间的同名路径说明“平时压力大的人”和“平时压力小的人”之间的差别。</li>
+</ul>
+<figure class="shot"><img src="guide_images/zh/mlm_params.png" alt="图 5-8 Table 4 多层参数"><figcaption>图 5-8 Table 4 多层参数</figcaption></figure>
+<p><strong>第四步：中介</strong> → <strong>表格</strong> → <strong>Table 5 · 间接与总效应</strong></p>
+<p>示例结果：个体内间接效应 a×b = 0.224，95% CI [0.200, 0.247]；个体间间接效应 a×b = 0.297，95% CI [0.202, 0.392]。所有系数都是非标准化的。</p>
+<p><strong>第五步：图</strong> → <strong>图形</strong></p>
+<p><strong>Figure 2 · 多层中介路径图</strong> 上下两层分别画出个体间（Level 2）和个体内（Level 1）的 a、b、c′ 和间接效应。<strong>Figure 1 · 多层效应及区间</strong> 把所有效应和区间画在一张图上。</p>
+<figure class="shot"><img src="guide_images/zh/mlm_fig.png" alt="图 5-9 Figure 2 多层中介路径图"><figcaption>图 5-9 Figure 2 多层中介路径图</figcaption></figure>
+<h4>每张表回答什么</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 · 多层样本 / 缺失检查</td>
+<td>纳入多少人、多少条记录，排除了多少</td>
+</tr>
+<tr>
+<td>Table 2 · 描述统计</td>
+<td>每个变量的均值、标准差</td>
+</tr>
+<tr>
+<td>Table 3 · 分步模型</td>
+<td>空模型、加入控制变量、完整模型依次的拟合信息</td>
+</tr>
+<tr>
+<td>Table 4 · 多层参数</td>
+<td>个体内和个体间的每条路径</td>
+</tr>
+<tr>
+<td>Table 5 · 间接与总效应</td>
+<td>个体内、个体间的间接效应和总效应（中介模式才有）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s51">5.6 导出</h3>
+<ol>
+<li><strong>7 审核与导出</strong> → <strong>自动检查</strong>，确认没有阻断项。</li>
+<li><strong>人工审核</strong> 里勾选检查过的项目，点击 <strong>保存审核记录</strong>。</li>
+<li><strong>报告导出</strong> 里点击 <strong>导出报告 ZIP</strong>，保存到结果文件夹以外的位置。ZIP 不含逐人数据。</li>
+</ol>
+<h3 id="s52">5.7 进阶：看 X 对 Y 的影响是否因人而异</h3>
+<ol>
+<li>打开 <strong>2 变量映射</strong>，M 可以不选。</li>
+<li>打开 <strong>4 模型设定</strong>，<strong>模型模式</strong> 选 <strong>多层回归（随机斜率）</strong>。</li>
+<li>到 <strong>5 运行与拟合</strong> 点击 <strong>新建并运行全部</strong>。</li>
+<li>在 <strong>Table 4 · 多层参数</strong> 里找个体内斜率的方差，以及截距与斜率的协方差。</li>
+</ol>
+<p>随机斜率模型和随机截距模型的比较，软件不自动给出卡方差异检验的 p 值，原因见《方法与技术参考手册》8.4 节。</p>
+<h3 id="s53">5.8 三个最常见的问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示“同一ID和时间重复；Excel行：……”</td>
+<td>同一个人同一天有两行</td>
+<td>按提示的行号在 Excel 里找到重复行，核对后删除或合并，再重新选择文件</td>
+</tr>
+<tr>
+<td>很多记录被“缺失排除”</td>
+<td>缺失编码没有告诉软件，或某个变量大量缺失</td>
+<td>在第 4 页核对缺失值编码；在第 3 页看是哪个变量缺失多</td>
+</tr>
+<tr>
+<td>提示“被试层面协变量 …… 人内不一致”或“存在非数值/无穷值”</td>
+<td>协变量是文字（如“男/女”），或同一个人不同天的值不同</td>
+<td>先编成 0/1，并确保每个人每一行的值相同</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s54">5.9 想了解更多</h3>
+<p>以下内容见《方法与技术参考手册》第 8 章和《MLM：日记多层回归与中介》说明：</p>
+<ul>
+<li>数据与变量的要求（参考手册 8.2 节）</li>
+<li>三种模型的区别（参考手册 8.3 节）</li>
+<li>估计、缺失和区间（参考手册 8.4 节）</li>
+</ul>
+<h2 id="troubleshooting">6 出错了怎么办</h2>
+<h3 id="s56">6.1 先看哪里</h3>
+<p>软件出问题时，按这个顺序找原因：</p>
+<ol>
+<li>弹出的提示框：大多数提示会直接说哪一项设置不对。</li>
+<li><strong>运行与拟合</strong> 页下方的日志：看最后几行。</li>
+<li><strong>Results Studio</strong> → <strong>技术详情</strong> → 下拉框选 <code>model.out</code>：Mplus 自己的报错写在这里，常见的是 <code>*** ERROR</code> 开头的几行。</li>
+<li><strong>审核与导出</strong> → <strong>自动检查</strong>：有没有“阻断项”和“输出警告”。</li>
+</ol>
+<h3 id="s57">6.2 常见提示和处理办法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你看到的</th>
+<th>原因</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到 Mplus，或“请先选择Mplus可执行程序”</td>
+<td>Mplus 程序一栏为空或路径不对</td>
+<td>在运行页点击 <strong>浏览…</strong>，选 Mplus 程序本身（Mac：<code>/Applications/Mplus/mplus</code>；Windows：<code>C:\Program Files\Mplus\Mplus.exe</code>），不要选文件夹或快捷方式</td>
+</tr>
+<tr>
+<td>运行失败，日志里有 license 字样</td>
+<td>Mplus 许可不可用</td>
+<td>先单独打开 Mplus 确认许可，再回到 LongPsych 重新运行</td>
+</tr>
+<tr>
+<td>运行结束，但没有结果表</td>
+<td>Mplus 报错</td>
+<td>在 <strong>技术详情</strong> → <code>model.out</code> 里找 <code>*** ERROR</code>，按提示修改数据或设置后 <strong>新建并运行全部</strong></td>
+</tr>
+<tr>
+<td>改了设置，结果没变</td>
+<td>每次运行会冻结当时的设置</td>
+<td>回到运行页点击 <strong>新建并运行全部</strong>，生成一次新的分析；旧结果保持不变</td>
+</tr>
+<tr>
+<td>提示“界面设置与当前分析不同”</td>
+<td>点了 <strong>继续估计</strong> 或 <strong>读取输出并更新报告</strong>，但界面设置已经改过</td>
+<td>改回原来的设置，或者 <strong>新建并运行全部</strong></td>
+</tr>
+<tr>
+<td>导出时提示“导出文件请放在分析文件夹之外”</td>
+<td>ZIP 选在了结果文件夹里面</td>
+<td>换一个位置保存，例如桌面</td>
+</tr>
+<tr>
+<td>结果里出现“负方差”“不适当解”“停止生成结论”</td>
+<td>模型对这批数据估计不稳定</td>
+<td>先不要解释结果；检查数据、映射和缺失编码，再看《方法与技术参考手册》12.1 节</td>
+</tr>
+<tr>
+<td>关不掉窗口，提示任务运行中</td>
+<td>分析还在运行</td>
+<td>等日志停止滚动后再关；LGCM 可以先点 <strong>取消运行</strong></td>
+</tr>
+<tr>
+<td>打开已有分析时报错</td>
+<td>选错了文件夹</td>
+<td>选“文稿/LongPsych/runs”下这次分析的文件夹；LGCM 选包含 <code>batch_manifest.json</code> 的那一层</td>
+</tr>
+</tbody>
+</table></div></main></body></html>

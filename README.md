@@ -53,7 +53,7 @@ LongPsych looks for Mplus in the usual install locations. If it cannot find it, 
 
 Use "语言 / Language" at the bottom of the home page to switch between Chinese and English. Reports, tables and figures use the interface language that was active when the analysis was created; existing results do not change if you switch later. For English manuscript materials, switch to English before creating the analysis. Report file names stay `report_zh.html` etc., but their content is in the chosen language.
 
-See [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx) for data format examples (in Chinese) and the [user manual](docs/LongPsych_User_Manual.md) for full instructions.
+See [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx) for data format examples (in Chinese) and the [User Guide](docs/LongPsych_User_Guide.html) for full instructions.
 
 ## Where results are saved
 
@@ -63,11 +63,14 @@ Run folders contain a snapshot of the raw data, so do not share them publicly. T
 
 ## Documentation
 
-- [User manual](docs/LongPsych_User_Manual.md) ([PDF](docs/LongPsych_User_Manual.pdf)); Chinese version: [使用手册](docs/LongPsych_完整使用手册.md)
+Each document has an English and a Chinese version; the PDFs are in [docs/pdf](docs/pdf).
+
+- [Quick Start](docs/LongPsych_Quick_Start.html) ([PDF](docs/pdf/LongPsych_Quick_Start.pdf)): a five-minute walk-through with the simulated CLPM example
+- [User Guide](docs/LongPsych_User_Guide.html) ([PDF](docs/pdf/LongPsych_User_Guide.pdf)): one chapter per method (CLPM, RI-CLPM, LGCM, DSEM, MLM) and troubleshooting
+- [Methods and Technical Reference](docs/LongPsych_Methods_and_Technical_Reference.html) ([PDF](docs/pdf/LongPsych_Methods_and_Technical_Reference.pdf)): model details, checks and reporting
 
 The following are in Chinese:
 
-- [CLPM / RI-CLPM getting started](docs/CLPM_RI_CLPM上手指南.md)
 - [LGCM getting started](docs/LGCM_上手指南.md)
 - [MLM diary multilevel model guide](docs/MLM_日记多层模型使用说明.md)
 - [Results Studio guide](docs/结果工作台统一说明.md)

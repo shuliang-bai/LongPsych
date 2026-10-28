@@ -122,7 +122,21 @@ def select_page(book,child):
     book.select(node)
 
 
-def open_manual(root):
+def doc_link(name,section=None):
+    """Browser link to a bundled document in the interface language; section is an anchor such as 'lgcm'."""
+    return (RESOURCE_ROOT/'docs'/tr(name)).as_uri()+('#'+section if section else '')
+
+def open_doc(name,section=None):
+    import json,tempfile,webbrowser
     from pathlib import Path
-    import webbrowser
-    webbrowser.open((RESOURCE_ROOT/'docs'/tr('LongPsych_完整使用手册.html')).as_uri())
+    target=doc_link(name,section)
+    if section:
+        # Windows and macOS drop the #anchor of file links, so open a small page that redirects to it.
+        page=Path(tempfile.gettempdir())/'longpsych_open_doc.html'
+        page.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={target}"><script>location.replace({json.dumps(target)})</script>',encoding='utf-8')
+        target=page.as_uri()
+    webbrowser.open(target)
+
+def open_manual(root,section=None):
+    """Open the user guide, at the chapter of a module when section is given (clpm, ri-clpm, lgcm, dsem, mlm, troubleshooting)."""
+    open_doc('LongPsych_用户指南.html',section)

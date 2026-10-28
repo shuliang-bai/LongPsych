@@ -43,7 +43,7 @@ class MLMApp:
         configure_window(root);root.title(tr('LongPsych · MLM · v')+__version__)
         defaults={'data':'','sheet':'0','id':'','time':'','x':'','m':'','y':'','project':tr('日记多层分析'),'sample_type':'REAL DATA','mode':list(MODES)[0],'estimator':'MLR','missing':'-999','output':str(runs_dir()),'mplus':default_mplus()}
         self.v={k:tk.StringVar(value=v) for k,v in defaults.items()};self.trend=tk.BooleanVar(value=True);self.status=tk.StringVar(value=tr('载入独立模拟示例，或导入你自己的长表。'))
-        top=ttk.Frame(root,padding=12);top.pack(fill='x');ttk.Button(top,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(side='left');ttk.Label(top,text=tr('MLM · 日记多层回归与中介'),font=('',19,'bold')).pack(side='left',padx=12);ttk.Button(top,text=tr('使用手册'),command=lambda:open_manual(self.root)).pack(side='right');ttk.Button(top,text=tr('模块指南'),command=self.help).pack(side='right',padx=6)
+        top=ttk.Frame(root,padding=12);top.pack(fill='x');ttk.Button(top,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(side='left');ttk.Label(top,text=tr('MLM · 日记多层回归与中介'),font=('',19,'bold')).pack(side='left',padx=12);ttk.Button(top,text=tr('用户指南'),command=lambda:open_manual(self.root,'mlm')).pack(side='right');ttk.Button(top,text=tr('模块指南'),command=self.help).pack(side='right',padx=6)
         self.book=ttk.Notebook(root);self.book.pack(fill='both',expand=True,padx=12);self.frames=[]
         for title in (tr('1 数据'),tr('2 变量映射'),tr('3 数据质量'),tr('4 模型设定'),tr('5 运行与拟合'),'6 Results Studio',tr('7 审核与导出')):
             f=ttk.Frame(self.book,padding=12);self.book.add(f,text=title);self.frames.append(f)
@@ -132,8 +132,7 @@ class MLMApp:
         if path:export_report_package(self.active,path);self.status.set(tr('已导出报告ZIP，不含逐人数据'))
     def open_folder(self):
         if self.active:webbrowser.open(self.active.as_uri())
-    def help(self):
-        win=tk.Toplevel(self.root);win.title(tr('日记多层模型说明'));win.geometry('850x740');set_document(readable_text(win),HELP)
+    def help(self):open_manual(self.root,'mlm')
     def close(self):
         if self.busy:messagebox.showinfo(tr('运行中'),tr('请等待当前模型结束'));return
         if self.poll_job:self.root.after_cancel(self.poll_job)

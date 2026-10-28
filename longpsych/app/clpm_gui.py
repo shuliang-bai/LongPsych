@@ -5,7 +5,7 @@ from .result_ui import ResultsStudio,ReviewPanel
 from pathlib import Path
 import datetime,json,queue,threading,subprocess,sys,os
 import tkinter as tk
-from .common_ui import bind_choices,configure_window,return_home,readable_text,set_document,scroll_form,table,fill_table,open_manual
+from .common_ui import bind_choices,configure_window,return_home,scroll_form,table,fill_table,open_manual
 from tkinter import ttk,filedialog,messagebox
 import pandas as pd
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -30,7 +30,7 @@ class CLPMApp:
         for k,v in {'measurement':False,'continuous_items':False,'uniqueness':True,'equal_ar':False,'equal_cross':False,'correlation_stars':True}.items():self.v[k]=tk.BooleanVar(value=v)
         header=ttk.Frame(root);header.pack(fill='x',padx=18,pady=12)
         ttk.Button(header,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(side='left',padx=(0,12))
-        ttk.Button(header,text=tr('使用手册'),command=lambda:open_manual(self.root)).pack(side='right')
+        ttk.Button(header,text=tr('用户指南'),command=self.show_help).pack(side='right')
         ttk.Label(header,text=tr('CLPM / RI-CLPM · 交叉滞后面板模型'),font=('',19,'bold')).pack(side='left')
         ttk.Label(root,text=tr('连续总分模型；RI-CLPM分离稳定个体间差异与个体内偏离，至少3波。实际估计需要Mplus。')).pack(anchor='w',padx=18)
         self.tabs=ttk.Notebook(root);self.tabs.pack(fill='both',expand=True,padx=14,pady=10)
@@ -41,16 +41,7 @@ class CLPMApp:
         self.status=tk.StringVar(value=tr('可先载入三构念三波模拟数据，体验准备流程。'));ttk.Label(root,textvariable=self.status).pack(anchor='w',padx=18,pady=8)
         self.poll_job=self.root.after(150,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
     def show_help(self,section=None):
-        path=ROOT/tr('docs/CLPM_RI_CLPM上手指南.md')
-        content=path.read_text(encoding='utf-8')
-        if section:
-            start=content.index('## '+section);end=content.find('\n## ',start+3)
-            content=content[start:end if end!=-1 else None]
-        window=tk.Toplevel(self.root);window.title('LongPsych · '+(section or tr('上手指南')));window.geometry('900x720')
-        bar=ttk.Frame(window);bar.pack(fill='x',padx=12,pady=8)
-        ttk.Label(bar,text=tr('按研究问题和数据特征选择；提示值不等于自动通过。')).pack(side='left')
-        ttk.Button(bar,text=tr('模块指南'),command=lambda:self.show_help()).pack(side='right')
-        body=readable_text(window);set_document(body,content)
+        open_manual(self.root,'ri-clpm' if self.v['model_kind'].get()=='RI-CLPM' else 'clpm')
     def field(self,f,label,key,row,values=None,width=42):
         ttk.Label(f,text=label).grid(row=row,column=0,sticky='w',pady=5)
         w=ttk.Combobox(f,textvariable=self.v[key],values=values,state='readonly',width=width) if values is not None else ttk.Entry(f,textvariable=self.v[key],width=width)

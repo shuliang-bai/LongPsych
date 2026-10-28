@@ -1,0 +1,547 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongPsych Methods and Technical Reference</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.8 Arial,"Helvetica Neue","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:#253946;background:#f4f7f8;margin:0}main{max-width:1120px;margin:32px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.4;margin:0 0 22px}h2{font-size:23px;margin:38px 0 16px;border-bottom:2px solid #dce9eb;padding-bottom:8px;color:#245765}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}li{margin:7px 0}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #38848a;background:#eef6f7}blockquote p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#f1f4f6;font:14px/1.65 Menlo,Consolas,"Liberation Mono",monospace}code{background:#f1f4f6;padding:1px 4px}a{color:#1f6d87}img{max-width:100%;height:auto}.table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid #dce3e7;border-radius:6px}table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9ec;white-space:normal}th{background:#eef4f5;color:#244953}tr:nth-child(even){background:#fafcfc}.toc{background:#edf4f5;padding:18px 24px;border-radius:8px}.toc a{display:block}.toc .sub{display:block;padding-left:1.6em;font-size:14px;line-height:1.7}.toc .chap{margin-top:6px;font-weight:600}.badge{font-size:13px;color:#5e7480}.figure{margin:24px 0}.footnote{font-size:14px;color:#516977}@media(max-width:700px){main{margin:0;padding:22px 16px;border-radius:0}h1{font-size:25px}h2{font-size:21px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0}.toc{break-after:page}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:11.5px}td,th{padding:5px}.figure{break-inside:avoid}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}</style></head><body><main><blockquote><p>Chinese version: <a href="LongPsych_方法与技术参考手册.html">LongPsych 方法与技术参考手册</a>.</p></blockquote><nav class="toc"><strong>Contents</strong><a class="chap" href="#s2">1 Choose a method: what is your question?</a><a class="chap" href="#s3">2 Installation, startup and requirements</a><a class="sub" href="#s4">2.1 Install and start</a><a class="sub" href="#s5">2.2 Set up Mplus</a><a class="chap" href="#s6">3 Common steps: what works the same in every module</a><a class="sub" href="#s7">3.1 First use: five steps</a><a class="sub" href="#s8">3.2 The seven steps</a><a class="sub" href="#s9">3.3 Data format: wide and long</a><a class="sub" href="#s10">3.4 Items and categorical variables</a><a class="sub" href="#s11">3.5 Missing values</a><a class="sub" href="#s12">3.6 Measurement quality: four kinds of evidence</a><a class="chap" href="#s13">4 CLPM: cross-lagged panel model</a><a class="sub" href="#s14">4.1 First trial run</a><a class="sub" href="#s15">4.2 Constructs, waves and covariates</a><a class="sub" href="#s16">4.3 Measurement quality: choosing item CFA</a><a class="sub" href="#s17">4.4 ML, MLR and equality constraints</a><a class="sub" href="#s18">4.5 Longitudinal mediation and bootstrap</a><a class="sub" href="#s19">4.6 Results and path diagrams</a><a class="chap" href="#s20">5 RI-CLPM: random-intercept cross-lagged panel model</a><a class="sub" href="#s21">5.1 First trial run</a><a class="sub" href="#s22">5.2 What RI and W mean in the diagram</a><a class="sub" href="#s23">5.3 Covariates and variances</a><a class="sub" href="#s24">5.4 Results</a><a class="sub" href="#s25">5.5 Converting a CLPM to RI-CLPM</a><a class="chap" href="#s26">6 LGCM: latent growth curve model</a><a class="sub" href="#s27">6.1 First trial run</a><a class="sub" href="#s28">6.2 Data quality: more than one total N</a><a class="sub" href="#s29">6.3 Measurement quality: α and cross-wave correlations</a><a class="sub" href="#s30">6.4 Real time and the reference point</a><a class="sub" href="#s31">6.5 Three candidates</a><a class="sub" href="#s32">6.6 Growth variances and residuals</a><a class="sub" href="#s33">6.7 Reading the tables and curves</a><a class="sub" href="#s34">6.8 Candidate files, opening existing analyses and importing output</a><a class="sub" href="#s35">6.9 Not supported yet</a><a class="chap" href="#s36">7 DSEM: dynamic structural equation modelling</a><a class="sub" href="#s37">7.1 First trial run</a><a class="sub" href="#s38">7.2 Data and planned time</a><a class="sub" href="#s39">7.3 Model setup</a><a class="sub" href="#s40">7.4 Bayesian estimation and diagnostics</a><a class="sub" href="#s41">7.5 Interpreting results</a><a class="chap" href="#s42">8 MLM: diary multilevel regression and mediation</a><a class="sub" href="#s43">8.1 First trial run</a><a class="sub" href="#s44">8.2 Data and variables</a><a class="sub" href="#s45">8.3 Three models</a><a class="sub" href="#s46">8.4 Estimation and missing data</a><a class="chap" href="#s47">9 Is the output usable? Four levels of checks</a><a class="sub" href="#s48">9.1 Level 1: files and source</a><a class="sub" href="#s49">9.2 Level 2: is the estimation usable?</a><a class="sub" href="#s50">9.3 Level 3: were the values extracted correctly?</a><a class="sub" href="#s51">9.4 Level 4: does the research interpretation hold?</a><a class="chap" href="#s52">10 Result files and figures</a><a class="sub" href="#s53">10.1 What is in a run folder</a><a class="sub" href="#s54">10.2 Figure formats and editing</a><a class="chap" href="#s55">11 Saving, reopening and upgrading</a><a class="sub" href="#s56">11.1 Prepare, estimate, report</a><a class="sub" href="#s57">11.2 After settings or the version change</a><a class="chap" href="#s58">12 Cancelling, troubleshooting and common messages</a><a class="sub" href="#s59">12.1 Common messages</a><a class="sub" href="#s60">12.2 Cancelling a run</a><a class="chap" href="#s61">13 Export, privacy and sharing</a><a class="chap" href="#s62">14 Writing methods and results</a><a class="sub" href="#s63">14.1 Methods</a><a class="sub" href="#s64">14.2 Results</a><a class="sub" href="#s65">14.3 Wording</a><a class="chap" href="#s66">15 Command line and reproducible materials</a><a class="chap" href="#s67">16 Testing in this version and limitations</a><a class="chap" href="#s68">17 Method references and further reading</a></nav><h1 id="s1">LongPsych Methods and Technical Reference</h1>
+<p>Version: LongPsych 0.5.0, with local CLPM, RI-CLPM, LGCM, MLM (diary multilevel models) and bivariate DSEM. Last updated: 2026-10-27.</p>
+<p>How this manual is organized: chapters 1–3 apply to every module (choosing a method, installation, common steps). Chapters 4–8 each cover one method, from the first trial run through the settings to reading the results. Chapter 9 onward covers shared topics: checking output, files, troubleshooting, export and writing up.</p>
+<h2 id="s2">1 Choose a method: what is your question?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Research question</th>
+<th>Module</th>
+<th>Data supported in this version</th>
+<th>What you interpret</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In multi-wave survey data, does one variable predict another variable at the next wave?</td>
+<td>CLPM</td>
+<td>2–4 constructs, 2–6 waves, continuous composite scores</td>
+<td>Longitudinal prediction that still includes between-person differences</td>
+<td>Ch. 4</td>
+</tr>
+<tr>
+<td>After accounting for stable individual differences, does a person's deviation from their own level predict their deviation at the next wave?</td>
+<td>RI-CLPM</td>
+<td>2–4 constructs, 3–6 waves, continuous composite scores</td>
+<td>Within-person lagged effects, with stable between-person components modelled separately</td>
+<td>Ch. 5</td>
+</tr>
+<tr>
+<td>How does a psychological variable develop on average, and do people grow differently?</td>
+<td>LGCM</td>
+<td>One construct, 3–8 waves, continuous composite scores</td>
+<td>Initial/reference level, linear and quadratic growth</td>
+<td>Ch. 6</td>
+</tr>
+<tr>
+<td>With daily or more intensive repeated measures, what are the within-person dynamics and how do they differ across people?</td>
+<td>DSEM</td>
+<td>Two variables, long format, a shared planned time grid, lag 1</td>
+<td>Average random lagged slopes, on the raw score scale</td>
+<td>Ch. 7</td>
+</tr>
+<tr>
+<td>In diary data, how are same-day X and Y (or X→M→Y) related within and between persons?</td>
+<td>MLM</td>
+<td>Continuous diary data in long format: X, Y, plus M for mediation</td>
+<td>Within- and between-person coefficients, same-day indirect effects</td>
+<td>Ch. 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The minimum number of waves in the table is what the software needs to run. Whether the sample size, model identification and statistical power are adequate is still for the researcher to judge. Do not switch research questions because one module gives significant results more easily, and do not treat RI-CLPM within-person effects as the same parameter as CLPM coefficients.</p>
+<h2 id="s3">2 Installation, startup and requirements</h2>
+<h3 id="s4">2.1 Install and start</h3>
+<p>Mac: open the installer (.dmg), drag LongPsych into Applications, then open it from Applications. Windows: run the installer (LongPsych-version-setup.exe) and open the program from the Start menu or the desktop shortcut. Choose a module on the home page. Results are saved by default in Documents/LongPsych/runs; you can change this in each module's output location. If an older version is already open, save what you need, finish any run, then close and restart; updated files do not replace an interface that is already running.</p>
+<p>The installers include Python and all analysis dependencies, so nothing else needs to be installed. To run from source (double-click "启动_Mac.command" or "启动_Windows.bat"), you need Python 3.10 or later with Tk; the launcher offers to install missing dependencies.</p>
+<h3 id="s5">2.2 Set up Mplus</h3>
+<p>Preparing data and viewing existing reports do not require Mplus. Estimation requires a working Mplus installation and a suitable licence on this computer. Which modules can estimate depends on your Mplus version and licence, not just on having Mplus installed.</p>
+<p>On a Mac the program is typically <code>/Applications/Mplus/mplus</code>; choose the actual location on your computer. On Windows, choose the Mplus executable. Do not choose a <code>.inp</code> or <code>.out</code> file, a folder or an application shortcut as the Mplus program.</p>
+<h2 id="s6">3 Common steps: what works the same in every module</h2>
+<h3 id="s7">3.1 First use: five steps</h3>
+<ol>
+<li>
+<p>On the home page, choose the module that matches your research question (see the table in chapter 1).</p>
+<figure class="shot"><img src="manual_images/en/home_0.png" alt="Figure 3-1 Home page: choose a module"><figcaption>Figure 3-1 Home page: choose a module</figcaption></figure>
+</li>
+<li>
+<p>On the "1 Data" page, click "Load simulated example". You do not need your own data yet.</p>
+</li>
+<li>Click through the step pages at the top and check the settings filled in for you. The first time, you can keep all defaults.</li>
+<li>On the "5 Run &amp; fit" page, choose the Mplus program and click "New analysis: run all".</li>
+<li>View tables, figures and the draft report in "6 Results Studio", then review and export on "7 Review &amp; export".</li>
+</ol>
+<p>After one walk-through, import your own data. Step-by-step trial runs for each module are in the first section of chapters 4–8.The "Getting started" button at the bottom of the home page shows these five steps at any time.</p>
+<figure class="shot"><img src="manual_images/en/guide_0.png" alt="Figure 3-2 The Getting started window"><figcaption>Figure 3-2 The Getting started window</figcaption></figure>
+<h3 id="s8">3.2 The seven steps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What you do</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Data</td>
+<td>Choose the file, format and data type; load or check the data</td>
+<td>Column names and file location; LGCM also has a data-quality sub-page</td>
+</tr>
+<tr>
+<td>2 Variable mapping</td>
+<td>Map constructs, waves, composite scores and times</td>
+<td>An explicit column for every wave, not a guess by the software</td>
+</tr>
+<tr>
+<td>3 Measurement quality</td>
+<td>Choose the checks that are supported for your data (items or scores only)</td>
+<td>CFA for CLPM/RI-CLPM; α and stability for LGCM, which are not invariance tests</td>
+</tr>
+<tr>
+<td>4 Model setup</td>
+<td>Choose parameters and constraints you can justify</td>
+<td>Model scope, estimator, candidates or mediation settings</td>
+</tr>
+<tr>
+<td>5 Run &amp; fit</td>
+<td>Prepare, estimate, report, read the log</td>
+<td>Current stage, files and reasons for failure; a normal finish still needs diagnostics</td>
+</tr>
+<tr>
+<td>6 Results Studio</td>
+<td>Read tables, figures, reports and technical details</td>
+<td>Results views, not raw CSV or JSON</td>
+</tr>
+<tr>
+<td>7 Review &amp; export</td>
+<td>Record checks and export materials</td>
+<td>Manual sign-off cannot override a failed automatic check; the report package contains no raw person-level data</td>
+</tr>
+</tbody>
+</table></div>
+<p>CLPM, RI-CLPM, LGCM and MLM use these seven steps. LGCM puts "Data quality checks" on a sub-tab of the data page and splits review and export into two sub-tabs of page 7. DSEM uses five steps: 1 Data &amp; variables, 2 Demographics, 3 Run &amp; fit, 4 Results Studio, 5 Review &amp; export.</p>
+<p>Use "Back to home" at the top of a module to switch modules; you cannot leave while a run is in progress. Long forms scroll with the scrollbar on the right, and tables scroll horizontally.</p>
+<h3 id="s9">3.3 Data format: wide and long</h3>
+<p>CLPM, RI-CLPM, LGCM and MLM accept CSV and <code>.xlsx</code>. For Excel, enter the sheet name or its 0-based index. The DSEM interface uses CSV in long format. Column names must be unique. Do not use merged cells, second header rows or a "total" row at the bottom as data.</p>
+<p>Wide format: one row per person, one column per wave for each composite score, e.g. ID, X_T1, X_T2, X_T3; add Y_T1 and so on for more constructs. IDs must be unique; store them as text to keep leading zeros. Compute composite scores beforehand with the correct scoring rules.</p>
+<p>Long format: one row per person per wave, e.g. ID, wave, X, Y. Each ID–wave combination must be unique. Missing waves can be left blank, but do not relabel a later wave as an earlier one. Wave codes must match what you enter in the interface exactly: if the data use 1, 2, 3, do not enter T1, T2, T3 without converting.</p>
+<h3 id="s10">3.4 Items and categorical variables</h3>
+<p>Item columns and composite-score columns play different roles. Recode reverse-scored items first and check that item wording and order match across waves. Modelling items as continuous does not mean the software supports threshold models for every ordinal scale.</p>
+<p>Code categorical covariates numerically or as dummies beforehand. Entering a multi-category variable as 1, 2, 3 implies a linear numeric relationship and does not give three-group comparisons. Category percentages in the demographics table are not the same as the coding used in the model.</p>
+<h3 id="s11">3.5 Missing values</h3>
+<p>Blank cells are treated as missing. Other missing codes such as -999 must be entered explicitly; do not declare a valid score of 0 as missing. The internal code -999999 cannot be used as a valid score. Fix text that cannot be converted to numbers, infinite values and wrong column mappings first.</p>
+<p>Likelihood-based handling of missing data does not fill in scores and does not prove MAR. Missing covariates and missing outcomes may be handled differently; see each module's chapter.</p>
+<h3 id="s12">3.6 Measurement quality: four kinds of evidence</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Question it answers</th>
+<th>What it does not show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score distributions, missingness, theoretical range</td>
+<td>Are there obvious scoring or data problems?</td>
+<td>Reliability, dimensionality or causality</td>
+</tr>
+<tr>
+<td>Cronbach's α</td>
+<td>How internally consistent are the items in this sample with this scoring?</td>
+<td>Unidimensionality, validity or equivalence across waves on its own</td>
+</tr>
+<tr>
+<td>Cross-wave score correlations</td>
+<td>How strongly are rank orders related across waves?</td>
+<td>Internal consistency or measurement invariance</td>
+</tr>
+<tr>
+<td>Longitudinal CFA invariance</td>
+<td>Are the structure, loadings and intercept constraints supported?</td>
+<td>A causal reading of the structural model, or every assumption</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the checks each module offers, see CLPM (4.3) and LGCM (6.3).</p>
+<h2 id="s13">4 CLPM: cross-lagged panel model</h2>
+<h3 id="s14">4.1 First trial run</h3>
+<ol>
+<li>
+<p>Choose CLPM on the home page and click "Load simulated example" on the data page.</p>
+<figure class="shot"><img src="manual_images/en/clpm_0.png" alt="Figure 4-1 CLPM data page (simulated example loaded)"><figcaption>Figure 4-1 CLPM data page (simulated example loaded)</figcaption></figure>
+</li>
+<li>
+<p>On "Variable mapping", check the three constructs × three waves of composite scores; do not map item columns as composite scores.</p>
+<figure class="shot"><img src="manual_images/en/clpm_1.png" alt="Figure 4-2 Variable mapping page"><figcaption>Figure 4-2 Variable mapping page</figcaption></figure>
+</li>
+<li>
+<p>To try the score-only model, leave item CFA unticked on the measurement-quality page. To try the CFA, confirm the continuous items and how they correspond across waves.</p>
+<figure class="shot"><img src="manual_images/en/clpm_2.png" alt="Figure 4-3 Measurement quality page"><figcaption>Figure 4-3 Measurement quality page</figcaption></figure>
+</li>
+<li>
+<p>In model setup keep MLR and no mediation. On the run page choose Mplus and click "New analysis: run all".</p>
+<figure class="shot"><img src="manual_images/en/clpm_3.png" alt="Figure 4-4 Model setup page"><figcaption>Figure 4-4 Model setup page</figcaption></figure>
+<figure class="shot"><img src="manual_images/en/clpm_4.png" alt="Figure 4-5 Run &amp; fit page"><figcaption>Figure 4-5 Run &amp; fit page</figcaption></figure>
+</li>
+<li>
+<p>In Results Studio, look at the descriptives, fit, direct effects and figures, then open the report.</p>
+</li>
+</ol>
+<h3 id="s15">4.2 Constructs, waves and covariates</h3>
+<p>Supports 2–4 continuous composite-score constructs and 2–6 waves. Each later construct is regressed on all constructs at the previous wave; baseline covariances and later concurrent residual covariances are freely estimated.</p>
+<p>Covariate scope "baseline" means covariates predict only the baseline scores; "all" means they predict the scores at every wave. Choose according to theory and design, not because one option gives more significant results. Covariates are fixed predictors and cases missing them are excluded explicitly; this differs from the likelihood handling of missing scores.</p>
+<h3 id="s16">4.3 Measurement quality: choosing item CFA</h3>
+<p>Scores only: leave item CFA unticked and report that invariance was not tested. Continuous items: at least 3 items per construct, with the same number and meaning of items at each wave, modelled as continuous indicators and mapped wave by wave.</p>
+<p>The program estimates configural (same structure), metric (equal loadings) and scalar (also equal intercepts) models in turn. Residual correlations of the same item across waves are an optional theoretical assumption, not a button for better fit.</p>
+<p>The default thresholds, a CFI drop of 0.01 and an RMSEA increase of 0.015, are adjustable reminders. A green indicator alone does not justify writing "invariance was demonstrated"; also consider the model definition, fit, parameters, warnings and theory. A separate item CFA does not turn a composite-score CLPM/RI-CLPM into a multiple-indicator latent structural model.</p>
+<h3 id="s17">4.4 ML, MLR and equality constraints</h3>
+<p>Without bootstrap mediation you can use MLR; its robustness does not fix a wrong model or wrong coding. To use bootstrap mediation in this version, choose ML explicitly.</p>
+<p>"Constrain same-direction autoregressive paths equal across intervals" and "Constrain same-direction cross-lagged paths equal across intervals" require at least 3 equally spaced waves in this version. The constraints equate unstandardized coefficients; they do not make standardized coefficients equal, and they do not set X→Y equal to Y→X.</p>
+<p>Good overall fit is not evidence of causal direction. CLPM usually cannot fully separate stable between-person differences from within-person deviations, so its coefficients cannot be read as "what happens after a person is higher than usual". For that interpretation, use RI-CLPM (chapter 5).</p>
+<h3 id="s18">4.5 Longitudinal mediation and bootstrap</h3>
+<p>In model setup, add three-wave paths in advance, such as T1 X → T2 M → T3 Y, choose ML and set the number of bootstrap draws (default 2000, adjustable from 200 to 50000). This section also applies to RI-CLPM, where three-wave indirect effects are limited to within-person paths.</p>
+<p>This version reads Mplus percentile bootstrap intervals. Two significant paths, ordinary Wald intervals or a hand-computed product cannot replace the bootstrap interval of a requested indirect effect.</p>
+<p>The message "Bootstrap intervals for the specified mediation (standardized/unstandardized) were not extracted; mediation conclusions stopped" means the required evidence was not fully read. It does not mean there is no mediation. Check in this order:</p>
+<ol>
+<li>Did Mplus terminate normally? Are there errors or key warnings?</li>
+<li>Was ML used, and does the number of completed draws match the number requested?</li>
+<li>Does the <code>.out</code> belong to this frozen project? Do the source, mediator, outcome and waves match?</li>
+<li>Do both the effect and its interval exist on both scales?</li>
+<li>Has the output version or section format changed? Keep the original output for troubleshooting.</li>
+</ol>
+<p>Cases where Mplus prints only an abbreviated Indirect section are handled: a path is mapped only when the input syntax identifies a specific mediation path unambiguously; mediators are never guessed from the end points. Do not fill in zeros, remove source information or present the total indirect effect as a specific path to make the message go away.</p>
+<h3 id="s19">4.6 Results and path diagrams</h3>
+<p>Descriptives, measurement, fit, direct and indirect effects are in the corresponding sections of Results Studio. The path diagram can show or hide autoregressive paths, cross-lagged paths, concurrent covariances, covariates, standardized coefficients, p values and intervals. Hiding non-significant paths changes only the display; the paths stay in the model.</p>
+<p>Reading a report requires the matching model.out in the project folder. Do not copy output between projects and ignore the source warning. If the origin of a result is unclear, keep the original files and run the analysis again.</p>
+<h2 id="s20">5 RI-CLPM: random-intercept cross-lagged panel model</h2>
+<h3 id="s21">5.1 First trial run</h3>
+<ol>
+<li>Choose RI-CLPM on the home page; "Load simulated example" loads a four-wave RI example.</li>
+<li>The example has three constructs, a time-invariant covariate Z and a preset three-wave indirect effect. With bootstrap mediation, ML is used.</li>
+<li>
+<p>Check that the covariate predicts only the random intercepts; after the run, look at the within-person paths, indirect effects and variance components.</p>
+<figure class="shot"><img src="manual_images/en/riclpm_3.png" alt="Figure 5-1 RI-CLPM model setup page"><figcaption>Figure 5-1 RI-CLPM model setup page</figcaption></figure>
+</li>
+<li>
+<p>The example values are for testing the workflow and are not research findings.</p>
+</li>
+</ol>
+<p>Data, variable mapping, measurement quality and mediation are set up as for CLPM; see 4.2, 4.3 and 4.5.</p>
+<h3 id="s22">5.2 What RI and W mean in the diagram</h3>
+<p>The model splits each wave's score into the wave mean, a stable random-intercept component and a within-person deviation. RI is the stable between-person component; W is the within-person deviation from it. The diagram keeps the RI factors on the left.</p>
+<p>Random-intercept variances and covariances describe stable between-person differences; within-person lagged paths describe how a deviation at one wave relates to the deviation at the next. Later within-person variances are innovation (residual) variances. Do not mix the two levels in one sentence of your conclusions.</p>
+<h3 id="s23">5.3 Covariates and variances</h3>
+<p>Time-invariant covariates predict only the random intercepts; the scope is fixed to random_intercepts. They do not predict within-person fluctuations. With covariates, random-intercept variances are conditional residual variances.</p>
+<p>This version decomposes composite scores, with observed residual variances fixed to 0, so measurement error is not estimated separately. Three waves is what the software needs to run; it does not mean the RI decomposition is stable in your sample. Negative variances, serious non-positive-definite results or missing required intervals stop automatic conclusions.</p>
+<h3 id="s24">5.4 Results</h3>
+<p>In addition to the CLPM sections, Results Studio shows a variance table for the random intercepts and within-person components (RI variance components). Path-diagram options are the same as in 4.6.</p>
+<h3 id="s25">5.5 Converting a CLPM to RI-CLPM</h3>
+<p>An existing CLPM mapping can be turned into a new RI configuration. You must estimate again; renaming old CLPM output does not make it an RI result.</p>
+<h2 id="s26">6 LGCM: latent growth curve model</h2>
+<h3 id="s27">6.1 First trial run</h3>
+<ol>
+<li>
+<p>Click "Load simulated example" on the data page. The example has 2000 people, 5 waves and 5 continuous simulated items per wave.</p>
+<figure class="shot"><img src="manual_images/en/lgcm_0.png" alt="Figure 6-1 LGCM data page (simulated example loaded)"><figcaption>Figure 6-1 LGCM data page (simulated example loaded)</figcaption></figure>
+</li>
+<li>
+<p>Check missingness, distributions and valid waves in "1 Data → Data quality checks", and α and cross-wave correlations in "3 Measurement quality".</p>
+<figure class="shot"><img src="manual_images/en/lgcm_2.png" alt="Figure 6-2 Measurement quality page"><figcaption>Figure 6-2 Measurement quality page</figcaption></figure>
+</li>
+<li>
+<p>On "Variable mapping", check the times 0, 0.5, 1, 1.5, 2, unit year, reference time 0.</p>
+<figure class="shot"><img src="manual_images/en/lgcm_1.png" alt="Figure 6-3 Variable mapping and measurement times"><figcaption>Figure 6-3 Variable mapping and measurement times</figcaption></figure>
+</li>
+<li>
+<p>On the model page choose all three candidates (intercept-only, linear, quadratic); on the run page click "New analysis: run all".</p>
+<figure class="shot"><img src="manual_images/en/lgcm_3.png" alt="Figure 6-4 Model setup: choosing candidates"><figcaption>Figure 6-4 Model setup: choosing candidates</figcaption></figure>
+<figure class="shot"><img src="manual_images/en/lgcm_4.png" alt="Figure 6-5 Run &amp; fit page"><figcaption>Figure 6-5 Run &amp; fit page</figcaption></figure>
+</li>
+<li>
+<p>In Results Studio choose a candidate and look at Tables 1–4 and the curves. One inadmissible candidate does not mean all candidates failed.</p>
+<figure class="shot"><img src="manual_images/en/lgcm_R5_1_0.png" alt="Figure 6-6 Results Studio: overview"><figcaption>Figure 6-6 Results Studio: overview</figcaption></figure>
+<figure class="shot"><img src="manual_images/en/lgcm_R5_1_1.png" alt="Figure 6-7 Results Studio: tables"><figcaption>Figure 6-7 Results Studio: tables</figcaption></figure>
+</li>
+</ol>
+<h3 id="s28">6.2 Data quality: more than one total N</h3>
+<p>These checks run before Mplus estimation and do not require choosing a growth form first.</p>
+<ul>
+<li>Raw, included and excluded counts: does this match your predefined analysis sample?</li>
+<li>People with only one valid wave: included under the default rule, but they contribute little direct information about change.</li>
+<li>Valid N and missing rate per wave: the denominator is the included sample, not all original rows.</li>
+<li>Mean, SD, minimum and maximum: catch unit, scoring or missing-code errors early.</li>
+<li>Skewness and excess kurtosis: for checking distribution shape; no single cut-off decides whether the model applies.</li>
+<li>Distribution of the number of valid waves: tells mostly complete samples apart from samples where most people have few waves.</li>
+</ul>
+<p>After you enter the theoretical minimum and maximum of the score on the measurement-quality page, the software shows how many cases fall outside that range and the proportions at the lowest and highest possible scores. Enter these values from the scale's scoring rules, not from the smallest and largest values that happen to appear in the data. Out-of-range cases are flagged, not deleted; check reverse-scored items, sum versus mean scoring, data entry and missing codes first.</p>
+<p>Changing the file, mapping, waves, missing codes or range clears earlier quality results. Click "Check data" or "Refresh measurement quality" to recompute. When you open an existing project, you see the frozen sample of that project, not a file currently selected elsewhere.</p>
+<h3 id="s29">6.3 Measurement quality: α and cross-wave correlations</h3>
+<p>With scores only, the page shows pairwise cross-wave Pearson correlations with their pairwise valid N; it does not compute an α that cannot exist. With items, click "Select items per wave" and choose at least 2 distinct continuous item columns per wave. Recode reverse-scored items first; ID and wave columns cannot be items.</p>
+<p>α uses complete cases on all selected items at that wave within the included sample, and the table shows the actual N. The formula is k/(k−1) × [1 − sum of item variances / variance of the item total]. Too few complete cases, constant items or a total without variance are marked as not computable. A negative α means you should check item direction and scoring; it is not turned positive.</p>
+<p>LGCM does not run an item CFA yet. Supplying items changes only the quality description; it does not make the items growth-model indicators. In the simulated example the mean of the 5 items equals the simulated composite score; this is a teaching construction, not a real questionnaire.</p>
+<h3 id="s30">6.4 Real time and the reference point</h3>
+<p>For example, five waves six months apart: 0, 0.5, 1, 1.5, 2, unit year, reference 0. You can also use 0, 6, 12, 18, 24, unit month; coefficient units change accordingly. With unequal intervals, enter the real times instead of 0, 1, 2.</p>
+<p>Time inside the model is "actual time − reference time". With the first wave as reference, I can be called the initial level; with a later reference, call it the level at the reference time. Everyone must share the same time schedule; this version does not handle individually varying times.</p>
+<h3 id="s31">6.5 Three candidates</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Mean curve</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercept-only</td>
+<td>μI</td>
+<td>The average level is constant; individual levels may still differ</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>μI + tμS</td>
+<td>A constant average rate of change</td>
+</tr>
+<tr>
+<td>Quadratic</td>
+<td>μI + tμS + t²μQ</td>
+<td>The rate of change itself changes over time; at least 4 waves</td>
+</tr>
+</tbody>
+</table></div>
+<p>The software checks the rank of the loading/moment mapping, but you still need to look at the Mplus information matrix and the actual solution. Four waves do not guarantee that every constraint is identified.</p>
+<h3 id="s32">6.6 Growth variances and residuals</h3>
+<p>"free" allows individual differences. Fixing a variance to a non-negative value needs a reason; fixing it to 0 also fixes that factor's covariances to 0. Do not keep trying constraints just to remove a negative variance.</p>
+<p>Observed residuals "free_by_wave" are free at each wave; "equal_across_wave" are equal across waves. These change the model's assumptions, not just the figures. The variance settings apply to the corresponding growth factors in all selected candidates.</p>
+<p>The minimum number of valid waves defaults to 1. A stricter rule changes the sample and should be stated in advance. All candidates use the same rule. Each candidate keeps its own syntax and output, so they never overwrite each other.</p>
+<h3 id="s33">6.7 Reading the tables and curves</h3>
+<p>Look at candidate status and required diagnostics first, then fit and parameters. Do not choose a model by starting from the nicest-looking figure.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table/view</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1 Sample</td>
+<td>Inclusion and exclusion</td>
+</tr>
+<tr>
+<td>Table 2 Descriptives</td>
+<td>N, mean, SD, range and distribution at each wave</td>
+</tr>
+<tr>
+<td>Table 3 Model comparison</td>
+<td>Candidate status, fit, AIC/BIC and admissibility; a single-candidate HTML report shows that model's fit</td>
+</tr>
+<tr>
+<td>Table 4 Growth parameters</td>
+<td>Unstandardized means, variances, covariances, SEs and 95% intervals</td>
+</tr>
+<tr>
+<td>Table 5 and quality supplements</td>
+<td>Item α, cross-wave correlations, valid waves and distribution checks (when the data allow)</td>
+</tr>
+<tr>
+<td>Observed and model-implied curves</td>
+<td>Raw wave means compared with Mplus model-implied means</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Report generated" does not mean "required checks passed". When a random slope or a quadratic term is added, the comparison involves whether a variance is 0, so the usual chi-square difference test does not apply and this version does not report that p value automatically. AIC/BIC do not pick a single correct model either.</p>
+<p>The dashed line with open circles shows the actual mean of the non-missing scores at each wave in the analysis sample, labelled with the valid N. The solid line is computed from the unstandardized growth-factor means; it is not a polynomial fitted to the raw means. The two lines can differ because of who is missing or because of model constraints. This version does not extrapolate or draw confidence bands for the mean.</p>
+<figure class="shot"><img src="manual_images/en/lgcm_R5_1_2.png" alt="Figure 6-8 Observed means and model-implied curve"><figcaption>Figure 6-8 Observed means and model-implied curve</figcaption></figure>
+<p>I is the reference level; in a quadratic model S is the rate of change at the reference time and Q is the curvature term. The instantaneous rate of change is S + 2Qt. A positive Q alone does not make a U shape; check whether the turning point lies within the observed period and how uncertain it is.</p>
+<p>Figure titles and axis labels are display settings and do not change the statistical time unit. Changing actual times requires a new analysis; relabelling the axis from "years" to "months" does not re-estimate the model.</p>
+<h3 id="s34">6.8 Candidate files, opening existing analyses and importing output</h3>
+<p>Each candidate is in the candidates subfolder of the batch. The batch comparison table summarizes candidates, but a single-candidate report covers only that candidate. Explain your reasons for the final model choice.</p>
+<p>With "Open existing analysis…", choose the root folder that contains batch_manifest.json, not a candidate folder. After choosing a candidate on the results page, you can import a <code>.out</code> produced from that prepared project's syntax. It must contain a verifiable input echo, and the estimator and N must match. Existing output is never overwritten. Reading an arbitrary <code>.out</code> without a matching prepared project is not available yet.</p>
+<p>Cancelling keeps completed candidates and marks the candidate being estimated as interrupted. If incomplete output is left, do not rerun over it; create a new batch.</p>
+<h3 id="s35">6.9 Not supported yet</h3>
+<p>Conditional growth, parallel processes, multiple-group growth differences, individually varying times, item-level longitudinal CFA in LGCM, multiple-indicator latent growth, confidence bands for the mean, individual trajectory plots, growth path diagrams and DOCX export. The item α provided is a separate quality description and does not replace these features. This version of LGCM also has no formal multiple-group comparison, so do not assemble such a conclusion from other output.</p>
+<h2 id="s36">7 DSEM: dynamic structural equation modelling</h2>
+<h3 id="s37">7.1 First trial run</h3>
+<ol>
+<li>Choose DSEM on the home page and click "Load simulated example".</li>
+<li>
+<p>Check ID, planned time, X and Y. Do not close up time numbers after missed occasions.</p>
+<figure class="shot"><img src="manual_images/en/dsem_0.png" alt="Figure 7-1 DSEM data &amp; variables page"><figcaption>Figure 7-1 DSEM data &amp; variables page</figcaption></figure>
+</li>
+<li>
+<p>Set Mplus, then prepare first or run everything. Bayesian estimation can take longer than ordinary panel models.</p>
+<figure class="shot"><img src="manual_images/en/dsem_2.png" alt="Figure 7-2 DSEM run &amp; fit page"><figcaption>Figure 7-2 DSEM run &amp; fit page</figcaption></figure>
+</li>
+<li>
+<p>Check the original Mplus output and chain diagnostics before interpreting the average lagged effects; seeing the results table does not mean convergence has been confirmed.</p>
+</li>
+</ol>
+<h3 id="s38">7.2 Data and planned time</h3>
+<p>This version fits a bivariate continuous VAR(1) model. The data are a CSV file in long format, and the time column is the planned occasion number starting from 1. If 40 days were planned and day 5 was missed, do not renumber day 6 as 5. The "2 Demographics" page describes each participant once; demographics are not added to the model automatically.</p>
+<figure class="shot"><img src="manual_images/en/dsem_1.png" alt="Figure 7-3 DSEM demographics page"><figcaption>Figure 7-3 DSEM demographics page</figcaption></figure>
+<h3 id="s39">7.3 Model setup</h3>
+<p>The model has average autoregressive and cross-lagged slopes and lets these slopes vary across people. "Random-effect covariances" defaults to "Freely estimated (recommended)"; "Fixed at 0 (simplified model)" is also available. Residual variances are not random parameters. Additional time trends, multivariate mediation, moderation and classroom-level nesting are not implemented.</p>
+<h3 id="s40">7.4 Bayesian estimation and diagnostics</h3>
+<p>Set the number of chains, the minimum iterations and the random seed explicitly. The minimum-iterations setting is neither the number actually completed nor proof of convergence. Check trace plots, PSR, stability with longer chains, prior sensitivity, time structure, stationarity and the missing-data mechanism yourself.</p>
+<h3 id="s41">7.5 Interpreting results</h3>
+<p>The four paths in Table 3 are average random slopes, unstandardized, with 95% equal-tailed credible intervals. They are not each person's effect, and Bayesian credible intervals should not be called bootstrap confidence intervals. An interval that includes 0 does not prove the effect is 0.</p>
+<h2 id="s42">8 MLM: diary multilevel regression and mediation</h2>
+<p>The full MLM guide is in docs/MLM_日记多层模型使用说明.html (in Chinese). This chapter gives the main points.</p>
+<h3 id="s43">8.1 First trial run</h3>
+<ol>
+<li>On the home page open "MLM · Diary multilevel regression &amp; mediation" and click "Load simulated example". The example is independently generated: 240 people × 14 days, X = CS, M = M, Y = PB, with Age and Gender01 as person-level variables.</li>
+<li>
+<p>Check the roles on the variable-mapping page; choose "Multilevel mediation (1-1-1, fixed slopes)" on the model page.</p>
+<figure class="shot"><img src="manual_images/en/mlm_1.png" alt="Figure 8-1 MLM variable mapping page"><figcaption>Figure 8-1 MLM variable mapping page</figcaption></figure>
+<figure class="shot"><img src="manual_images/en/mlm_3.png" alt="Figure 8-2 MLM model setup page"><figcaption>Figure 8-2 MLM model setup page</figcaption></figure>
+</li>
+<li>
+<p>Check the analysis sample on the data-quality page; confirm the Mplus path on the run page and click "New analysis: run all".</p>
+<figure class="shot"><img src="manual_images/en/mlm_4.png" alt="Figure 8-3 MLM run &amp; fit page"><figcaption>Figure 8-3 MLM run &amp; fit page</figcaption></figure>
+</li>
+<li>
+<p>In Results Studio, Table 4 shows paths such as a, b and c′; Table 5 shows within- and between-person indirect effects and total effects.</p>
+</li>
+</ol>
+<h3 id="s44">8.2 Data and variables</h3>
+<p>One row per person per measurement. At minimum you need ID, time, daily X and daily Y; mediation also needs daily M. Age, gender and similar variables can be person-level covariates; they must be numerically coded and constant within a person. ID plus time must be unique; do not renumber after missed occasions.</p>
+<h3 id="s45">8.3 Three models</h3>
+<ul>
+<li>Random-intercept regression: X is split into each person's mean and the deviation on each occasion, giving between- and within-person coefficients. Do not mix the two.</li>
+<li>Random-slope regression: the within-person X slope may differ across people; the slope variance and intercept–slope covariance are estimated.</li>
+<li>1-1-1 fixed-slope mediation: within-person indirect effect aw×bw, between-person indirect effect ab×bb. The three variables are measured on the same occasion, so these are same-day indirect associations; the model itself does not establish order or causality.</li>
+</ul>
+<h3 id="s46">8.4 Estimation and missing data</h3>
+<p>MLR is the default and ML is also available. Intervals are normal-approximation intervals, and the indirect-effect products use the delta method, not bootstrap. Missing data are handled by using the complete cases as a common sample, not FIML. All coefficients are unstandardized.</p>
+<h2 id="s47">9 Is the output usable? Four levels of checks</h2>
+<h3 id="s48">9.1 Level 1: files and source</h3>
+<p>Confirm that the data, syntax, model, estimator and sample belong together. internal_bound means the output is tied to this run on this computer; it is not a statistical quality certificate. external_unverified means the output was imported and cannot independently prove that the data read at run time match the current data.</p>
+<h3 id="s49">9.2 Level 2: is the estimation usable?</h3>
+<p>Look at normal termination, errors, negative variances, non-positive-definite matrices, SEs that could not be computed, bootstrap completion or Bayesian diagnostics. Automatic checks differ by module; not being flagged does not mean there is no problem. Keep the original <code>.out</code>; do not submit only a figure.</p>
+<h3 id="s50">9.3 Level 3: were the values extracted correctly?</h3>
+<p>Spot-check that parameters, scales, SEs and intervals in the original output match the tables. Fixed parameters of 0 or 1 are not significance tests. Read p = .000 in Mplus as p &lt; .001. When df = 0, overall fit cannot be used to judge the model.</p>
+<h3 id="s51">9.4 Level 4: does the research interpretation hold?</h3>
+<p>Check measurement comparability, time coding, missing-data mechanism, model constraints, how much information the sample carries, and theory. Automatic reports are drafts and do not produce causal conclusions. Ticking manual review only records the researcher's confirmation; it is not independent evidence.</p>
+<h2 id="s52">10 Result files and figures</h2>
+<h3 id="s53">10.1 What is in a run folder</h3>
+<p>Each run has a data snapshot, the frozen configuration, <code>model.inp</code>, <code>model.dat</code>, the Mplus output, a results JSON, tables and reports. The JSON is for traceability by the program, not a report for reading.</p>
+<h3 id="s54">10.2 Figure formats and editing</h3>
+<p>PNG is for inserting into documents; SVG is easier to edit further. Do not edit numbers on a figure so that it disagrees with the results table. The user manual is provided as HTML and Markdown; print the HTML from a browser if needed. Display options for each module's figures are described in 4.6 and 6.7.</p>
+<h2 id="s55">11 Saving, reopening and upgrading</h2>
+<h3 id="s56">11.1 Prepare, estimate, report</h3>
+<p><strong>Prepare</strong> saves the snapshot and syntax; <strong>estimate</strong> runs Mplus; <strong>report</strong> reads existing output and generates materials; <strong>run all</strong> chains these stages. Create a new folder for a new analysis; use continue estimation for the same frozen specification.</p>
+<h3 id="s57">11.2 After settings or the version change</h3>
+<p>When statistical settings or program code change, old runs are never reused silently. You can still open old HTML reports and tables; to re-estimate, create a new folder. Keep display settings and model settings apart: changing a title does not change the model. For opening and importing existing LGCM analyses, see 6.8.</p>
+<h2 id="s58">12 Cancelling, troubleshooting and common messages</h2>
+<h3 id="s59">12.1 Common messages</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The old interface still appears</td>
+<td>Has the window been restarted?</td>
+<td>Finish the task, then close and restart; updated files do not replace an open window</td>
+</tr>
+<tr>
+<td>Data quality is empty</td>
+<td>Is the mapping complete? Were settings just changed?</td>
+<td>Refresh the check and read the error message; no need to re-estimate</td>
+</tr>
+<tr>
+<td>α says no items were provided</td>
+<td>Are there only composite scores?</td>
+<td>Select items, or report that it was not tested; do not use score correlations as α</td>
+</tr>
+<tr>
+<td>Duplicate ID × wave</td>
+<td>Are there duplicate records in long data?</td>
+<td>Resolve duplicates according to your study rules; do not just keep the first row</td>
+</tr>
+<tr>
+<td>A wave has no variance</td>
+<td>Missing codes, wrong column, everyone identical</td>
+<td>Check the data; do not add random noise to "fix" it</td>
+</tr>
+<tr>
+<td>Mplus not found</td>
+<td>Program path and licence</td>
+<td>Choose the real program; preparation can be done first</td>
+</tr>
+<tr>
+<td>Process exited with 0 but no usable results</td>
+<td>Mplus errors, licence or model problems</td>
+<td>Check model.out and the process log; exit code 0 does not guarantee success</td>
+</tr>
+<tr>
+<td>Negative variance / not positive definite</td>
+<td>Data, identification, constraints, parameter values</td>
+<td>Stop positive conclusions; respecify on theoretical grounds and create a new run</td>
+</tr>
+<tr>
+<td>Incomplete CI or mediation extraction</td>
+<td>Output correspondence, estimation settings, completed draws</td>
+<td>Keep the original output; do not fill in zeros or substitute other intervals (see 4.5)</td>
+</tr>
+<tr>
+<td>A frozen run or its files were modified</td>
+<td>Was a folder reused or a snapshot edited?</td>
+<td>Create a new analysis; old results are kept and the hash check is not bypassed</td>
+</tr>
+<tr>
+<td>The program version changed</td>
+<td>Was an old project re-estimated after updating?</td>
+<td>Read the old report or use the original version; create new analyses in the new version</td>
+</tr>
+<tr>
+<td>A .run.lock file exists</td>
+<td>Is a process still running?</td>
+<td>Make sure the process has ended; do not delete the lock while a run is in progress</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s60">12.2 Cancelling a run</h3>
+<p>For cancelling LGCM, see 6.8. In other modules, wait for the task to finish before going back. The Windows cancellation flow has not been tested on a Windows machine.</p>
+<h2 id="s61">13 Export, privacy and sharing</h2>
+<p>The report ZIP collects tables, figures and texts from an allow-list and verifies their hashes. It does not package raw person-level data, ID mappings or the whole project folder. Export to a location outside the run folder.</p>
+<figure class="shot"><img src="manual_images/en/lgcm_R6.png" alt="Figure 13-1 Review &amp; export page"><figcaption>Figure 13-1 Review &amp; export page</figcaption></figure>
+<p>CSV tables may still contain variable names and labels you set, so check them before sharing. A full run folder contains a raw data snapshot; do not share the whole runs folder as a public report package. Keep the SIMULATED label on simulated data so that teaching figures are not mistaken for empirical findings.</p>
+<h2 id="s62">14 Writing methods and results</h2>
+<h3 id="s63">14.1 Methods</h3>
+<p>At minimum, report the inclusion rule, time and unit of each wave, variables and scoring, missing-data handling, model form, constraints, covariate roles, estimator and software version, plus bootstrap or Bayesian settings. Describe item-level measurement checks separately from the structural model.</p>
+<h3 id="s64">14.2 Results</h3>
+<p>First report estimation and admissibility, then the relevant parameters and intervals. Keep CLPM and RI-CLPM levels distinct; for LGCM state the reference time and curvature; for DSEM state that slopes are unstandardized average slopes with credible intervals; for MLM separate within- and between-person coefficients.</p>
+<h3 id="s65">14.3 Wording</h3>
+<p>"No statistical evidence was found" is not "there is no effect". "Significant in one group but not the other" is not a significant group difference.</p>
+<p>Do not use a draft that still contains "to be checked" markers as your final paper. Fill in the actual study information and make sure the numbers agree across tables, figures and text.</p>
+<h2 id="s66">15 Command line and reproducible materials</h2>
+<p>Run these commands in the software folder, with the Python dependencies installed:</p>
+<pre><code class="language-sh">python3 pipeline.py models
+python3 pipeline.py prepare --config examples/lgcm/config.json
+python3 pipeline.py estimate --config examples/lgcm/config.json
+python3 pipeline.py report --config examples/lgcm/config.json
+</code></pre>
+<p><code>all</code> runs prepare, estimate and report together. Before running again, change output_dir to a new folder; do not delete old results to make a run look like the first one. Other modules use the configuration in their examples subfolders. Change the data and Mplus paths for your computer.</p>
+<p>For reproducibility, keep the software version, frozen configuration, a secure archive of the raw data, syntax, full output, diagnostic notes and generated reports. For public sharing, make a separate report package without private person-level data.</p>
+<h2 id="s67">16 Testing in this version and limitations</h2>
+<p>This release records automatic tests, real Mplus runs, agreement between parameters and figures, interface structure checks and visual checks separately. Automatic tests and substitute-widget tests do not prove the real window works, and a generated report file does not prove its browser layout has been checked.</p>
+<p>For 0.5.0, the interface was checked on a Linux virtual display: Chinese and English screenshots were taken of the home page, the getting-started guide and the main pages of each module, to confirm that text is complete and buttons are not covered. The Windows installer is built by GitHub Actions after all automatic tests pass. Window appearance on real macOS and Windows machines (fonts, scaling, high-resolution screens) has not been checked one by one; please report any layout problems. Scientific PNG figures can be checked on their own, and numerical results can be verified item by item against the real output.</p>
+<h2 id="s68">17 Method references and further reading</h2>
+<p>These sources were used to check the model syntax and methods. What LongPsych supports is defined by this manual and the actual implementation, not by everything Mplus can do.</p>
+<ul>
+<li><a href="https://www.statmodel.com/HTML_UG/chapter6V8.htm">Mplus User's Guide, Chapter 6: Growth modeling</a></li>
+<li><a href="https://jeroendmulder.github.io/RI-CLPM/mplus.html">RI-CLPM and extensions: Mplus syntax</a></li>
+<li><a href="https://www.statmodel.com/HTML_UG/chapter9V8.htm">Mplus User's Guide, Chapter 9: Multilevel modeling</a></li>
+<li><a href="https://www.statmodel.com/chidiff.shtml">Mplus: chi-square difference testing with robust estimators</a></li>
+<li><a href="https://www.statmodel.com/download/pzz_012610_for_web.pdf">Preacher, Zyphur &amp; Zhang: A general multilevel SEM framework for assessing multilevel mediation</a></li>
+</ul>
+<p>Growth-model articles supplied by the user were used as references for how to organize reports and specify models. The software does not copy estimates from articles, and it does not treat internally inconsistent numbers in an article as test values.</p></main></body></html>

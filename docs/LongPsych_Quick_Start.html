@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LongPsych 5-Minute Quick Start</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font:16px/1.8 Arial,"Helvetica Neue","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:#253946;background:#f4f7f8;margin:0}main{max-width:1120px;margin:32px auto;background:white;padding:36px 44px;border-radius:12px}h1{font-size:30px;line-height:1.4;margin:0 0 22px}h2{font-size:23px;margin:38px 0 16px;border-bottom:2px solid #dce9eb;padding-bottom:8px;color:#245765}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}li{margin:7px 0}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #38848a;background:#eef6f7}blockquote p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#f1f4f6;font:14px/1.65 Menlo,Consolas,"Liberation Mono",monospace}code{background:#f1f4f6;padding:1px 4px}a{color:#1f6d87}img{max-width:100%;height:auto}.table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid #dce3e7;border-radius:6px}table{border-collapse:collapse;min-width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e3e9ec;white-space:normal}th{background:#eef4f5;color:#244953}tr:nth-child(even){background:#fafcfc}.toc{background:#edf4f5;padding:18px 24px;border-radius:8px}.toc a{display:block}.toc .sub{display:block;padding-left:1.6em;font-size:14px;line-height:1.7}.toc .chap{margin-top:6px;font-weight:600}.badge{font-size:13px;color:#5e7480}.figure{margin:24px 0}.footnote{font-size:14px;color:#516977}@media(max-width:700px){main{margin:0;padding:22px 16px;border-radius:0}h1{font-size:25px}h2{font-size:21px}}@media print{body{background:white}main{margin:0;max-width:none;padding:0}.toc{break-after:page}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}.table-wrap{overflow:visible}table{font-size:11.5px}td,th{padding:5px}.figure{break-inside:avoid}}figure.shot{margin:14px 0 22px;text-align:center;break-inside:avoid}figure.shot img{max-width:100%;border:1px solid #dce3e7;border-radius:4px}figcaption{font-size:14px;color:#516977;margin-top:6px}@media print{figure.shot img{max-height:420px}}@media print{figure.shot img{max-height:400px}}</style></head><body><main><h1 id="s1">LongPsych 5-Minute Quick Start</h1>
+<p>For LongPsych 0.5.0</p>
+<p>This guide does one thing: it runs one analysis on the built-in simulated data, so you know LongPsych and Mplus both work. On first use, do not start with your own data.</p>
+<h2 id="before you start">Before you start</h2>
+<p>You need:</p>
+<ul>
+<li>LongPsych installed (on a Mac, open it from Applications; on Windows, from the Start menu).</li>
+<li>Mplus installed on the same computer, with a working licence.</li>
+</ul>
+<h2 id="step 1">Step 1: Open CLPM</h2>
+<ol>
+<li>Open LongPsych.</li>
+<li>On first launch the <strong>Getting started</strong> window opens. Click <strong>Start</strong> to close it.</li>
+<li>On the home page, click <strong>CLPM · 2–4 constructs · 2–6 waves</strong>.</li>
+</ol>
+<figure class="shot"><img src="guide_images/en/qs_home.png" alt="Figure 1 Home page"><figcaption>Figure 1 Home page</figcaption></figure>
+<h2 id="step 2">Step 2: Load the simulated example</h2>
+<ol>
+<li>On the <strong>1 Data</strong> page, click <strong>Load simulated example</strong>.</li>
+<li>All settings are filled in and the <strong>2 Variable mapping</strong> page opens.</li>
+<li>Do not change any settings.</li>
+</ol>
+<figure class="shot"><img src="guide_images/en/qs_mapping.png" alt="Figure 2 Variable mapping page after loading the example"><figcaption>Figure 2 Variable mapping page after loading the example</figcaption></figure>
+<blockquote>
+<p>You should see: three constructs, SC, PA and PB, each with three columns for T1, T2 and T3.</p>
+</blockquote>
+<h2 id="step 3">Step 3: Run</h2>
+<ol>
+<li>Click <strong>5 Run &amp; fit</strong> at the top.</li>
+<li>Look at the <strong>Mplus program</strong> box:</li>
+<li>If it has a path (for example <code>/Applications/Mplus/mplus</code>), go to the next step.</li>
+<li>If it is empty, click <strong>Browse…</strong> on the right and choose the Mplus program itself. On a Mac it is usually <code>/Applications/Mplus/mplus</code>; on Windows, <code>C:\Program Files\Mplus\Mplus.exe</code>.</li>
+<li>Click <strong>New analysis: run all</strong>.</li>
+<li>Wait until the log at the bottom stops scrolling. The example usually finishes within a minute.</li>
+</ol>
+<figure class="shot"><img src="guide_images/en/qs_run_done.png" alt="Figure 3 Run &amp; fit page after the run"><figcaption>Figure 3 Run &amp; fit page after the run</figcaption></figure>
+<blockquote>
+<p>You should see: fit results (chi_square, CFI, RMSEA and so on) in the middle of the page, and "Done:" followed by the results folder in the log.</p>
+</blockquote>
+<p>If "Run did not finish" appears, read the last lines of the log first. The most common cause is a wrong Mplus path; see Step 6.</p>
+<h2 id="step 4">Step 4: Look at the results</h2>
+<ol>
+<li>Click <strong>6 Results Studio</strong> at the top.</li>
+<li>Click these tabs in turn:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Choose in the drop-down</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>—</td>
+<td>Scroll down: one line per path, with β, p and 95% CI</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>Table 3 · Model fit</td>
+<td>Does the model show obvious fit problems?</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>Table 4 · Direct effects</td>
+<td>Does X at one wave predict Y at the next?</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>Figure 2 · Path diagram</td>
+<td>The path diagram, ready for a paper</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Full report</td>
+<td>Automatically drafted methods and results</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="guide_images/en/clpm_overview.png" alt="Figure 4 Results Studio overview: one line per path"><figcaption>Figure 4 Results Studio overview: one line per path</figcaption></figure>
+<blockquote>
+<p>You should see: <code>SC · T1 → PA · T2: β = 0.184, p &lt;.001, 95% CI [0.102, 0.266]</code>.</p>
+</blockquote>
+<figure class="shot"><img src="guide_images/en/clpm_paths.png" alt="Figure 5 Results Studio: path diagram"><figcaption>Figure 5 Results Studio: path diagram</figcaption></figure>
+<blockquote>
+<p>If all these pages display, LongPsych is installed correctly and you can start with your own data.</p>
+</blockquote>
+<h2 id="step 5">Step 5: Export</h2>
+<ol>
+<li>Click <strong>7 Review &amp; export</strong>.</li>
+<li>On the <strong>Manual review</strong> tab, tick each item you have checked, then click <strong>Save review record</strong>.</li>
+<li>On the <strong>Report export</strong> tab, click <strong>Export report ZIP</strong> and choose where to save it.</li>
+</ol>
+<p>The ZIP contains the tables (CSV), figures (PNG and SVG) and report drafts (HTML and Markdown). It does not contain the raw data or participant IDs.</p>
+<h2 id="step 6">Step 6: If something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mplus cannot be found</td>
+<td>The Mplus path is empty or wrong</td>
+<td>On the 5 Run &amp; fit page, click <strong>Browse…</strong> and choose the Mplus program itself, not a folder or shortcut</td>
+</tr>
+<tr>
+<td>Run did not finish, and the log mentions a licence</td>
+<td>The Mplus licence is not available</td>
+<td>Check the licence in Mplus first, then run again in LongPsych</td>
+</tr>
+<tr>
+<td>The run ended but there are no result tables</td>
+<td>Mplus reported an error</td>
+<td>Open Results Studio → Technical details → model.out and read the Mplus error</td>
+</tr>
+<tr>
+<td>"Please save exports outside the analysis folder" when exporting</td>
+<td>The ZIP was saved inside the results folder</td>
+<td>Save it somewhere else, for example the desktop</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="next steps">Next steps</h2>
+<ul>
+<li>To analyse your own data, read the <em>LongPsych User Guide</em>. It has one chapter for each of the five methods.</li>
+<li>For model details, diagnostics and limitations, read the <em>Methods and Technical Reference</em>.</li>
+</ul></main></body></html>

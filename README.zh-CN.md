@@ -53,7 +53,7 @@ LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形�
 
 首页底部的“语言 / Language”可以切换中文和英文界面。报告、表格和图使用创建该次分析时的界面语言；已有结果不会因之后切换语言而改变。需要英文论文材料时，先切到 English 再新建分析。报告文件名仍为 `report_zh.html` 等，内容为所选语言。
 
-数据格式示例见 [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx)，完整操作说明见 [使用手册](docs/LongPsych_完整使用手册.md)。
+数据格式示例见 [LongPsych数据示例格式.docx](docs/LongPsych数据示例格式.docx)，完整操作说明见 [用户指南](docs/LongPsych_用户指南.html)。
 
 ## 结果保存在哪里
 
@@ -63,8 +63,11 @@ LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形�
 
 ## 文档
 
-- [使用手册](docs/LongPsych_完整使用手册.md)（[PDF](docs/LongPsych_完整使用手册.pdf)；英文版：[User Manual](docs/LongPsych_User_Manual.md)）
-- [CLPM / RI-CLPM 上手指南](docs/CLPM_RI_CLPM上手指南.md)
+每份文档都有中英文版，PDF 在 [docs/pdf](docs/pdf)。
+
+- [快速上手](docs/LongPsych_快速上手.html)（[PDF](docs/pdf/LongPsych_快速上手.pdf)）：用 CLPM 模拟示例 5 分钟走一遍
+- [用户指南](docs/LongPsych_用户指南.html)（[PDF](docs/pdf/LongPsych_用户指南.pdf)）：五种方法各一章，另有“出错了怎么办”
+- [方法与技术参考手册](docs/LongPsych_方法与技术参考手册.html)（[PDF](docs/pdf/LongPsych_方法与技术参考手册.pdf)）：模型细节、核查与报告写法
 - [LGCM 上手指南](docs/LGCM_上手指南.md)
 - [MLM 日记多层模型使用说明](docs/MLM_日记多层模型使用说明.md)
 - [结果工作台说明](docs/结果工作台统一说明.md)

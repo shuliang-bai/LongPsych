@@ -56,7 +56,7 @@ class App:
         for k,val in default.items(): self.v[k]=tk.StringVar(value=val)
         header=ttk.Frame(root,padding=(20,16)); header.pack(fill='x')
         ttk.Button(header,text=tr('← 返回首页'),command=lambda:return_home(self)).pack(anchor='w',pady=(0,8))
-        ttk.Button(header,text=tr('使用手册'),command=lambda:open_manual(self.root)).pack(anchor='e')
+        ttk.Button(header,text=tr('用户指南'),command=lambda:open_manual(self.root,'dsem')).pack(anchor='e')
         ttk.Label(header,text=tr('DSEM · 动态结构方程模型'),font=('',20,'bold')).pack(anchor='w')
         ttk.Label(header,text=tr('选择数据 → 指定变量 → 运行分析 → 查看图表与报告。无需编辑配置文件。')).pack(anchor='w',pady=(6,0))
         self.tabs=ttk.Notebook(root); self.tabs.pack(fill='both',expand=True,padx=18)
