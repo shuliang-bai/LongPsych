@@ -241,14 +241,14 @@
 <p>Look at CFI, TLI, RMSEA and SRMR.</p>
 <p><strong>Step 3: Your hypotheses</strong> → <strong>Overview</strong></p>
 <p>Scroll down. Each pair of constructs has its own short section, with one line per cross-lagged path, for example:</p>
-<p><code>SC · T1 → PA · T2: β = 0.184, p &lt;.001, 95% CI [0.102, 0.266]</code></p>
+<p><code>SC · T1 → PA · T2: β = 0.184, p &lt; .001, 95% CI [0.102, 0.266]</code></p>
 <p>β is the standardized coefficient (STDYX).</p>
 <figure class="shot"><img src="guide_images/en/clpm_overview.png" alt="Figure 1-6 Path results in the overview"><figcaption>Figure 1-6 Path results in the overview</figcaption></figure>
 <p>For the full numbers (including unstandardized coefficients and standard errors), open <strong>Tables</strong> → <strong>Table 4 · Direct effects</strong>. To read this table:</p>
 <ol>
 <li>Each path has two rows: <code>unstandardized</code> and <code>STDYX</code> (standardized).</li>
 <li><code>target</code> and <code>source</code> are codes: C1, C2 and C3 are the 1st, 2nd and 3rd constructs in the page 2 mapping; T1 and T2 are waves; V1 and V2 are covariates.</li>
-<li>Drag the scroll bar to the right. The last columns, <code>source_label</code> and <code>target_label</code>, give the variable names, for example <code>SC · T1</code> and <code>PA · T2</code>.</li>
+<li>The first two columns, <code>source_label</code> and <code>target_label</code>, give the variable names, for example <code>SC · T1</code> and <code>PA · T2</code>; the code columns come after them.</li>
 <li>A <code>p</code> of <code>0.0</code> means p &lt; .001.</li>
 </ol>
 <figure class="shot"><img src="guide_images/en/clpm_direct.png" alt="Figure 1-7 Table 4 Direct effects: the selected row is the standardized result for SC · T1 → PA · T2 (columns such as operator and z are hidden in this screenshot)"><figcaption>Figure 1-7 Table 4 Direct effects: the selected row is the standardized result for SC · T1 → PA · T2 (columns such as operator and z are hidden in this screenshot)</figcaption></figure>
@@ -477,7 +477,7 @@
 <p>Look at CFI, TLI, RMSEA and SRMR.</p>
 <p><strong>Step 3: Within-person cross-lagged paths</strong> → <strong>Overview</strong></p>
 <p>Scroll down; there is one line per path. Names that contain "within-person deviation" are within-person effects, for example:</p>
-<p><code>X · T1 · within-person deviation → M · T2 · within-person deviation: β = 0.236, p &lt;.001, 95% CI [0.178, 0.290]</code></p>
+<p><code>X · T1 · within-person deviation → M · T2 · within-person deviation: β = 0.236, p &lt; .001, 95% CI [0.178, 0.290]</code></p>
 <p>This means: when a person's X at T1 is higher than their usual level, their M at T2 also tends to be higher than usual.</p>
 <figure class="shot"><img src="guide_images/en/ri_overview.png" alt="Figure 2-5 Path results in the RI-CLPM overview"><figcaption>Figure 2-5 Path results in the RI-CLPM overview</figcaption></figure>
 <p><strong>Step 4: How large are the stable differences?</strong> → <strong>Tables</strong> → <strong>Table 6 · Variance decomposition</strong></p>
@@ -643,7 +643,7 @@
 <li>The <strong>2 Variable mapping</strong> page opens, with measurement times <code>0,0.5,1,1.5,2</code> and time unit <code>year</code>.</li>
 <li>Click <strong>4 Model setup</strong> and check that the intercept-only, linear and quadratic candidates are all ticked.</li>
 <li>Click <strong>5 Run &amp; fit</strong> → <strong>New analysis: run all</strong>. The three candidates are estimated one after another, usually in a few seconds.</li>
-<li>Click <strong>6 Results Studio</strong> and choose <code>quadratic</code> in the <strong>Candidate model</strong> drop-down at the top.</li>
+<li>Click <strong>6 Results Studio</strong>. The <strong>Candidate model</strong> drop-down at the top shows <code>quadratic</code>: the software shows the first candidate that passes the required checks.</li>
 <li>Click <strong>Tables</strong> and choose <strong>Table 3 · Model comparison</strong>. The CFI of quadratic growth is 1.000.</li>
 <li>Click <strong>Figures</strong> → <strong>Figure 1 · Observed means and model-implied curve</strong>.</li>
 <li>Click <strong>7 Review &amp; export</strong> → <strong>Report export</strong> → <strong>Export report ZIP</strong>.</li>
@@ -708,7 +708,7 @@
 <p>Then compare CFI, RMSEA, SRMR, AIC and BIC. In the example, CFI is 0.507 for the intercept-only model, 0.935 for linear and 1.000 for quadratic, and only quadratic growth passes the required checks.</p>
 <figure class="shot"><img src="guide_images/en/lgcm_cmp.png" alt="Figure 3-7 Table 3 Model comparison"><figcaption>Figure 3-7 Table 3 Model comparison</figcaption></figure>
 <p><strong>Step 2: Select the candidate you will report</strong> → the <strong>Candidate model</strong> drop-down at the top</p>
-<p>In the example, choose <code>quadratic</code>. The overview, tables and figures below switch to this candidate.</p>
+<p>In the example, <code>quadratic</code> is already selected. Switch here to see another candidate; the overview, tables and figures below switch to this candidate.</p>
 <p><strong>Step 3: Growth parameters</strong> → <strong>Overview</strong>, or <strong>Tables</strong> → <strong>Table 4 · Growth parameters</strong></p>
 <p>Example results (quadratic growth):</p>
 <ul>
@@ -777,8 +777,8 @@
 </thead>
 <tbody>
 <tr>
-<td>On opening the results: "Growth conclusions stopped: Negative variance (inadmissible solution)"</td>
-<td>The selected candidate does not suit these data (the first candidate is shown by default)</td>
+<td>The results show "Growth conclusions stopped: Negative variance (inadmissible solution)"</td>
+<td>The selected candidate does not suit these data</td>
 <td>Choose another candidate in the <strong>Candidate model</strong> drop-down, and check the "Required checks" column in Table 3</td>
 </tr>
 <tr>
@@ -1188,7 +1188,7 @@
 <p>② <strong>Estimator</strong>: keep <code>MLR</code>.</p>
 <p>③ <strong>Missing-value codes (comma-separated)</strong>: the default is <code>-999</code>. If your data use only blank cells for missing values, keep the default.</p>
 <p>④ <strong>Control for a within-person linear time trend</strong>: keep it ticked. It controls for scores rising or falling overall as the days go on.</p>
-<p>The text lower on the page explains this page in detail; you can also open it with <strong>Module guide</strong> at the top right.</p>
+<p>The text lower on the page explains this page in detail. Click <strong>User guide</strong> at the top right to open this chapter.</p>
 <div class="keep"><h4>5.4.5 Page 5: Run</h4>
 <figure class="shot"><img src="guide_images/en/mlm_p5.png" alt="Figure 5-5 MLM Run &amp; fit page after the run"><figcaption>Figure 5-5 MLM Run &amp; fit page after the run</figcaption></figure></div>
 <p>① <strong>Save results to</strong>: keep the default (Documents/LongPsych/runs).</p>

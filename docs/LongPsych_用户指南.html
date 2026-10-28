@@ -241,14 +241,14 @@
 <p>看 CFI、TLI、RMSEA、SRMR。</p>
 <p><strong>第三步：你的研究假设</strong> → <strong>概览</strong></p>
 <p>往下翻，每一对构念一小节，每条交叉滞后路径一行，例如：</p>
-<p><code>SC · T1 → PA · T2：β=0.184，p&lt;.001，95% CI [0.102, 0.266]</code></p>
+<p><code>SC · T1 → PA · T2：β=0.184，p &lt; .001，95% CI [0.102, 0.266]</code></p>
 <p>β 是标准化系数（STDYX）。</p>
 <figure class="shot"><img src="guide_images/zh/clpm_overview.png" alt="图 1-6 概览里的路径结果"><figcaption>图 1-6 概览里的路径结果</figcaption></figure>
 <p>要看完整数字（包括未标准化系数和标准误），打开 <strong>表格</strong> → <strong>Table 4 · 直接效应</strong>。读这张表：</p>
 <ol>
 <li>每条路径有两行：<code>unstandardized</code>（未标准化）和 <code>STDYX</code>（标准化）。</li>
 <li><code>target</code> 和 <code>source</code> 是代码：C1、C2、C3 是第 2 页映射表的第 1、2、3 个构念，T1、T2 是波次，V1、V2 是协变量。</li>
-<li>向右拖动滚动条，最右边的 <code>source_label</code> 和 <code>target_label</code> 写着变量名，例如 <code>SC · T1</code> 和 <code>PA · T2</code>。</li>
+<li>最前面两列 <code>source_label</code> 和 <code>target_label</code> 写着变量名，例如 <code>SC · T1</code> 和 <code>PA · T2</code>，代码列在后面。</li>
 <li><code>p</code> 显示 <code>0.0</code> 表示 p &lt; .001。</li>
 </ol>
 <figure class="shot"><img src="guide_images/zh/clpm_direct.png" alt="图 1-7 Table 4 直接效应：选中的一行是 SC · T1 → PA · T2 的标准化结果（截图隐藏了 operator、z 等列）"><figcaption>图 1-7 Table 4 直接效应：选中的一行是 SC · T1 → PA · T2 的标准化结果（截图隐藏了 operator、z 等列）</figcaption></figure>
@@ -477,7 +477,7 @@
 <p>看 CFI、TLI、RMSEA、SRMR。</p>
 <p><strong>第三步：个体内交叉滞后路径</strong> → <strong>概览</strong></p>
 <p>往下翻，每条路径一行。名字里带“个体内偏离”，说明这是个体内效应，例如：</p>
-<p><code>X · T1 · 个体内偏离 → M · T2 · 个体内偏离：β=0.236，p&lt;.001，95% CI [0.178, 0.290]</code></p>
+<p><code>X · T1 · 个体内偏离 → M · T2 · 个体内偏离：β=0.236，p &lt; .001，95% CI [0.178, 0.290]</code></p>
 <p>意思是：一个人在 T1 的 X 比自己平常高时，T2 的 M 也倾向于比自己平常高。</p>
 <figure class="shot"><img src="guide_images/zh/ri_overview.png" alt="图 2-5 RI-CLPM 概览里的路径结果"><figcaption>图 2-5 RI-CLPM 概览里的路径结果</figcaption></figure>
 <p><strong>第四步：稳定差异有多大</strong> → <strong>表格</strong> → <strong>Table 6 · 方差分解</strong></p>
@@ -643,7 +643,7 @@
 <li>软件自动跳到 <strong>2 变量映射</strong>，看到测量时间 <code>0,0.5,1,1.5,2</code>，单位 <code>year</code>。</li>
 <li>点击 <strong>4 模型设定</strong>，确认截距、线性、二次三个候选都已勾选。</li>
 <li>点击 <strong>5 运行与拟合</strong> → <strong>新建并运行全部</strong>。三个候选依次估计，一般几秒钟。</li>
-<li>点击 <strong>6 Results Studio</strong>，在最上方 <strong>候选模型</strong> 下拉框里选 <code>quadratic</code>。</li>
+<li>点击 <strong>6 Results Studio</strong>，最上方 <strong>候选模型</strong> 显示 <code>quadratic</code>。软件默认显示第一个通过必要检查的候选。</li>
 <li>点击 <strong>表格</strong> → 下拉框选 <strong>Table 3 · 模型比较</strong>，看到二次增长的 CFI 是 1.000。</li>
 <li>点击 <strong>图形</strong> → <strong>Figure 1 · 观察均值与预测曲线</strong>。</li>
 <li>点击 <strong>7 审核与导出</strong> → <strong>报告导出</strong> → <strong>导出报告 ZIP</strong>。</li>
@@ -708,7 +708,7 @@
 <p>再比较 CFI、RMSEA、SRMR、AIC、BIC。示例里截距模型 CFI 0.507、线性 0.935、二次 1.000，并且只有二次增长通过必要检查。</p>
 <figure class="shot"><img src="guide_images/zh/lgcm_cmp.png" alt="图 3-7 Table 3 模型比较"><figcaption>图 3-7 Table 3 模型比较</figcaption></figure>
 <p><strong>第二步：选中你要报告的候选</strong> → 最上方 <strong>候选模型</strong> 下拉框</p>
-<p>示例选 <code>quadratic</code>。下面的概览、表格和图形都会换成这个候选的结果。</p>
+<p>示例里软件已经选好 <code>quadratic</code>。想看其他候选就在这里换，下面的概览、表格和图形都会换成这个候选的结果。</p>
 <p><strong>第三步：增长参数</strong> → <strong>概览</strong> 或 <strong>表格</strong> → <strong>Table 4 · 增长参数</strong></p>
 <p>示例结果（二次增长）：</p>
 <ul>
@@ -777,8 +777,8 @@
 </thead>
 <tbody>
 <tr>
-<td>打开结果后看到“停止生成增长结论：负方差（不适当解）”</td>
-<td>当前选中的候选不适合这批数据（软件默认先显示第一个候选）</td>
+<td>结果里出现“停止生成增长结论：负方差（不适当解）”</td>
+<td>当前选中的候选不适合这批数据</td>
 <td>在 <strong>候选模型</strong> 下拉框换一个候选，并对照 Table 3 的“必要检查”列</td>
 </tr>
 <tr>
@@ -1188,7 +1188,7 @@
 <p>② <strong>估计量</strong>：保持 <code>MLR</code>。</p>
 <p>③ <strong>缺失值编码</strong>：默认 <code>-999</code>。数据只用空白表示缺失时保持默认。</p>
 <p>④ <strong>控制个体内线性时间趋势</strong>：保持勾选。它控制“越往后几天分数整体升高或降低”的趋势。</p>
-<p>页面下方的文字是这一页的详细说明，也可以点右上角 <strong>模块指南</strong> 打开。</p>
+<p>页面下方的文字是这一页的详细说明。点击右上角 <strong>用户指南</strong> 可以打开本章。</p>
 <div class="keep"><h4>5.4.5 第 5 页：运行</h4>
 <figure class="shot"><img src="guide_images/zh/mlm_p5.png" alt="图 5-5 MLM 运行与拟合页：运行完成后"><figcaption>图 5-5 MLM 运行与拟合页：运行完成后</figcaption></figure></div>
 <p>① <strong>结果保存位置</strong>：保持默认（文稿/LongPsych/runs）。</p>
