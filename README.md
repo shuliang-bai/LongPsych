@@ -94,7 +94,7 @@ The build scripts run the full test suite first and do not package if any test f
 
 If you use LongPsych in published work, please cite the software and the article:
 
-> Bai, S. (2026). LongPsych: A desktop workbench for longitudinal data analysis in psychology (Version 0.5.0) [Computer software]. South China Normal University. https://doi.org/10.5281/zenodo.XXXXXXX
+> Bai, S. (2026). LongPsych: A desktop workbench for longitudinal data analysis in psychology (Version 0.5.0) [Computer software]. South China Normal University. https://doi.org/10.5281/zenodo.25276171
 >
 > Bai, S. (in preparation). LongPsych: A desktop workbench for longitudinal data analysis in psychology. Behavior Research Methods.
 
@@ -105,12 +105,12 @@ If you use LongPsych in published work, please cite the software and the article
   version   = {0.5.0},
   year      = {2026},
   publisher = {South China Normal University},
-  doi       = {10.5281/zenodo.XXXXXXX},
+  doi       = {10.5281/zenodo.25276171},
   url       = {https://github.com/shuliang-bai/LongPsych}
 }
 ```
 
-The DOI and the article details are placeholders and will be updated once the software is archived on Zenodo and the article is published. Machine-readable metadata are in [CITATION.cff](CITATION.cff); the home page of the app ("How to cite") and every exported report package (`HOW_TO_CITE.txt`) carry the same text. Because estimation is done by Mplus, please also cite the Mplus version you used.
+The article details will be updated once the article is published (all-versions Zenodo Concept DOI: `10.5281/zenodo.25276170`). Machine-readable metadata are in [CITATION.cff](CITATION.cff); the home page of the app ("How to cite") and every exported report package (`HOW_TO_CITE.txt`) carry the same text. Because estimation is done by Mplus, please also cite the Mplus version you used.
 
 ## License
 

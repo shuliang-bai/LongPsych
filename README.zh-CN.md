@@ -91,7 +91,7 @@ LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形�
 
 如果在发表的研究中使用了 LongPsych，请引用软件和论文：
 
-> Bai, S. (2026). LongPsych: A desktop workbench for longitudinal data analysis in psychology (Version 0.5.0) [Computer software]. South China Normal University. https://doi.org/10.5281/zenodo.XXXXXXX
+> Bai, S. (2026). LongPsych: A desktop workbench for longitudinal data analysis in psychology (Version 0.5.0) [Computer software]. South China Normal University. https://doi.org/10.5281/zenodo.25276171
 >
 > Bai, S. (in preparation). LongPsych: A desktop workbench for longitudinal data analysis in psychology. Behavior Research Methods.
 
@@ -102,12 +102,12 @@ LongPsych 是面向心理学纵向研究的桌面分析工作台。它在图形�
   version   = {0.5.0},
   year      = {2026},
   publisher = {South China Normal University},
-  doi       = {10.5281/zenodo.XXXXXXX},
+  doi       = {10.5281/zenodo.25276171},
   url       = {https://github.com/shuliang-bai/LongPsych}
 }
 ```
 
-DOI 和论文信息目前是占位，软件在 Zenodo 存档、论文发表后会更新。机器可读的引用信息见 [CITATION.cff](CITATION.cff)；软件首页的“如何引用”按钮和每个导出的报告包（`HOW_TO_CITE.txt`）里也有同样的内容。模型由 Mplus 估计，请同时引用所用的 Mplus 版本。
+论文信息将在正式发表后更新（Zenodo 所有版本总 DOI：`10.5281/zenodo.25276170`）。机器可读的引用信息见 [CITATION.cff](CITATION.cff)；软件首页的“如何引用”按钮和每个导出的报告包（`HOW_TO_CITE.txt`）里也有同样的内容。模型由 Mplus 估计，请同时引用所用的 Mplus 版本。
 
 ## 许可证
 
